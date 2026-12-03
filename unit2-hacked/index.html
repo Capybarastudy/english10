@@ -1093,7 +1093,7 @@ document.addEventListener("click",e=>{
     if(!bad){f.textContent="All six words are correct. Now solve the maths and find the password!";f.className="fb good"}
     else{BOARD.forEach((x,k)=>{if(!S.r4ok.includes(k))$("#g"+k).classList.add("no")});f.textContent=`${bad} word${bad>1?"s are":" is"} still wrong. (−30 s)`;f.className="fb bad"}
   }
-  else if(a==="r6"){S.r6[i]=b.dataset.o;save();b.parentElement.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===b))}
+  else if(a==="r6"){S.r6[i]=b.dataset.o;save();b.parentElement.querySelectorAll("button").forEach(o=>o.classList.toggle("on",o===b))}
   else if(a==="r6check"){
     const f=$("#fb6");
     if(Object.keys(S.r6).length<3){f.textContent="Answer all three questions first.";f.className="fb bad";return}
