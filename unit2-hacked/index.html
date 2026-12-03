@@ -6,361 +6,533 @@
 <title>Hacked!</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=VT323&family=Space+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
-/* Layout: one admin-panel column; sticky header carries timer, padlocks and the password fragments. Same design family as "The Last Ferry". */
+/* Layout: a full virtual room (Benjamin's bedroom at night). Objects hide the six firewalls; puzzles open in a paper sheet that slides in. */
 :root{
-  --bg:#0E3B4F; --bg2:#08283A; --on-bg:#F2F7F7; --on-bg-muted:#A8C6CC;
-  --surface:#FBFAF6; --surface-2:#E3ECEA; --ink:#14262E; --muted:#4E6268; --line:#C3D1D0;
-  --sea:#0F8B8D; --sea-ink:#FFFFFF; --coral:#F0745A; --coral-ink:#FFFFFF; --sun:#FFC845;
-  --key:#D9860F; --key-soft:#FFF0CC; --stamp:#D9453A; --stamp-soft:#FBDCD7; --ok:#24965E; --ok-soft:#D4F0E0;
-  --term:#7CF2B0; --termbg:#0A1F2A;
-  --f-display:"Saira Stencil One","Impact","Arial Narrow",sans-serif;
+  --night:#141229; --night2:#0B0A1C; --on:#F4F1FF; --on-muted:#B9B3D9;
+  --paper:#F7F2E7; --paper2:#ECE4D3; --ink:#1D1A2E; --muted:#5C5670; --line:#D3C9B4;
+  --neon:#3CF0B4; --neon-ink:#0B2A22; --pink:#FF4F8B; --sun:#FFD25A; --amber:#E0901A; --amber-soft:#FFF0CC;
+  --ok:#1F9D63; --ok-soft:#D6F3E4; --bad:#D93A49; --bad-soft:#FADADD; --sea:#2D7FF9; --sea-ink:#FFFFFF;
+  --termbg:#0B0F1E; --term:#3CF0B4;
+  --f-glitch:"Rubik Glitch","Impact",sans-serif;
+  --f-head:"Space Grotesk","Segoe UI",system-ui,sans-serif;
   --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --f-pixel:"VT323",ui-monospace,monospace;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;-webkit-text-size-adjust:100%;background:radial-gradient(ellipse at 50% -10%,#1C6B80 0%,var(--bg) 45%,var(--bg2) 100%) fixed var(--bg);color:var(--on-bg);font-family:var(--f-body);font-size:17px;line-height:1.55}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
-body.flash{animation:flash .45s}
-@keyframes flash{30%{box-shadow:inset 0 0 0 8px var(--stamp)}}
+html,body{margin:0;background:var(--night2);color:var(--on);font-family:var(--f-body);font-size:17px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--night2)}
 button,input,textarea{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+:focus-visible{outline:3px solid var(--neon);outline-offset:2px}
+body.flash{animation:flash .45s}
+@keyframes flash{30%{box-shadow:inset 0 0 0 10px var(--bad)}}
 
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg2);border-bottom:3px solid var(--coral);color:var(--on-bg)}
-.top-in{max-width:980px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
-.brand{font-family:var(--f-display);font-size:22px;letter-spacing:.04em;line-height:1;margin-right:auto}
-.brand small{display:block;font-family:var(--f-body);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-bg-muted);margin-top:3px}
-.locks{display:flex;gap:4px}
-.locks svg{width:22px;height:26px}
-.frag{display:flex;gap:4px;align-items:center}
-.frag span{width:26px;height:32px;border:2px solid var(--sun);border-radius:4px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:18px;color:var(--sun)}
-.frag span.got{background:var(--sun);color:var(--ink);box-shadow:0 0 12px rgba(255,200,69,.6)}
-.timer{font-family:var(--f-mono);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.12)}
-.timer.late{background:var(--stamp);color:var(--surface)}
-.timer svg{width:22px;height:22px}
-.tbtn{border:1.5px solid rgba(255,255,255,.3);background:transparent;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--on-bg-muted)}
+/* ---------- header ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:linear-gradient(180deg,rgba(11,10,28,.97),rgba(11,10,28,.88));backdrop-filter:blur(6px);border-bottom:2px solid #2C2850}
+.top-in{max-width:1400px;margin:0 auto;padding-block:8px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.brand{font-family:var(--f-glitch);font-size:30px;line-height:1;margin-right:auto;color:var(--pink);text-shadow:2px 0 var(--neon)}
+.brand small{display:block;font-family:var(--f-head);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-muted);text-shadow:none;margin-top:2px}
+.notes{display:flex;gap:6px}
+.notes span{width:30px;height:32px;display:grid;place-items:center;font-family:var(--f-pixel);font-size:26px;border-radius:2px;background:#2A2648;color:#6E6894;transform:rotate(-3deg)}
+.notes span:nth-child(even){transform:rotate(3deg)}
+.notes span.got{background:var(--sun);color:var(--ink);box-shadow:0 3px 0 #B88A14;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3) rotate(-20deg)}70%{transform:scale(1.2)}}
+.timer{font-family:var(--f-pixel);font-size:32px;line-height:1;color:var(--neon);padding:2px 10px;border:2px solid #2C2850;border-radius:6px;background:#0B0F1E;min-width:104px;text-align:center}
+.timer.warn{color:var(--sun)} .timer.late{color:#fff;background:var(--bad);border-color:var(--bad)}
+.hbtn{border:1.5px solid #3A3566;background:#1B1838;color:var(--on-muted);border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer;min-height:40px}
+.hbtn:hover{border-color:var(--neon);color:var(--on)}
+.count{font-family:var(--f-head);font-size:13px;color:var(--on-muted)}
+.count b{color:var(--on)}
 
-main{max-width:980px;margin:0 auto;padding-block:22px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sun);font-weight:700}
-.paper .eyebrow,.modal .eyebrow,.lock .eyebrow,.door .eyebrow{color:var(--key)}
-h1{font-family:var(--f-display);font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1;margin:6px 0 14px;text-wrap:balance}
-h2{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,4.5vw,40px);line-height:1.05;margin:4px 0 10px;text-wrap:balance}
-h3{font-size:18px;margin:0 0 8px}
-p{margin:0 0 12px;max-width:68ch}
-.paper,.lock,.rules div,.stats div,.q,.modal,.bubble,.hint,.sent li,.steps li,.card,.dial div,.opt,.read,textarea,input,.btn,.door,.math,.ulist div,.mrow{color:var(--ink)}
-.story{font-size:18px}
-.paper{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:18px}
-.stack{display:flex;flex-direction:column;gap:16px}
-.read{display:flex;gap:12px;align-items:center;background:var(--key-soft);border-left:6px solid var(--key);border-radius:6px;padding:12px 14px;font-weight:700}
-.read svg{flex:none;width:28px;height:28px;color:var(--key)}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-.rules div{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px;font-size:15px}
-.rules b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:2px}
+/* ---------- room ---------- */
+.stage{max-width:1400px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-right,0px)) 30px max(14px,env(safe-area-inset-left,0px))}
+.roomwrap{position:relative;border-radius:18px;overflow:hidden;border:3px solid #2C2850;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.room{position:relative;min-width:980px}
+.room svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.dark{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x,50%) var(--y,55%),rgba(0,0,0,0) 0,rgba(0,0,0,0) 95px,rgba(4,3,14,.86) 170px,rgba(4,3,14,.96) 260px);transition:opacity 1.2s}
+.lit .dark{opacity:0}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(5,3,20,.45) 100%)}
+.swipe{display:none;text-align:center;font-size:13px;color:var(--on-muted);margin-top:8px}
+@media (max-width:1000px){.swipe{display:block}}
 
-.btn{border:2px solid var(--ink);background:var(--surface);border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;min-height:48px}
-.btn.primary{background:var(--coral);border-color:var(--coral);color:var(--coral-ink);box-shadow:0 4px 0 #B84C36}
-.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #B84C36}
-.btn.ghost{border-color:var(--line);font-weight:400;background:var(--surface)}
+.obj{cursor:pointer}
+.obj .hl{opacity:0;transition:opacity .2s}
+.obj:hover .hl,.obj:focus-visible .hl,.scan .fw .hl{opacity:1}
+.hl{fill:none;stroke:var(--neon);stroke-width:4;stroke-dasharray:10 8;animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-18}}
+.solvedtag{pointer-events:none}
+.solvedtag circle{fill:var(--ok);stroke:#fff;stroke-width:3}
+.tf{transform-box:fill-box;transform-origin:center}
+
+/* animated details */
+.twinkle{animation:tw 3s infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.rain line{stroke:#9FB6FF;stroke-width:2;opacity:.45;animation:rain .8s linear infinite}
+@keyframes rain{from{transform:translateY(-40px)}to{transform:translateY(320px)}}
+.curtain{transform-box:fill-box;transform-origin:top center;animation:sway 6s ease-in-out infinite}
+.curtain.r{animation-delay:-3s}
+@keyframes sway{50%{transform:skewX(2.5deg)}}
+.sec{transform-box:fill-box;transform-origin:50% 82.35%;animation:spin 60s steps(60) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.steam path{animation:steam 3s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-22px)}}
+.led{animation:blink 1.1s steps(2) infinite}
+.led:nth-of-type(2){animation-duration:.7s}.led:nth-of-type(3){animation-duration:1.6s}.led:nth-of-type(4){animation-duration:.45s}
+@keyframes blink{50%{opacity:.15}}
+.leaf{transform-box:fill-box;transform-origin:bottom center;animation:leaf 4s ease-in-out infinite}
+.leaf:nth-child(2){animation-delay:-1s}.leaf:nth-child(3){animation-delay:-2.2s}
+@keyframes leaf{50%{transform:rotate(4deg)}}
+.tail{transform-box:fill-box;transform-origin:left bottom;animation:tail 2.2s ease-in-out infinite}
+@keyframes tail{50%{transform:rotate(-18deg)}}
+.blinkeye{transform-box:fill-box;transform-origin:center;animation:eye 5s infinite}
+@keyframes eye{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.buzz{animation:buzz 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes buzz{0%,80%,100%{transform:rotate(-12deg)}82%,86%,90%{transform:rotate(-8deg) translateX(3px)}84%,88%,92%{transform:rotate(-16deg) translateX(-3px)}}
+.badge{animation:bob 1.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.glitch{animation:gl 2.2s infinite steps(1)}
+@keyframes gl{0%,88%{transform:none;opacity:1}90%{transform:translateX(4px);opacity:.7}93%{transform:translateX(-4px)}96%{transform:none;opacity:1}}
+.scan-line{animation:scanl 2.5s linear infinite}
+@keyframes scanl{from{transform:translateY(0)}to{transform:translateY(100px)}}
+#cat{transition:transform 1.4s cubic-bezier(.5,-0.3,.3,1.3)}
+#cat.moved{transform:translate(-150px,170px)}
+#frameObj{transition:transform 1s cubic-bezier(.5,-0.4,.4,1.4)}
+#frameObj.fallen{transform:translate(20px,420px) rotate(-80deg)}
+.flipping{animation:flip .7s ease-in-out}
+@keyframes flip{50%{transform:scaleX(0)}}
+.lightcone,.screenglow{pointer-events:none}
+.lightcone{opacity:0;transition:opacity 1s}
+.lit .lightcone{opacity:1}
+.lit .screenglow{opacity:.25}
+
+/* toast */
+.toast{position:absolute;left:14px;bottom:14px;right:14px;display:flex;gap:10px;align-items:flex-end;pointer-events:none;max-width:640px}
+.toast .av{flex:none;width:64px}
+.toast .msg{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:16px;box-shadow:0 8px 20px rgba(0,0,0,.4);animation:tin .35s}
+.toast .msg b.who{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+@keyframes tin{from{transform:translateY(16px);opacity:0}}
+
+/* ---------- intro / end ---------- */
+.intro{position:fixed;inset:0;display:grid;place-items:center;padding:90px 16px 24px;overflow:auto;background:rgba(6,5,18,.72);backdrop-filter:blur(2px);z-index:25}
+.card{background:rgba(20,18,41,.95);border:2px solid #3A3566;border-radius:18px;padding:26px;max-width:640px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.card h1{font-family:var(--f-glitch);font-weight:400;font-size:clamp(54px,9vw,96px);line-height:.95;margin:4px 0 10px;color:var(--pink);text-shadow:3px 0 var(--neon),-3px 0 #6B5CFF}
+.eyebrow{font-family:var(--f-head);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);font-weight:700}
+.card p{color:var(--on-muted);margin:0 0 12px}
+.card p b{color:var(--on)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:14px 0}
+.rules div{background:#1B1838;border:1px solid #3A3566;border-radius:10px;padding:10px 12px;font-size:14px;color:var(--on-muted)}
+.rules b{display:block;font-family:var(--f-head);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--neon)}
+.btn{border:2px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;min-height:48px}
+.btn.primary{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 0 #A62B58}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #A62B58}
+.btn.neon{background:var(--neon);border-color:var(--neon);color:var(--neon-ink);box-shadow:0 4px 0 #1C9C72}
+.btn.ghost{border-color:var(--line);font-weight:400}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.backmap{align-self:flex-start}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-input.field{border:2px solid var(--ink);background:var(--surface);border-radius:8px;padding:10px 12px;min-height:48px}
-
-/* terminal / math box */
-.term{background:var(--termbg);color:var(--term);font-family:var(--f-mono);border-radius:10px;padding:16px 18px;border:2px solid #1E4A5A;font-size:15px;line-height:1.6}
-.term b{color:var(--sun)}
-.term .dim{color:#6FA6B3}
-.math{background:var(--surface-2);border-radius:8px;padding:12px 14px;font-size:16px}
-.math code{font-family:var(--f-mono);font-weight:600;background:var(--surface);padding:1px 6px;border-radius:4px}
-.ptab{border-collapse:collapse;font-family:var(--f-mono);font-size:15px;margin-top:6px}
-.ptab td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;background:var(--surface)}
-.ptab tr:first-child td{background:var(--ink);color:var(--surface)}
-
-/* lock */
-.lock{background:var(--surface-2);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.lock label{font-weight:700}
-.code{font-family:var(--f-mono);font-weight:600;font-size:26px;letter-spacing:.25em;text-transform:uppercase;width:min(100%,320px);text-align:center}
+input.field{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:10px 12px;min-height:48px}
+.card input.field{border-color:#3A3566;background:#0B0F1E;color:var(--on)}
 .fb{min-height:1.5em;margin:0;font-weight:700}
-.fb.bad{color:var(--stamp)} .fb.good{color:var(--ok)}
+.fb.bad{color:var(--bad)} .fb.good{color:var(--ok)}
+.card .fb.bad{color:#FF8A95}
+
+/* ---------- sheet (puzzles) ---------- */
+.sheetveil{position:fixed;inset:0;z-index:35;background:rgba(5,4,15,.55);animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:fixed;z-index:36;top:0;right:0;bottom:0;width:min(780px,100vw);background:var(--paper);color:var(--ink);overflow-y:auto;border-left:6px solid var(--neon);box-shadow:-20px 0 50px rgba(0,0,0,.5);animation:slide .35s cubic-bezier(.2,.8,.2,1);padding:calc(16px + env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 40px 22px}
+@keyframes slide{from{transform:translateX(100%)}}
+.sheet>*+*{margin-top:14px}
+.sheet h2{font-family:var(--f-head);font-weight:700;font-size:clamp(26px,4vw,36px);line-height:1.05;margin:4px 0 10px}
+.sheet h3{font-family:var(--f-head);font-size:18px;margin:0 0 8px}
+.sheet p{margin:0 0 10px;max-width:68ch}
+.sheet .eyebrow{color:var(--amber)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.closebar{position:sticky;top:-16px;z-index:2;background:var(--paper);padding:6px 0 8px;margin-top:-6px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1.5px solid var(--line)}
+.say{display:flex;gap:10px;align-items:flex-end}
+.say .av{flex:none;width:58px}
+.say .bub{background:#fff;border:2px solid var(--ink);border-radius:14px 14px 14px 4px;padding:10px 14px;font-size:16px}
+.say .bub p:last-child{margin-bottom:0}
+.read{display:flex;gap:10px;align-items:center;background:var(--amber-soft);border-left:6px solid var(--amber);border-radius:6px;padding:10px 12px;font-weight:700;font-size:15px}
+.read svg{flex:none;width:24px;height:24px;color:var(--amber)}
+.box{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.term{background:var(--termbg);color:var(--term);font-family:var(--f-mono);border-radius:10px;padding:14px 16px;font-size:14.5px;line-height:1.6;border:2px solid #232A4A}
+.term b{color:var(--sun)} .term .dim{color:#7C86B8}
+.math{background:var(--paper2);border-radius:8px;padding:12px 14px;font-size:16px}
+.math code,.steps code{font-family:var(--f-mono);font-weight:600;background:#fff;padding:1px 6px;border-radius:4px}
+.ptab{border-collapse:collapse;font-family:var(--f-mono);font-size:15px;margin-top:6px}
+.ptab td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;background:#fff}
+.ptab tr:first-child td{background:var(--ink);color:#fff}
+.lock{background:var(--ink);color:var(--on);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.lock label{font-family:var(--f-head);font-weight:700}
+.lock .fb.bad{color:#FF8A95} .lock .fb.good{color:var(--neon)}
+.code{font-family:var(--f-pixel);font-size:34px;letter-spacing:.2em;text-transform:uppercase;width:min(100%,300px);text-align:center;background:#0B0F1E!important;color:var(--neon)!important;border-color:#3A3566!important}
 .shake{animation:shake .35s}
 @keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
-
-/* hints */
 .hints{display:flex;flex-direction:column;gap:8px}
-.hint{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:2px solid var(--sun);border-radius:12px;padding:10px 14px;font-size:16px}
-.hint svg{flex:none;width:40px;height:40px}
+.hint{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px solid var(--sun);border-radius:12px;padding:10px 14px;font-size:16px}
 .hint b{color:var(--sea)}
-
-/* scene */
-.scene{display:flex;gap:14px;align-items:flex-end}
-.scene .av{flex:none;width:96px}
-.scene .av svg{width:100%;height:auto;display:block}
-.bubble{position:relative;background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;flex:1;min-width:0}
-.bubble::before{content:"";position:absolute;left:-12px;bottom:22px;border:10px solid transparent;border-right-color:var(--ink);border-left:0}
-.bubble .who{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--coral);margin-bottom:4px}
-.bubble p:last-child{margin-bottom:0}
-@media (max-width:540px){.scene .av{width:64px}}
-
-/* room 1 table */
 .tfn{width:100%;border-collapse:collapse;font-size:16px}
 .tfn th,.tfn td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
 .tfn th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.tfn td.c{width:68px;text-align:center}
-.cell{width:52px;height:44px;border:2px solid var(--line);border-radius:6px;background:var(--surface);font-family:var(--f-mono);font-weight:600;font-size:18px;cursor:pointer}
-.cell.on{border-color:var(--sea);background:var(--sea);color:var(--sea-ink)}
+.tfn td.c{width:62px;text-align:center}
+.cell{width:50px;height:44px;border:2px solid var(--line);border-radius:8px;background:#fff;font-family:var(--f-mono);font-weight:600;font-size:18px;cursor:pointer}
+.cell.on{border-color:var(--sea);background:var(--sea);color:#fff}
 .scroll{overflow-x:auto}
-
-/* room 2 */
-.ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
-.ulist div{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
-.ulist i{font-style:normal;flex:none;min-width:34px;height:34px;border-radius:50%;background:var(--sea);color:var(--sea-ink);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600}
-.mrow{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ulist div{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px}
+.ulist i{font-style:normal;flex:none;min-width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font-family:var(--f-pixel);font-size:22px}
+.mrow{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .mrow .s{font-style:italic}
 .pick{display:flex;flex-wrap:wrap;gap:6px}
-.pick button{border:2px solid var(--line);background:var(--surface-2);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px;min-height:40px}
-.pick button.on{background:var(--sea);border-color:var(--sea);color:var(--sea-ink)}
-
-/* room 3 steps */
+.pick button{border:2px solid var(--line);background:var(--paper2);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px;min-height:40px}
+.pick button.on{background:var(--sea);border-color:var(--sea);color:#fff}
 .steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
-.steps li{display:flex;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px}
-.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:15px}
+.steps li{display:flex;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
 .steps li.start::before{content:"0"}
-.steps li div{min-width:0}
-.steps code{font-family:var(--f-mono);font-weight:600}
-
-/* room 4 board */
-.board{background:var(--surface);border:3px solid var(--ink);border-radius:4px;padding:20px 22px}
-.board-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px;font-family:var(--f-display);font-size:20px;letter-spacing:.03em}
-.board p{line-height:2.4;max-width:none}
+.board{background:#fff;border:3px solid var(--ink);border-radius:6px;padding:18px 20px}
+.board-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px;font-family:var(--f-head);font-weight:700;font-size:16px;letter-spacing:.04em}
+.board p{line-height:2.5;max-width:none}
 .gap{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
-.gap input{border:none;border-bottom:2px solid var(--ink);background:transparent;width:10.5em;padding:0 4px;font-size:17px;line-height:1.3;border-radius:0}
+.gap input{border:none;border-bottom:2px solid var(--ink);background:transparent;width:10em;padding:0 4px;font-size:17px;line-height:1.3;border-radius:0;color:var(--ink)}
 .gap input.ok{border-bottom-color:var(--ok);color:var(--ok);font-weight:700}
-.gap input.no{border-bottom-color:var(--stamp);background:var(--stamp-soft)}
-.gap .pos{font-family:var(--f-mono);font-size:13px;color:var(--key);font-weight:600}
+.gap input.no{border-bottom-color:var(--bad);background:var(--bad-soft)}
+.gap .pos{font-family:var(--f-mono);font-size:13px;color:var(--amber);font-weight:600}
 .gap .src{font-size:14px;color:var(--muted)}
-
-/* room 5 dial */
-.dial{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
-.dial div{display:flex;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px}
-.dial i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--key);color:var(--surface);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600}
+.dial{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.dial div{display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px}
+.dial i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;font-family:var(--f-pixel);font-size:22px}
 .sent{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
-.sent li{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px}
+.sent li{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
 .blank{display:inline-block;width:7.5em;border-bottom:2px solid var(--ink);margin:0 4px}
-
-/* room 6 */
-.article{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:18px 20px;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6}
-.article h3{font-family:var(--f-body)}
+.phone{background:#11131F;border-radius:28px;padding:16px 14px;max-width:520px;border:4px solid #2A2E44;color:#fff}
+.phone .chat{display:flex;flex-direction:column;gap:8px}
+.phone .in{align-self:flex-start;background:#2A2E44;border-radius:16px 16px 16px 4px;padding:8px 12px;max-width:85%;font-size:15px}
+.phone .nm{font-size:12px;color:#9AA2C8;margin-bottom:2px}
+.article{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:18px 20px;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6}
+.article h3{font-family:var(--f-head)}
 .article .by{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-bottom:10px}
-.q{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:16px}
-.q .ask{font-style:italic;font-size:18px;margin-bottom:10px}
+.q{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px}
+.q .ask{font-style:italic;font-size:17px;margin-bottom:10px}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);border-radius:8px;background:var(--surface-2);padding:10px 12px;cursor:pointer;font-size:16px;line-height:1.45}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);border-radius:10px;background:var(--paper2);padding:10px 12px;cursor:pointer;font-size:16px;line-height:1.45;color:var(--ink)}
 .opt:hover{border-color:var(--sea)}
-.opt.on{background:#D9F1EE;border-color:var(--sea)}
+.opt.on{background:#DCE9FF;border-color:var(--sea)}
 .opt b{flex:none;width:30px;height:30px;border-radius:6px;border:2px solid var(--ink);display:grid;place-items:center}
-.opt.on b{background:var(--sea);border-color:var(--sea);color:var(--sea-ink)}
-.door{border:3px solid var(--ink);border-radius:10px;padding:20px;background:var(--termbg)}
-.door .in{background:var(--surface);border-radius:8px;padding:16px;max-width:560px}
+.opt.on b{background:var(--sea);border-color:var(--sea);color:#fff}
+.status{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.status div{background:var(--termbg);color:var(--on-muted);border-radius:8px;padding:10px;font-family:var(--f-mono);font-size:14px}
+.status div.ok{color:var(--neon)}
+textarea{width:100%;min-height:150px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);padding:10px;line-height:1.6}
 
 /* modal */
-.veil{position:fixed;inset:0;background:rgba(10,16,18,.6);z-index:20;display:grid;place-items:center;padding:16px}
-.modal{background:var(--surface);border:2px solid var(--ink);border-radius:12px;max-width:540px;width:100%;padding:24px;max-height:90vh;overflow:auto}
-.big{font-family:var(--f-display);font-size:64px;line-height:1;color:var(--key)}
-.sol{font-family:var(--f-mono);font-size:14px;background:var(--surface-2);border-radius:6px;padding:10px;white-space:pre-wrap}
+.veil{position:fixed;inset:0;background:rgba(5,4,15,.7);z-index:50;display:grid;place-items:center;padding:16px}
+.modal{background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:16px;max-width:540px;width:100%;padding:24px;max-height:90vh;overflow:auto;animation:tin .3s}
+.modal h2{font-family:var(--f-head);font-size:34px;margin:4px 0 8px}
+.modal .eyebrow{color:var(--amber)}
+.sol{font-family:var(--f-mono);font-size:13.5px;background:var(--paper2);border-radius:6px;padding:10px;white-space:pre-wrap}
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.shield{display:grid;place-items:center;padding:10px}
-.shield svg{width:140px;height:auto}
+.bignote{width:130px;height:130px;margin:8px auto 14px;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-family:var(--f-pixel);font-size:96px;transform:rotate(-5deg);box-shadow:0 10px 0 #B88A14,0 14px 30px rgba(0,0,0,.3);animation:pop .6s}
+
 /* end */
+.end{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.end h1{font-family:var(--f-glitch);font-weight:400;font-size:clamp(40px,7vw,74px);line-height:1;margin:6px 0 4px;color:var(--neon);text-shadow:3px 0 var(--pink)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.stats div{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px}
-.stats b{display:block;font-family:var(--f-mono);font-size:26px;font-variant-numeric:tabular-nums}
-.stats span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-textarea{width:100%;min-height:150px;border:2px solid var(--ink);border-radius:8px;background:var(--surface);padding:10px;line-height:1.6}
-.bonus{display:flex;flex-direction:column;gap:10px}
-.bonus .row input{width:90px}
-.ok-t{color:var(--ok);font-weight:700}
+.stats div{background:#1B1838;border:1.5px solid #3A3566;border-radius:10px;padding:12px}
+.stats b{display:block;font-family:var(--f-pixel);font-size:40px;line-height:1;color:var(--neon)}
+.stats span{font-size:12px;color:var(--on-muted);text-transform:uppercase;letter-spacing:.1em}
+.paperbox{background:var(--paper);color:var(--ink);border-radius:14px;padding:18px}
+.paperbox h3{font-family:var(--f-head);margin:4px 0 10px}
+.paperbox .eyebrow{color:var(--amber)}
 .wc{font-size:14px;color:var(--muted)}
-/* map */
-.maphead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
-.maphead p{margin:0;color:var(--on-bg-muted)}
-.mapwrap{border-radius:18px;overflow:hidden;border:3px solid #0A2230;box-shadow:0 18px 40px rgba(0,0,0,.35);background:var(--termbg)}
-.mapwrap svg{display:block;width:100%;height:auto}
-.lbl{font-family:var(--f-body);font-weight:700;font-size:20px;fill:#FFFFFF;stroke:#0A1F2A;stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
-.lbl.small{font-size:14px;stroke-width:4px;fill:#A8C6CC}
-.node[role=button]{cursor:pointer}
-.node.cur .pulse{animation:pulse 1.6s infinite;transform-origin:center;transform-box:fill-box}
-@keyframes pulse{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
-.flow{stroke-dasharray:6 12;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-18}}
-.glitch{animation:glitch 2.4s infinite steps(1)}
-@keyframes glitch{0%,92%{transform:none}93%{transform:translateX(3px)}95%{transform:translateX(-3px)}97%{transform:none}}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+.ok-t{color:var(--ok);font-weight:700}
+.bonus .row input{width:90px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <header class="top"><div class="top-in">
-  <div class="brand">HACKED!<small>Benjamin's blog · admin panel</small></div>
-  <div class="locks" id="locks" aria-label="Firewalls opened"></div>
-  <div class="frag" id="frag" aria-label="Password fragments"></div>
-  <div class="timer" id="timer" aria-live="off"></div>
-  <button class="tbtn" data-act="teacher" type="button">Teacher</button>
+  <div class="brand">HACKED!<small>Benjamin's room · 23:15</small></div>
+  <div class="count" id="count"></div>
+  <div class="notes" id="notes" aria-label="Password fragments"></div>
+  <div class="timer" id="timer" aria-live="off">45:00</div>
+  <button class="hbtn" type="button" data-act="scan" id="scanbtn">Scan room (−30 s)</button>
+  <button class="hbtn" type="button" data-act="teacher">Teacher</button>
 </div></header>
 
 <main id="app"></main>
+<div id="sheetroot"></div>
 <div class="veil" id="veil" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 
 <script>
 const ENC="fX0iMDI3NDg5ID0gMCAyIDcgNCA4IDkgOnRzZWdyYUwgLn0wLDcsOHsgZG5hIH0yLDQsOXsgPi0gNTEgPSBtdXMgbm9pdGlzb3AtbmV2ZSA9IG11cyBub2l0aXNvcC1kZG8gPi0gMTEgeWIgZWxiaXNpdmlEIC4pMDMgbXVzKCAwLDgsMiw5LDQsNyBzdGlnaWQgOmxhbmlGblwpZWxjaXRyYSBlaHQgbmkgdG9uIHNpIHRzZXIgZWh0IDtzZWlyb3RjYWYgd2VuIHR1b2JhIG9mbmkgPSBCIDJRIDttc2ljaXRpcmMgb24gLGV0ZWxwbW9jbmkgPSBDIDNRIDtuYW1yZUcgZHJvdy1yb2YtZHJvdyA9IEMgMlEvMVEoIEEgM1EgfCBEIDJRIHwgQiAxUSI6IjYiLCIpOSggdHN1bSAsKTcoIG90IGV2YWggLCk1KCB5YW0gOnNwYXJUblwzNjQwODEyICA+PSAgKTMoIGV2YWggZGx1b2MgNyB8ICk2KCBldmFoIHQnbmRlZW4gNiB8ICk0KCBldmFoIHQnbmRsdW9jIDUgfCApMCggZXZhaCB0c3VtIDQgfCApOCggZXZhaCB0J25kbHVvdyAzIHwgKTEoIGV2YWggZGx1b2hzIDIgfCApMiggZXZhaCB0J25kbHVvaHMgMSI6IjUiLCJFQ1JVT1MgID49ICBFID0gXTRbIHRuZW1lZXJnYSB8IEMgPSBdOSA9IDkyNyB0cmJjWyB5Y25lZG5lcGVkL2VjbmVkbmVwZWQgfCBSID0gXTIgPSApNS05KHRycXNbIG5vaXRjdWRvcnAgfCBVID0gXTUgPSAhNC8hNVsgbm9pdHVsbG9wIHwgTyA9IF0zID0gNzIgM2dvbFsgbm9pdGNldG9ycCB8IFMgPSBdNSA9IDUydHJxc1sgeXJhc3NlY2VuIjoiNCIsIjM0NjIgPSA1MyArIDgwNjIgPi0gKTE0IC5sKCBlZ2F1Z25hbCAsNSA9IG0gfCA4MDYyID0gNzIgKyAxOCArIDAwNTIgPi0gYWlzQSBuaSBub2l0Y3Vkb3JwIHNwZWVrIGxhcGVodG8gLDkgPSBoIHwgMDA1MiA9IDQgLyAwMDAwMSA+LSBzZWVyZ2EgbWlLICw1MSA9IDEtNjEgPSB0IHwgMDAwMDEgPSApOTEtODEgLmwgLHN0c29jL3NkcmFkbmF0cyByZXdvbCggZGVyYXVxcyB8IDAwMSA9ICkxMS0wMSAubCAsbmlyaXBzYSggMDErIHwgKTkgLmwoIDA5ID0gYSI6IjMiLCIwOTEgPSA3NysyNCs1Mis4KzkrMjIrNyA9IDExKjcgKyA3KjYgKyA1KjUgKyAyKjQgKyAzKjMgKyAxMSoyICsgNyoxblwpMDUgLmwgLGZmYXRzIGVyb20gLDExKCB5ZWxyZWJtQW1pSyA3IHwgKTQ0IC5sICwnZHJhd2tjYWInICw3KCBsYXBlaHRvIDYgfCApNSggMzMzZXJlaHR5ZUggNSB8ICkyKCBuaW1ham5lQiA0IHwgKTMoIDc2bmFtcm9OIDMgfCApMTEoIHllbHJlYm1BbWlLIDIgfCApNyggbGFwZWh0byAxIjoiMiIsIjk5NSA9IDIrMyswKzcyKzE4KzY4NCA9IDEqMiArIDMqMSArIDkqMCArIDcyKjEgKyAxOCoxICsgMzQyKjIgPSAyMTAxMTIgOjMgZXNhQm5cMiA9ICk5My04MyAubCAsJ2VyZWh0IHJldm8gbm9pdGN1ZG9ycCBlaHQgZXZhZWwgb3QgeXphcmMgcyd0SScoIGV1clQgNiB8IDEgPSApMTQgLmwgLGVnYXVnbmFsIGV0YWlycG9ycHBhbmkoIGVzbGFGIDUgfCAwID0gdHhldCBlaHQgbmkgdG9OIDQgfCAxID0gKTYxIC5sICx0b2wgYSBucmFlIHQnbm9kIHNyZWtyb3coIGVzbGFGIDMgfCAxID0gKTExLTAxIC5sICxuaXJpcHNhIHR1YiBub2l0YWNpZGVtIGRldGFjaWxwbW9jIHRvbiggZXNsYUYgMiB8IDIgPSApJ2Vwb3J1RSBuaSBkZWN1ZG9ycCBzYXcgc2lodCB0aGd1b2h0IHN5YXdsYSBJJyA6OS03IC5sKCBldXJUIDEiOiIxIns6ImxvcyIsIjYyMDJHT0xCIjoicmVoY2FldCIsXV0iMDUiWyxdIjAyIiwiOTEiWyxdIjkiW1s6InN1bm9iIiwiMDI3NDg5Ijoicm9vZCIsXSJBIiwiRCIsIkIiWzoiNnIiLCIzNjQwODEyIjoiNXIiLF00LDksMiw1LDMsNVs6InNvcDRyIixdXSJUTkVNRUVSR0EiWyxdIllDTkVETkVQRUQiLCJFQ05FRE5FUEVEIlssXSJOT0lUQ1VET1JQIlssXSJOT0lUVUxMT1AiWyxdIk5PSVRDRVRPUlAiWyxdIllSQVNTRUNFTiJbWzoiNHIiLCIzNDYyIjoiM3IiLCIwOTEiOiIyciIsIjk5NSI6IjFyIns=";
 const D=JSON.parse(decodeURIComponent(escape(atob(ENC))).split("").reverse().join(""));
-const TOTAL=45*60, KEY="hacked-blog-v1";
+const TOTAL=45*60, KEY="hacked-room-v1";
 const DIGITS=["7","4","9","2","8","0"];
-const fresh=()=>({screen:"intro",team:"",start:0,end:0,penalty:0,added:0,solved:[],hints:{},wrong:0,streak:{},cool:{},r1:{},r2:{},r4:{},r4ok:[],r6:{},r6ok:false,ticket:"",bonus:{},bonusOk:[]});
-let S=fresh(); let teacher=false;
+const OBJS=["lamp","laptop","cat","drawer","board","dict","tower","phone","frame","pills","poster","window","mug","plant","clock","books"];
+const fresh=()=>({screen:"intro",team:"",start:0,end:0,penalty:0,added:0,solved:[],hints:{},wrong:0,streak:{},cool:{},r1:{},r2:{},r4:{},r4ok:[],r6:{},ticket:"",bonus:{},bonusOk:[],lamp:false,cat:false,flip:false,frame:false,seen:[]});
+let S=fresh(); let teacher=false; let PANEL=null;
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.screen) S=Object.assign(fresh(),s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const norm=v=>(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const BOOK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0z"/><path d="M21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z"/></svg>';
 
-const ICON={
- book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0z"/><path d="M21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z"/></svg>',
- clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
- lockC:c=>`<svg viewBox="0 0 22 26" aria-hidden="true"><path d="M6 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="${c}" stroke-width="2.4"/><rect x="2" y="11" width="18" height="13" rx="2" fill="${c}"/></svg>`,
- lockO:c=>`<svg viewBox="0 0 22 26" aria-hidden="true"><path d="M6 11V7a5 5 0 0 1 10 0" fill="none" stroke="${c}" stroke-width="2.4"/><rect x="2" y="11" width="18" height="13" rx="2" fill="none" stroke="${c}" stroke-width="2.4"/></svg>`
-};
-
-/* ---------- ART ---------- */
 function benji(){
-  return `<svg viewBox="0 0 120 150" aria-hidden="true">
-  <path d="M14 150q4-44 46-46t46 46z" fill="#3D6E8F" stroke="#14262E" stroke-width="2.5"/>
-  <path d="M44 106q16 14 32 0" fill="none" stroke="#2A5470" stroke-width="5"/>
-  <rect x="52" y="86" width="16" height="18" fill="#E2B48E"/>
-  <ellipse cx="60" cy="58" rx="30" ry="34" fill="#F0C9A4" stroke="#14262E" stroke-width="2.5"/>
-  <path d="M31 70q4 26 29 26t29-26q-6 10-14 11-15 4-30 0-8-1-14-11z" fill="#B8783E"/>
-  <path d="M28 52q-2-30 30-32 34-2 34 26-6-12-16-12-6 6-26 4-12 2-22 14z" fill="#C98A48" stroke="#14262E" stroke-width="2"/>
-  <circle cx="48" cy="58" r="3.4" fill="#14262E"/><circle cx="72" cy="58" r="3.4" fill="#14262E"/>
-  <path d="M42 50q6-4 12 0M66 50q6-4 12 0" stroke="#8A5A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
-  <path d="M50 76q10 6 20 0" fill="none" stroke="#14262E" stroke-width="2.6" stroke-linecap="round"/>
-  <ellipse cx="29" cy="60" rx="5" ry="7" fill="#F0C9A4" stroke="#14262E" stroke-width="2"/><ellipse cx="91" cy="60" rx="5" ry="7" fill="#F0C9A4" stroke="#14262E" stroke-width="2"/>
-  </svg>`;
-}
-function scene(html,who="Benjamin · the blogger"){
-  return `<div class="scene"><div class="av">${benji()}</div><div class="bubble"><span class="who">${who}</span>${html}</div></div>`;
-}
-function shieldArt(d){
-  return `<svg viewBox="0 0 140 160" role="img" aria-label="Firewall opened, fragment ${d}"><path d="M70 6l58 20v46c0 40-26 68-58 82C38 140 12 112 12 72V26z" fill="#24965E" stroke="#14262E" stroke-width="4"/><path d="M70 22l44 15v35c0 30-19 52-44 64-25-12-44-34-44-64V37z" fill="#D4F0E0"/><text x="70" y="102" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="58" fill="#14262E">${d}</text></svg>`;
+  return `<svg viewBox="0 0 120 150" aria-hidden="true"><path d="M14 150q4-44 46-46t46 46z" fill="#3D6E8F" stroke="#14262E" stroke-width="2.5"/><path d="M44 106q16 14 32 0" fill="none" stroke="#2A5470" stroke-width="5"/><rect x="52" y="86" width="16" height="18" fill="#E2B48E"/><ellipse cx="60" cy="58" rx="30" ry="34" fill="#F0C9A4" stroke="#14262E" stroke-width="2.5"/><path d="M31 70q4 26 29 26t29-26q-6 10-14 11-15 4-30 0-8-1-14-11z" fill="#B8783E"/><path d="M28 52q-2-30 30-32 34-2 34 26-6-12-16-12-6 6-26 4-12 2-22 14z" fill="#C98A48" stroke="#14262E" stroke-width="2"/><circle cx="48" cy="58" r="3.4" fill="#14262E"/><circle cx="72" cy="58" r="3.4" fill="#14262E"/><path d="M42 50q6-4 12 0M66 50q6-4 12 0" stroke="#8A5A2B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 76q10 6 20 0" fill="none" stroke="#14262E" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="29" cy="60" rx="5" ry="7" fill="#F0C9A4" stroke="#14262E" stroke-width="2"/><ellipse cx="91" cy="60" rx="5" ry="7" fill="#F0C9A4" stroke="#14262E" stroke-width="2"/></svg>`;
 }
 
-/* ---------- MAP ---------- */
-const NODES=[[150,430,"Login"],[300,250,"User database"],[480,420,"Algorithm"],[620,220,"Dictionary"],[770,400,"Modal firewall"],[880,200,"Chemist's message"]];
-const ADMIN=[500,90];
-let MOVE=null;
-function nextLock(){for(let i=1;i<=6;i++)if(!S.solved.includes(i))return i;return 7}
-function padlock(open,c){return open?`<g transform="translate(-11 -14)"><path d="M5 12V7a6 6 0 0 1 12 0" fill="none" stroke="${c}" stroke-width="3.4"/><rect x="0" y="11" width="22" height="17" rx="3" fill="${c}"/></g>`
- :`<g transform="translate(-11 -14)"><path d="M5 12V7a6 6 0 0 1 12 0v5" fill="none" stroke="${c}" stroke-width="3.4"/><rect x="0" y="11" width="22" height="17" rx="3" fill="${c}"/></g>`}
-function nodeSVG(i,cur){
-  const [x,y,name]=NODES[i-1], done=S.solved.includes(i), isCur=i===cur;
-  let inner;
-  if(done) inner=`<rect x="-42" y="-34" width="84" height="68" rx="12" fill="#24965E" stroke="#7CF2B0" stroke-width="4"/>${padlock(true,"#FFFFFF")}<g transform="translate(30 -30)"><circle r="16" fill="var(--sun)" stroke="#0A1F2A" stroke-width="3"/><text y="7" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="20" fill="#14262E">${DIGITS[i-1]}</text></g>`;
-  else if(isCur) inner=`<rect class="pulse" x="-46" y="-38" width="92" height="76" rx="14" fill="var(--coral)"/><rect x="-42" y="-34" width="84" height="68" rx="12" fill="var(--coral)" stroke="#FFFFFF" stroke-width="4"/><text y="13" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="34" fill="#FFFFFF">${i}</text>`;
-  else inner=`<rect x="-42" y="-34" width="84" height="68" rx="12" fill="#2C4652" stroke="#4E6E7A" stroke-width="4"/>${padlock(false,"#8FB0BA")}`;
-  const act=(done||isCur)?`data-act="room" data-n="${i}" tabindex="0" role="button"`:"";
-  return `<g class="node ${done?"done":isCur?"cur":""}" transform="translate(${x} ${y})" ${act} aria-label="Firewall ${i}: ${name}${done?" (open)":isCur?" (next)":" (locked)"}">${inner}</g><text class="lbl" x="${x}" y="${y+62}" text-anchor="middle">${name}</text>`;
-}
-function mapSVG(){
-  const cur=nextLock();
-  let segs="";
-  for(let i=0;i<5;i++){const a=NODES[i],b=NODES[i+1];const d=`M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
-    segs+=`<path d="${d}" stroke="#1E4A5A" stroke-width="10" fill="none"/>`;
-    if(S.solved.includes(i+1)) segs+=`<path class="flow" d="${d}" stroke="var(--term)" stroke-width="5" fill="none"/>`;}
-  const last=NODES[5];segs+=`<path d="M${last[0]} ${last[1]} Q760 90 ${ADMIN[0]+90} ${ADMIN[1]}" stroke="#1E4A5A" stroke-width="10" fill="none"/>${S.solved.includes(6)?`<path class="flow" d="M${last[0]} ${last[1]} Q760 90 ${ADMIN[0]+90} ${ADMIN[1]}" stroke="var(--term)" stroke-width="5" fill="none"/>`:""}`;
-  let grid="";for(let x=0;x<=1000;x+=50)grid+=`<path d="M${x} 0V560" stroke="#12303D" stroke-width="1"/>`;for(let y=0;y<=560;y+=50)grid+=`<path d="M0 ${y}H1000" stroke="#12303D" stroke-width="1"/>`;
-  const bits="10110010 01101001 11000101 00111010 10010111 01011100".split(" ").map((b,i)=>`<text x="${30+i*160}" y="${535-(i%2)*14}" font-family="IBM Plex Mono,monospace" font-size="13" fill="#1E4A5A">${b}</text>`).join("");
-  return `<svg viewBox="0 0 1000 560" role="img" aria-label="Network map with six firewalls">
-  ${grid}${bits}${segs}
-  <g transform="translate(${ADMIN[0]} ${ADMIN[1]})"><rect x="-90" y="-46" width="180" height="92" rx="10" fill="#0A1F2A" stroke="${S.solved.length>=6?"var(--term)":"var(--stamp)"}" stroke-width="4"/>
-   <text class="${S.screen==="end"?"":"glitch"}" y="-8" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="20" fill="${S.screen==="end"?"#7CF2B0":"#F0745A"}">${S.screen==="end"?"ADMIN OK":"ADMIN"}</text>
-   <text y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="#A8C6CC">${S.screen==="end"?"blog restored":"locked by N0RM4N"}</text></g>
-  ${NODES.map((n,i)=>nodeSVG(i+1,cur)).join("")}
+/* ================= ROOM ART ================= */
+function tag(x,y,n){return S.solved.includes(n)?`<g class="solvedtag" transform="translate(${x} ${y})"><circle r="17"/><path d="M-8 0l5 6 10-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`:""}
+function roomSVG(){
+  let stars="";[[30,40],[80,22],[140,60],[200,30],[250,95],[60,110],[175,120],[110,85]].forEach(([x,y],i)=>stars+=`<circle class="twinkle" style="animation-delay:${-i*.4}s" cx="${x}" cy="${y}" r="${i%3?1.6:2.4}" fill="#fff"/>`);
+  let city="";const bl=[[0,190,50],[45,160,40],[80,200,60],[135,150,45],[175,180,55],[225,140,55]];
+  bl.forEach(([x,y,w])=>{city+=`<rect x="${x}" y="${y}" width="${w}" height="${280-y}" fill="#151A3A"/>`;for(let yy=y+10;yy<270;yy+=18)for(let xx=x+6;xx<x+w-8;xx+=14){if((xx*7+yy*3)%5<2)city+=`<rect class="twinkle" style="animation-delay:${-((xx+yy)%9)/3}s;animation-duration:${4+(xx%5)}s" x="${xx}" y="${yy}" width="6" height="8" fill="#FFD25A"/>`}});
+  let rain="";for(let i=0;i<26;i++){const x=(i*37)%280+5,d=(i*0.13)%0.8;rain+=`<line x1="${x}" y1="0" x2="${x-6}" y2="22" style="animation-delay:${-d}s;animation-duration:${.6+(i%4)*.12}s"/>`}
+  let planks="";for(let y=660;y<900;y+=34){planks+=`<path d="M0 ${y}H1600" stroke="#2E2323" stroke-width="2"/>`;for(let x=((y/34)%2)*120;x<1600;x+=240)planks+=`<path d="M${x} ${y}v34" stroke="#2E2323" stroke-width="2"/>`}
+  let stripes="";for(let x=0;x<1600;x+=60)stripes+=`<rect x="${x}" y="0" width="28" height="650" fill="#fff" opacity=".018"/>`;
+  const books=[[8,"#C0392B",96],[34,"#2D7FF9",88],[56,"#E0901A",100],[84,"#7A4FB5",80],[104,"#1F9D63",94],[132,"#D93A49",86],[156,"#4A5568",98],[182,"#B9770E",90],[206,"#2E86AB",84],[230,"#8E44AD",96]];
+  const shelfBooks=(sy,skip)=>books.map(([x,c,h],i)=>i===skip?"":`<rect x="${x}" y="${sy-h}" width="${20+(i%3)*2}" height="${h}" rx="2" fill="${c}" stroke="#1A1220" stroke-width="1.5"/><rect x="${x+3}" y="${sy-h+12}" width="${14+(i%3)*2}" height="4" fill="#fff" opacity=".35"/>`).join("");
+  return `<svg viewBox="0 0 1600 900" role="img" aria-label="Benjamin's bedroom at night">
+  <defs>
+   <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E2A55"/><stop offset="1" stop-color="#231F42"/></linearGradient>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0F2E"/><stop offset="1" stop-color="#2E2160"/></linearGradient>
+   <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A3734"/><stop offset="1" stop-color="#2E2222"/></linearGradient>
+   <radialGradient id="cone" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE6A8" stop-opacity=".75"/><stop offset="1" stop-color="#FFE6A8" stop-opacity="0"/></radialGradient>
+   <radialGradient id="scr" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#3CF0B4" stop-opacity=".55"/><stop offset="1" stop-color="#3CF0B4" stop-opacity="0"/></radialGradient>
+   <clipPath id="win"><rect x="10" y="10" width="280" height="270"/></clipPath>
+   <clipPath id="scrclip"><rect x="542" y="356" width="156" height="98"/></clipPath>
+  </defs>
+  <rect width="1600" height="650" fill="url(#wall)"/>${stripes}
+  <rect y="640" width="1600" height="14" fill="#1A1730"/>
+  <rect y="654" width="1600" height="246" fill="url(#floor)"/>${planks}
+  <ellipse cx="820" cy="810" rx="380" ry="66" fill="#5E3556" stroke="#7E4A72" stroke-width="8"/><ellipse cx="820" cy="810" rx="320" ry="46" fill="none" stroke="#7E4A72" stroke-width="3" stroke-dasharray="14 10"/>
+
+  <!-- window -->
+  <g class="obj" data-obj="window" tabindex="0" role="button" aria-label="Window" transform="translate(1090 80)">
+   <rect width="300" height="290" fill="#1A1833" stroke="#5B4F7A" stroke-width="10" rx="4"/>
+   <g clip-path="url(#win)"><rect x="10" y="10" width="280" height="270" fill="url(#sky)"/>${stars}<circle cx="232" cy="64" r="26" fill="#F4E9C1"/><circle cx="244" cy="58" r="22" fill="#2A2058" opacity=".35"/>${city}<g class="rain">${rain}</g></g>
+   <path d="M150 10v270M10 145h280" stroke="#5B4F7A" stroke-width="8"/>
+   <rect class="hl" x="-8" y="-8" width="316" height="306" rx="10"/>
+  </g>
+  <path class="curtain" d="M1062 66h56q-8 150 6 330l-62 0q12-170 0-330z" fill="#8A3B62"/>
+  <path class="curtain r" d="M1362 66h56q-12 160 0 330l-62 0q14-180 6-330z" fill="#8A3B62"/>
+  <rect x="1050" y="56" width="380" height="12" rx="6" fill="#B9A06A"/>
+
+  <!-- clock -->
+  <g class="obj" data-obj="clock" tabindex="0" role="button" aria-label="Clock" transform="translate(985 70)">
+   <circle r="36" fill="#F4F1FF" stroke="#14122A" stroke-width="5"/>${[...Array(12)].map((_,i)=>`<path d="M0 -28v6" stroke="#14122A" stroke-width="3" transform="rotate(${i*30})"/>`).join("")}
+   <path d="M0 0L-12 -10" stroke="#14122A" stroke-width="5" stroke-linecap="round"/><path d="M0 0L0 -24" stroke="#14122A" stroke-width="4" stroke-linecap="round" transform="rotate(75)"/>
+   <path class="sec" d="M0 6L0 -28" stroke="#D93A49" stroke-width="2"/><circle r="4" fill="#D93A49"/>
+   <circle class="hl" r="44"/>
+  </g>
+
+  <!-- picture frame (hides a note) -->
+  <g transform="translate(905 150)"><rect x="6" y="6" width="104" height="80" fill="#FFD25A" transform="rotate(4 58 46)"/><text x="58" y="34" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="#1D1A2E" transform="rotate(4 58 46)">ODD − EVEN</text><text x="58" y="52" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="600" fill="#1D1A2E" transform="rotate(4 58 46)">= 0 → ÷11</text><text x="58" y="70" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="#1D1A2E" transform="rotate(4 58 46)">– N0RM4N</text></g>
+  <g id="frameObj" class="obj ${S.frame?"fallen":""}" data-obj="frame" tabindex="0" role="button" aria-label="Crooked picture frame" style="transform-box:fill-box;transform-origin:top center">
+   <g transform="translate(905 150) rotate(-9 58 46)"><rect width="116" height="92" fill="#7A4E33" stroke="#3B2618" stroke-width="3"/><rect x="10" y="10" width="96" height="72" fill="#9FD8E6"/><path d="M10 82l30-34 20 20 18-26 28 40z" fill="#3F7D5A"/><circle cx="84" cy="28" r="8" fill="#FFD25A"/><rect class="hl" x="-8" y="-8" width="132" height="108"/></g>
+  </g>
+
+  <!-- poster -->
+  <g class="obj" data-obj="poster" tabindex="0" role="button" aria-label="Poster" transform="translate(735 110) rotate(2)">
+   <rect width="150" height="200" fill="#FF4F8B" stroke="#14122A" stroke-width="3"/><rect x="12" y="12" width="126" height="78" fill="#fff"/>
+   <rect x="30" y="34" width="90" height="34" rx="17" fill="#2D7FF9"/><rect x="30" y="34" width="45" height="34" rx="17" fill="#D93A49"/>
+   <text x="75" y="120" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="21" fill="#fff">SIGN THE</text><text x="75" y="146" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="21" fill="#fff">PETITION!</text>
+   <text x="75" y="176" text-anchor="middle" font-family="Atkinson Hyperlegible,sans-serif" font-size="12" fill="#fff">Medicine made in Europe</text>
+   <circle cx="10" cy="8" r="5" fill="#FFD25A"/><circle cx="140" cy="8" r="5" fill="#FFD25A"/>
+   <rect class="hl" x="-8" y="-8" width="166" height="216"/>
+  </g>
+
+  <!-- whiteboard (firewall 3) -->
+  <g class="obj fw" data-obj="board" tabindex="0" role="button" aria-label="Whiteboard" transform="translate(380 96)">
+   <g id="boardInner" class="tf">${S.flip?`<rect width="310" height="210" rx="6" fill="#F4F7FA" stroke="#8C96A3" stroke-width="8"/>
+    <text x="22" y="42" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="600" fill="#2D7FF9">a = ? %</text>
+    <text x="22" y="74" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="600" fill="#1D1A2E">a² ?   2a ?</text>
+    <text x="22" y="106" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="600" fill="#D93A49">a ÷ (t − 11)</text>
+    <text x="22" y="138" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="600" fill="#1D1A2E">+ h² + 3h ?</text>
+    <text x="22" y="170" font-family="IBM Plex Mono,monospace" font-size="17" font-weight="600" fill="#1F9D63">+ 7m ...</text>
+    <path d="M220 40q40 30 0 70t10 70" fill="none" stroke="#D93A49" stroke-width="3"/><text x="232" y="196" font-family="VT323,monospace" font-size="22" fill="#D93A49">N0RM4N</text>`
+    :`<rect width="310" height="210" rx="6" fill="#5D6575" stroke="#3E4452" stroke-width="8"/>${[40,80,120,160].map(y=>`<path d="M20 ${y}H290" stroke="#4E5565" stroke-width="3"/>`).join("")}
+    <g transform="rotate(-4 155 105)"><rect x="80" y="76" width="150" height="60" fill="#FFF3B0"/><text x="155" y="102" text-anchor="middle" font-family="VT323,monospace" font-size="24" fill="#D93A49">DO NOT FLIP!</text><text x="155" y="124" text-anchor="middle" font-family="VT323,monospace" font-size="18" fill="#1D1A2E">– N0RM4N</text></g>`}</g>
+   <rect x="-6" y="214" width="322" height="10" rx="3" fill="#8C96A3"/>
+   <rect class="hl" x="-12" y="-12" width="334" height="244" rx="10"/>
+   ${tag(300,0,3)}
+  </g>
+
+  <!-- bookshelf -->
+  <g transform="translate(50 170)">
+   <rect width="280" height="480" fill="#5A3E2B" stroke="#33221A" stroke-width="6"/>
+   <rect x="10" y="10" width="260" height="460" fill="#3E2A1E"/>
+   ${[120,240,360].map(y=>`<rect x="6" y="${y}" width="268" height="14" fill="#6E4C34"/>`).join("")}
+   <rect x="6" y="466" width="268" height="14" fill="#6E4C34"/>
+   <g class="obj" data-obj="books" tabindex="0" role="button" aria-label="Books">
+    <g transform="translate(10 0)">${shelfBooks(120,-1).replace(/y="(-?\d+)"/g,(m,v)=>`y="${Math.max(18,+v)}"`)}</g>
+    <g transform="translate(10 0)">${shelfBooks(240,4)}</g>
+    <g transform="translate(10 0)">${shelfBooks(466,7).replace(/height="(\d+)"/g,(m,v)=>+v>40?`height="${Math.min(+v,90)}"`:m)}</g>
+   </g>
+   <g transform="translate(18 252)"><rect x="0" y="62" width="110" height="20" rx="3" fill="#2D7FF9"/><rect x="6" y="44" width="96" height="18" rx="3" fill="#E0901A"/><rect x="2" y="28" width="104" height="16" rx="3" fill="#1F9D63"/><rect x="134" y="20" width="70" height="80" rx="6" fill="#B9A06A"/><circle cx="169" cy="44" r="14" fill="#8C6D3A"/><path d="M150 100v-24h38v24" fill="#8C6D3A"/></g>
+   <g class="obj fw" data-obj="dict" tabindex="0" role="button" aria-label="A book that sticks out">
+    <g transform="translate(108 138) rotate(-6)"><rect width="34" height="104" rx="3" fill="#F4E9C1" stroke="#1A1220" stroke-width="2"/><rect x="4" y="10" width="26" height="22" fill="#D93A49"/><text x="17" y="70" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="11" fill="#1A1220" transform="rotate(-90 17 70)">DICTIONARY</text><rect class="hl" x="-8" y="-8" width="50" height="120"/></g>
+    ${tag(150,140,4)}
+   </g>
+   <g transform="translate(150 60)"><rect x="0" y="40" width="36" height="20" fill="#6E4C34"/><circle cx="18" cy="24" r="22" fill="#2D7FF9" stroke="#1A1220" stroke-width="2"/><path d="M4 18q10-6 14 4t14-4" fill="#1F9D63"/></g>
+  </g>
+
+  <!-- desk -->
+  <rect x="395" y="468" width="530" height="20" rx="3" fill="#8A5A3B" stroke="#4E3220" stroke-width="3"/>
+  <rect x="412" y="488" width="18" height="162" fill="#6E4630"/>
+  <!-- drawer cabinet (firewall 2) -->
+  <g class="obj fw" data-obj="drawer" tabindex="0" role="button" aria-label="Desk drawer">
+   <rect x="730" y="488" width="180" height="162" fill="#7A4E33" stroke="#4E3220" stroke-width="3"/>
+   <rect x="742" y="500" width="156" height="66" rx="4" fill="#8E5D3E" stroke="#4E3220" stroke-width="2"/><rect x="742" y="574" width="156" height="66" rx="4" fill="#8E5D3E" stroke="#4E3220" stroke-width="2"/>
+   <rect x="800" y="526" width="40" height="10" rx="5" fill="#D9C08A"/><rect x="800" y="600" width="40" height="10" rx="5" fill="#D9C08A"/>
+   <rect x="790" y="508" width="60" height="14" fill="#fff"/><text x="820" y="519" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#1D1A2E">USERS</text>
+   <rect class="hl" x="722" y="480" width="196" height="178" rx="6"/>
+   ${tag(905,495,2)}
+  </g>
+  <!-- tower (firewall 5) -->
+  <g class="obj fw" data-obj="tower" tabindex="0" role="button" aria-label="Server tower" transform="translate(940 490)">
+   <rect width="74" height="160" rx="6" fill="#20213A" stroke="#0E0F1F" stroke-width="3"/>
+   <rect x="10" y="14" width="54" height="8" rx="2" fill="#0E0F1F"/><rect x="10" y="28" width="54" height="8" rx="2" fill="#0E0F1F"/>
+   <circle class="led" cx="18" cy="56" r="4" fill="#3CF0B4"/><circle class="led" cx="32" cy="56" r="4" fill="#FF4F8B"/><circle class="led" cx="46" cy="56" r="4" fill="#3CF0B4"/><circle class="led" cx="60" cy="56" r="4" fill="#FFD25A"/>
+   ${[78,90,102,114,126,138].map(y=>`<rect x="12" y="${y}" width="50" height="4" rx="2" fill="#33355A"/>`).join("")}
+   <rect x="16" y="66" width="42" height="9" fill="#FF4F8B"/><text x="37" y="74" text-anchor="middle" font-family="VT323,monospace" font-size="11" fill="#fff">FIREWALL</text>
+   <rect class="hl" x="-8" y="-8" width="90" height="176" rx="8"/>
+   ${tag(72,0,5)}
+  </g>
+  <!-- plant -->
+  <g class="obj" data-obj="plant" tabindex="0" role="button" aria-label="Plant" transform="translate(1030 540)">
+   <g><path class="leaf" d="M30 50q-30-40-10-70 16 30 10 70z" fill="#2F8F5B"/><path class="leaf" d="M34 50q20-50 44-56-6 36-44 56z" fill="#3FA86C"/><path class="leaf" d="M28 52q-34-10-40-40 30 4 40 40z" fill="#2F8F5B"/></g>
+   <path d="M6 50h52l-8 60H14z" fill="#C8643B" stroke="#7A3A20" stroke-width="3"/>
+   <rect class="hl" x="-20" y="-30" width="106" height="148"/>
+  </g>
+
+  <!-- desk items -->
+  <g class="obj" data-obj="lamp" tabindex="0" role="button" aria-label="Desk lamp">
+   <polygon class="lightcone" points="478,402 390,468 600,468" fill="url(#cone)"/>
+   <ellipse cx="440" cy="466" rx="34" ry="7" fill="#2B2A3A"/><path d="M440 462L462 410L488 394" fill="none" stroke="#2B2A3A" stroke-width="7" stroke-linecap="round"/>
+   <path d="M470 384l38 -4 6 26z" fill="${S.lamp?"#FFD25A":"#4A4860"}" stroke="#14122A" stroke-width="3"/>
+   <rect class="hl" x="398" y="368" width="126" height="108" rx="8"/>
+  </g>
+  <g class="obj fw" data-obj="laptop" tabindex="0" role="button" aria-label="Laptop">
+   <ellipse class="screenglow" cx="620" cy="410" rx="170" ry="110" fill="url(#scr)" style="transition:opacity 1s"/>
+   <rect x="535" y="350" width="170" height="110" rx="8" fill="#1B1C2E" stroke="#0B0B16" stroke-width="3"/>
+   <rect x="542" y="356" width="156" height="98" fill="#0B0F1E"/>
+   <g clip-path="url(#scrclip)">${S.screen==="end"
+     ?`<text x="620" y="400" text-anchor="middle" font-family="VT323,monospace" font-size="26" fill="#3CF0B4">BLOG</text><text x="620" y="426" text-anchor="middle" font-family="VT323,monospace" font-size="26" fill="#3CF0B4">RESTORED</text>`
+     :`<g class="glitch"><text x="620" y="392" text-anchor="middle" font-family="VT323,monospace" font-size="30" fill="#FF4F8B">HACKED</text><text x="620" y="414" text-anchor="middle" font-family="VT323,monospace" font-size="16" fill="#3CF0B4">by N0RM4N</text></g><text x="620" y="440" text-anchor="middle" font-family="VT323,monospace" font-size="16" fill="#7C86B8">${S.solved.includes(1)?"admin: "+S.solved.length+"/6":"login: _ _ _"}</text><rect class="scan-line" x="542" y="356" width="156" height="3" fill="#3CF0B4" opacity=".25"/>`}</g>
+   <path d="M520 460h200l14 10H506z" fill="#2B2C40" stroke="#0B0B16" stroke-width="2"/>
+   <rect class="hl" x="500" y="340" width="240" height="140" rx="10"/>
+   ${tag(712,348,1)}
+  </g>
+  <g class="obj" data-obj="mug" tabindex="0" role="button" aria-label="Mug" transform="translate(752 420)">
+   <g class="steam"><path d="M10 -6q-6-8 0-16t0-16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 -6q-6-8 0-16t0-16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M30 -6q-6-8 0-16t0-16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+   <rect width="40" height="48" rx="6" fill="#F4F1FF" stroke="#14122A" stroke-width="3"/><path d="M40 12q16 0 16 12t-16 12" fill="none" stroke="#14122A" stroke-width="4"/><text x="20" y="32" text-anchor="middle" font-family="VT323,monospace" font-size="16" fill="#FF4F8B">&lt;3</text>
+   <rect class="hl" x="-8" y="-40" width="72" height="96"/>
+  </g>
+  <g class="obj" data-obj="pills" tabindex="0" role="button" aria-label="Pill bottle" transform="translate(838 412)">
+   <rect x="2" y="0" width="32" height="12" rx="2" fill="#F4F1FF" stroke="#14122A" stroke-width="2.5"/><rect y="12" width="36" height="46" rx="5" fill="#E0901A" stroke="#14122A" stroke-width="2.5" opacity=".95"/><rect x="5" y="22" width="26" height="22" fill="#fff"/><text x="18" y="37" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" font-weight="600" fill="#1D1A2E">Rx</text>
+   <rect class="hl" x="-8" y="-8" width="52" height="74"/>
+  </g>
+
+  <!-- bed -->
+  <g transform="translate(1100 440)">
+   <rect x="440" y="0" width="34" height="250" rx="6" fill="#4E2F44"/>
+   <rect x="0" y="110" width="474" height="110" rx="10" fill="#5B3A4E"/>
+   <rect x="0" y="80" width="450" height="60" rx="16" fill="#E9E4F5"/>
+   <ellipse cx="380" cy="80" rx="62" ry="26" fill="#F4F1FF" stroke="#C8C0DA" stroke-width="3"/>
+   <path d="M0 96q120-20 330 0v70H0z" fill="#3F6E8F"/><path d="M40 110q60 16 120 0M190 112q60 14 110 0" stroke="#2F5A78" stroke-width="4" fill="none"/>
+   <rect x="0" y="210" width="14" height="40" fill="#4E2F44"/><rect x="430" y="210" width="14" height="40" fill="#4E2F44"/>
+  </g>
+  <!-- phone (firewall 6) -->
+  <g class="obj fw" data-obj="phone" tabindex="0" role="button" aria-label="Phone">
+   <g transform="translate(1290 520)"><g class="buzz"><rect width="44" height="78" rx="8" fill="#14122A" stroke="#0B0A1C" stroke-width="3"/><rect x="5" y="9" width="34" height="56" rx="3" fill="#2D7FF9"/><text x="22" y="42" text-anchor="middle" font-family="VT323,monospace" font-size="16" fill="#fff">Oma</text></g></g>
+   ${S.solved.includes(6)?"":`<g transform="translate(1340 500)"><g class="badge"><circle r="16" fill="#FF4F8B" stroke="#fff" stroke-width="3"/><text y="6" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="16" fill="#fff">3</text></g></g>`}
+   <rect class="hl" x="1268" y="490" width="100" height="120" rx="10"/>
+   ${tag(1340,510,6)}
+  </g>
+
+  <!-- cat -->
+  <g id="cat" class="obj ${S.cat?"moved":""}" data-obj="cat" tabindex="0" role="button" aria-label="Cat">
+   <g transform="translate(760 560)">
+    <path class="tail" d="M118 120q40-6 34-50" fill="none" stroke="#E07B39" stroke-width="12" stroke-linecap="round"/>
+    <ellipse cx="78" cy="98" rx="56" ry="38" fill="#E8893F" stroke="#7A3E14" stroke-width="3"/>
+    <path d="M40 106q14 10 40 6M66 70q10 20 34 18" stroke="#B5601F" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="56" r="34" fill="#E8893F" stroke="#7A3E14" stroke-width="3"/>
+    <path d="M14 36L12 6 34 26zM66 36L70 6 48 26z" fill="#E8893F" stroke="#7A3E14" stroke-width="3" stroke-linejoin="round"/>
+    <g class="blinkeye"><ellipse cx="28" cy="54" rx="5" ry="7" fill="#14122A"/><ellipse cx="54" cy="54" rx="5" ry="7" fill="#14122A"/></g>
+    <path d="M37 66l4 4 4-4z" fill="#FF4F8B"/><path d="M41 70q-4 6-10 4M41 70q4 6 10 4" stroke="#7A3E14" stroke-width="2" fill="none"/>
+    <path d="M10 66h-22M10 72l-20 6M72 66h22M72 72l20 6" stroke="#fff" stroke-width="2"/>
+    <rect class="hl" x="-28" y="0" width="190" height="146" rx="14"/>
+   </g>
+  </g>
   </svg>`;
 }
-function mapView(){
-  const cur=nextLock();
-  const t=cur<=6?ROOMS[cur-1].t:"";
-  return `<section class="stack"><div class="maphead"><div><div class="eyebrow">Benjamin's server · your way in</div><h2>Network map</h2><p>${cur<=6?`Next: Firewall ${cur} – ${t}. Tap the glowing firewall.`:"All firewalls are open!"}</p></div>
-  ${cur<=6?`<button class="btn primary" type="button" data-act="room" data-n="${cur}">Go to firewall ${cur}</button>`:""}</div>
-  <div class="mapwrap">${mapSVG()}</div></section>`;
-}
-function confetti(){
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);
-  const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;
-  const cols=["#F0745A","#FFC845","#2FB872","#2AA3B4","#FFFFFF"];
-  const P=Array.from({length:140},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
-  let t=0;(function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<200)requestAnimationFrame(f);else c.remove()})();
-}
 
-/* ---------- ROOMS ---------- */
+/* ================= PUZZLES ================= */
 const ROOMS=[
-{t:"The login screen", read:"the whole blog post and all comments (pp. 44–45, ll. 1–50).",
- say:"<p>N0RM4N has changed my login. The new one is a number – and he loves strange number systems.</p><p>Decide whether each statement is <b>true</b>, <b>false</b> or <b>not in the text</b>. Then turn your answers into a number in <b>base 3</b>.</p>",
+{t:"The login screen", obj:"Laptop", read:"the whole blog post and all comments (pp. 44–45, ll. 1–50).",
+ say:"<p>N0RM4N has changed my login. The new one is a number – and he loves strange number systems.</p><p>Decide: <b>true</b>, <b>false</b> or <b>not in the text</b>? Then turn your answers into a number in <b>base 3</b>.</p>",
  hints:["Statement 5: why exactly did the Admin delete the comment? Read line 41. Statement 4: does Benjamin ever say that he was in India himself?","Your six base-3 digits are 2 1 1 0 1 2. Now multiply each digit by its place value and add."]},
-{t:"The user database", read:"the comments (ll. 32–50) and the last part of the blog post (ll. 25–31).",
- say:"<p>The hacker mixed up my user database. Every user has a secret <b>prime number ID</b>.</p><p>Who could have written these sentences? Match each sentence to a user. Then calculate the weighted sum.</p>",
- hints:["Sentence 6: who uses the word 'backward' (l. 44)? Sentence 2 and 7: who works in healthcare (l. 48–50)? Two users appear twice.","The IDs in order are 7, 11, 3, 2, 5, 7, 11. Now calculate 1·7 + 2·11 + 3·3 + …"]},
-{t:"The hacker's algorithm", read:"lines 7–20 and the comments (ll. 32–50). Look at the times of the comments!",
- say:"<p>N0RM4N wrote a little program. It runs through six steps – but every step has two paths, and only the text tells you which path is true.</p><p>Run the algorithm in your head (or on paper). No calculator needed – but careful with the order of operations!</p>",
+{t:"The user database", obj:"Desk drawer", read:"the comments (ll. 32–50) and the last part of the blog post (ll. 25–31).",
+ say:"<p>The drawer is full of printouts – N0RM4N mixed up my user database. Every user has a secret <b>prime number ID</b>.</p><p>Who could have written these sentences? Then calculate the weighted sum.</p>",
+ hints:["Sentence 6: who uses the word 'backward' (l. 44)? Sentences 2 and 7: who works in healthcare (ll. 48–50)? Two users appear twice.","The IDs in order are 7, 11, 3, 2, 5, 7, 11. Now calculate 1·7 + 2·11 + 3·3 + …"]},
+{t:"The hacker's algorithm", obj:"Whiteboard", read:"lines 7–20 and the comments (ll. 32–50). Look at the times of the comments!",
+ say:"<p>So that's what was on the back of my whiteboard! N0RM4N's algorithm runs through six steps – but every step has two paths, and only the text tells you which one is true.</p>",
  hints:["Step 3: KimAmberley wrote 16 hours ago, Norman67 1 hour ago. Does Kim agree with Benjamin (l. 48)?","After step 3 your number is 2500."]},
-{t:"The corrupted dictionary", read:"the whole blog post. You need words from the same word family as the words in brackets.",
- say:"<p>The hacker deleted words from my new post. Repair them with words from the same <b>word family</b>.</p><p>Then solve the little maths problems: each result tells you which letter of your word goes into the password.</p>",
+{t:"The corrupted dictionary", obj:"Dictionary", read:"the whole blog post. You need words from the same word family as the words in brackets.",
+ say:"<p>Inside my dictionary there's a printout of my new post – and the hacker has cut out words. Repair them with words from the same <b>word family</b>.</p><p>Then solve the maths: each result tells you which letter of your word goes into the password.</p>",
  hints:["Gap 1 needs an adjective, gaps 2–6 need nouns. Gap 5 has two correct forms, but both give the same letter.","The password is something you should always check when you read news online."]},
-{t:"The modal firewall", read:"the 'Language detectives' box and the blog post (ll. 16–31).",
- say:"<p>This firewall only accepts perfect grammar. Each modal on the dial has a number. Find the one that fits each sentence – in <b>meaning</b> and in <b>form</b>.</p><p>Every modal is used <b>once at most</b>. Three of them are traps.</p>",
+{t:"The modal firewall", obj:"Server tower", read:"the 'Language detectives' box and the blog post (ll. 16–31).",
+ say:"<p>My server! The firewall only accepts perfect grammar. Each modal on the dial has a number – find the one that fits each sentence in <b>meaning</b> and <b>form</b>.</p><p>Every modal is used <b>once at most</b>. Three of them are traps.</p>",
  hints:["'needn't have' = it wasn't necessary, but you did it. 'couldn't have' = it is impossible. 'could have' = a chance that nobody used.","The code starts with 2, 1, 8."]},
-{t:"The chemist's message", read:"the article on this page carefully. Your grandma only speaks German.",
- say:"<p>Last firewall! My grandma read this article on my blog and is worried. She sent me three questions in German.</p><p>Choose the best German answer for each question: <b>complete</b>, <b>correct</b> and <b>natural German</b> – no word-for-word translation.</p>",
+{t:"Grandma's messages", obj:"Phone", read:"the article on this page carefully. Grandma only speaks German.",
+ say:"<p>Three messages from Grandma! She read a guest post on my blog and is worried. Help me answer her.</p><p>Choose the best German answer: <b>complete</b>, <b>correct</b> and <b>natural German</b> – no word-for-word translation.</p>",
  hints:["Watch out for answers that are correct but incomplete, and for answers that contain information which is not in the article.","Answer to question 2: D."]}
 ];
+const FWOBJ={laptop:1,drawer:2,board:3,dict:4,tower:5,phone:6};
 
 function lockArea(n,label,ph,mode){
   const cool=S.cool[n]&&S.cool[n]>Date.now();
   return `<div class="lock"><label for="code${n}">${label}</label>
   <div class="row"><input class="field code" id="code${n}" autocomplete="off" autocapitalize="characters" spellcheck="false" ${mode==="num"?'inputmode="numeric"':''} placeholder="${ph}" ${cool?"disabled":""}>
-  <button class="btn primary" type="button" data-act="unlock" data-n="${n}" ${cool?"disabled":""}>Unlock</button></div>
+  <button class="btn neon" type="button" data-act="unlock" data-n="${n}" ${cool?"disabled":""}>Unlock</button></div>
   <p class="fb" id="fb${n}" role="status">${cool?"The firewall is blocked. Wait a moment …":""}</p></div>`;
 }
 function hintArea(n){
   const h=S.hints[n]||0, r=ROOMS[n-1];
   let out=`<div class="hints">`;
-  if(h>=1) out+=`<div class="hint">${benji()}<div><b>Hint 1:</b> ${r.hints[0]}</div></div>`;
-  if(h>=2) out+=`<div class="hint">${benji()}<div><b>Hint 2:</b> ${r.hints[1]}</div></div>`;
-  if(h<2) out+=`<div class="row"><button class="btn ghost" type="button" data-act="hint" data-n="${n}">Get hint ${h+1} (costs ${h===0?1:2} min)</button></div>`;
+  if(h>=1) out+=`<div class="hint"><div><b>Hint 1:</b> ${r.hints[0]}</div></div>`;
+  if(h>=2) out+=`<div class="hint"><div><b>Hint 2:</b> ${r.hints[1]}</div></div>`;
+  if(h<2&&!S.solved.includes(n)) out+=`<div class="row"><button class="btn ghost" type="button" data-act="hint" data-n="${n}">Get hint ${h+1} (costs ${h===0?1:2} min)</button></div>`;
   return out+`</div>`;
 }
-function shell(n,inner){
+function done(n){return S.solved.includes(n)?`<div class="lock"><label>Firewall ${n} is open</label><p class="fb good">Fragment found: ${DIGITS[n-1]}</p></div>`:""}
+function sheet(n,inner){
   const r=ROOMS[n-1];
-  return `<section class="stack">
-   <button class="btn ghost backmap" type="button" data-act="map">← Network map</button>
-   <div><div class="eyebrow">Firewall ${n} of 6</div><h2>${r.t}</h2></div>
-   ${scene(r.say)}
-   <div class="read">${ICON.book}<span>Read first: ${r.read}</span></div>
-   ${inner}${hintArea(n)}</section>`;
+  return `<div class="closebar"><div class="eyebrow">Firewall ${n} of 6 · ${r.obj}</div><button class="btn ghost" type="button" data-act="closesheet">← Back to the room</button></div>
+   <h2>${r.t}</h2>
+   <div class="say"><div class="av">${benji()}</div><div class="bub">${r.say}</div></div>
+   <div class="read">${BOOK}<span>Read first: ${r.read}</span></div>
+   ${inner}${hintArea(n)}`;
 }
-
-const R={};
+const P={};
 const R1=["Before he read the article, Benjamin believed that his medication was produced in Europe.",
  "According to Benjamin, most of the drugs from Asia are complicated medicines.",
  "The workers in the Indian factories are paid well.",
  "Benjamin has visited a medicine factory in India.",
  "The Admin deleted a comment because it contained fake news.",
  "Heythere333 thinks it is dangerous to leave the production in China."];
-R[1]=()=>{
-  let t=`<div class="paper stack"><h3>Step 1: True, false or not in the text?</h3>
+P[1]=()=>{
+  let t=`<div class="box stack"><h3>Step 1: True, false or not in the text?</h3>
   <div class="scroll"><table class="tfn"><thead><tr><th>Statement</th><th class="c">True</th><th class="c">False</th><th class="c">Not in text</th></tr></thead><tbody>`;
   R1.forEach((s,i)=>{t+=`<tr><td>${i+1}. ${s}</td>`;[["T",2],["F",1],["N",0]].forEach(([l,k])=>{t+=`<td class="c"><button type="button" class="cell ${S.r1[i]===k?"on":""}" data-act="r1" data-i="${i}" data-k="${k}" aria-label="Statement ${i+1}: ${l}">${l}</button></td>`});t+=`</tr>`});
   t+=`</tbody></table></div>
@@ -368,7 +540,7 @@ R[1]=()=>{
   <div class="term"><b>N0RM4N:</b> My login is written in base 3, where <b>True = 2</b>, <b>False = 1</b> and <b>Not in the text = 0</b>.<br>Statement 1 is the digit with the highest place value, statement 6 the one with the lowest.<br><span class="dim">// Type the login as a normal (base-10) number.</span></div>
   <div class="math">Example: the base-3 number <code>1 2 0</code> means 1·3² + 2·3¹ + 0·3⁰ = 9 + 6 + 0 = <code>15</code>.
   <table class="ptab"><tr><td>Statement</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>Place value</td><td>3⁵</td><td>3⁴</td><td>3³</td><td>3²</td><td>3¹</td><td>3⁰</td></tr></table></div></div>`;
-  return shell(1,t+lockArea(1,"Login (base-10 number)","___","num"));
+  return sheet(1,t+(done(1)||lockArea(1,"Login (base-10 number)","___","num")));
 };
 const USERS=[["Benjamin",2],["Norman67",3],["Heythere333",5],["othepal",7],["KimAmberley",11]];
 const R2=["“We shouldn't bring the factories home – we should make the conditions over there better.”",
@@ -378,15 +550,15 @@ const R2=["“We shouldn't bring the factories home – we should make the condi
  "“One accident in a single factory can be enough to stop the supply of a medicine.”",
  "“Moving production back to Europe sounds to me like going backwards.”",
  "“Better protection is not enough – our hospitals also need more workers.”"];
-R[2]=()=>{
-  let t=`<div class="paper stack"><h3>User IDs (prime numbers)</h3><div class="ulist">${USERS.map(u=>`<div><i>${u[1]}</i>${u[0]}</div>`).join("")}</div>
+P[2]=()=>{
+  let t=`<div class="box stack"><h3>User IDs (prime numbers)</h3><div class="ulist">${USERS.map(u=>`<div><i>${u[1]}</i>${u[0]}</div>`).join("")}</div>
   <h3>Who could have written these sentences? Users can appear more than once.</h3>`;
   R2.forEach((s,i)=>{t+=`<div class="mrow"><div class="s">${i+1}. ${s}</div><div class="pick">${USERS.map(u=>`<button type="button" class="${S.r2[i]===u[0]?"on":""}" data-act="r2" data-i="${i}" data-u="${u[0]}">${u[0]}</button>`).join("")}</div></div>`});
   t+=`<div class="term"><b>N0RM4N:</b> The code is the weighted sum<br>code = 1·ID₁ + 2·ID₂ + 3·ID₃ + 4·ID₄ + 5·ID₅ + 6·ID₆ + 7·ID₇<br><span class="dim">// IDₖ = the ID of the user who wrote sentence k</span></div></div>`;
-  return shell(2,t+lockArea(2,"Code (number)","___","num"));
+  return sheet(2,t+(done(2)||lockArea(2,"Code (number)","___","num")));
 };
-R[3]=()=>{
-  const t=`<div class="paper"><h3>Run the algorithm. In every step only one path is true.</h3><ol class="steps">
+P[3]=()=>{
+  const t=`<div class="box"><h3>Run the algorithm. In every step only one path is true.</h3><ol class="steps">
   <li class="start"><div>Let <code>a</code> = the percentage of our drugs and medicine that, according to Benjamin, are produced in India and China (use the number in the text).</div></li>
   <li><div>If Benjamin is talking about <b>complicated medication</b>: <code>a = a − 45</code>.<br>If he is talking about <b>simple drugs like aspirin</b>: <code>a = a + 10</code>.</div></li>
   <li><div>If the production was moved to Asia because the <b>standards are lower and costs are lower</b>: <code>a = a²</code>.<br>If it was moved because the factories there are <b>cleaner</b>: <code>a = 2a</code>.</div></li>
@@ -394,7 +566,7 @@ R[3]=()=>{
   <li><div>Let <code>h</code> = how many hours ago othepal wrote the comment.<br>If othepal wants to <b>move production back to Europe</b>: <code>a = a + h</code>.<br>If othepal wants to <b>keep production in Asia</b>: <code>a = a + h² + 3h</code>.</div></li>
   <li><div>Let <code>m</code> = how many hours ago the Admin wrote the message.<br>If the Admin deleted a comment because of its <b>language</b>: <code>a = a + 7m</code>.<br>If because of <b>fake news</b>: <code>a = a − 100</code>.</div></li>
   </ol></div>`;
-  return shell(3,t+lockArea(3,"Code (4 digits)","____","num"));
+  return sheet(3,t+(done(3)||lockArea(3,"Code (4 digits)","____","num")));
 };
 const BOARD=[
  ["Benjamin thinks that companies must meet the ","necessity"," social and environmental standards.","√25"],
@@ -403,16 +575,16 @@ const BOARD=[
  [" Benjamin wants the ","produce"," of medicines to come back to Europe.","√(3² − 5)"],
  [" KimAmberley is worried about Europe's ","depend"," on the Asian market.","∛729"],
  [" But othepal would prefer a new trading ","agree"," with Asia.","2² · 1⁷"]];
-R[4]=()=>{
-  let t=`<div class="paper"><h3>Complete each gap with a word from the same word family as the word in brackets. Then work out the maths in [ ]: the result tells you which letter of your word goes into the password.</h3>
+P[4]=()=>{
+  let t=`<div class="box"><h3>Complete each gap with a word from the same word family as the word in brackets. Then work out the maths in [ ]: the result tells you which letter of your word goes into the password.</h3>
   <div class="board"><div class="board-h"><span>BENJAMIN'S BLOG</span><span>NEW POST · DRAFT (CORRUPTED)</span></div><p>`;
   BOARD.forEach((b,i)=>{const ok=S.r4ok.includes(i);t+=`${b[0]}<span class="gap"><input id="g${i}" class="${ok?"ok":""}" value="${esc(S.r4[i]||"")}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Gap ${i+1}, word family ${b[1]}" ${ok?"readonly":""}><span class="src">(${b[1]})</span><span class="pos">[${b[3]}]</span></span>${b[2]}`});
   t+=`</p></div><div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-act="r4check">Check my words</button></div><p class="fb" id="fb4w" role="status"></p></div>`;
-  return shell(4,t+lockArea(4,"Password (6 letters) – take the letters from your words","______","word"));
+  return sheet(4,t+(done(4)||lockArea(4,"Password (6 letters) – take the letters from your words","______","word")));
 };
 const DIAL=[["0","must have"],["1","should have"],["2","shouldn't have"],["3","could have"],["4","couldn't have"],["5","may"],["6","needn't have"],["7","have to"],["8","wouldn't have"],["9","must"]];
-R[5]=()=>{
-  let t=`<div class="paper stack"><h3>Find the modal that fits each gap. The code is the seven dial numbers in the order of the sentences.</h3><div class="dial">`;
+P[5]=()=>{
+  let t=`<div class="box stack"><h3>Find the modal that fits each gap. The code is the seven dial numbers in the order of the sentences.</h3><div class="dial">`;
   DIAL.forEach(d=>t+=`<div><i>${d[0]}</i>${d[1]}</div>`);
   t+=`</div><ol class="sent">
   <li>1. Benjamin is angry: “Our governments <span class="blank"></span> allowed the production to move to Asia.”</li>
@@ -423,7 +595,7 @@ R[5]=()=>{
   <li>6. Benjamin bought fifty expensive masks in a panic. Later his hospital gave him free ones, so he <span class="blank"></span> spent all that money.</li>
   <li>7. Europe had the money and the experts. It <span class="blank"></span> built new factories long ago – but nobody did it.</li></ol>
   <p style="margin:0">Careful: each modal is used once at most, and some words on the dial don't fit grammatically.</p></div>`;
-  return shell(5,t+lockArea(5,"Code (7 digits)","_______","num"));
+  return sheet(5,t+(done(5)||lockArea(5,"Code (7 digits)","_______","num")));
 };
 const ARTICLE=`<div class="article"><h3>Empty shelves at the chemist's</h3><div class="by">Guest post on Benjamin's blog · by a pharmacist from Manchester</div>
 <p>In the winter of 2022, many parents in Germany and the UK went from chemist to chemist – but they could not find fever syrup for their children. Even some common antibiotics were hard to get.</p>
@@ -431,115 +603,160 @@ const ARTICLE=`<div class="article"><h3>Empty shelves at the chemist's</h3><div 
 <p>Since then, politicians have been discussing how Europe can become less dependent. One idea is to pay more for important medicines if they are produced in Europe. Another is to make companies keep bigger stocks, so that there is enough for at least six months.</p>
 <p>But critics warn that medicines will become more expensive – and that it could take ten years or more to build new factories.</p></div>`;
 const QS=[
- ["„Warum gab es damals in den Apotheken keinen Fiebersaft für Kinder?“",
+ ["Warum gab es damals in den Apotheken keinen Fiebersaft für Kinder?",
   [["A","Weil die Fabriken in Deutschland den Saft absichtlich zurückgehalten haben, um die Preise zu erhöhen."],
    ["B","Weil viele Kinder gleichzeitig krank waren und die Nachfrage plötzlich stieg. Außerdem werden die Wirkstoffe nur in wenigen Fabriken in China und Indien hergestellt – hat eine davon ein Problem, merkt das die ganze Welt."],
    ["C","Mehr Kinder als gewöhnlich waren krank zur gleichen Zeit, so die Nachfrage ging plötzlich hoch."],
    ["D","Weil die Eltern zu viel Fiebersaft auf Vorrat gekauft haben."]]],
- ["„Und warum stellen europäische Firmen diese Medikamente nicht einfach selbst her?“",
+ ["Und warum stellen europäische Firmen diese Medikamente nicht einfach selbst her?",
   [["A","Weil es in Europa keine Fabriken gibt, die solche Medikamente herstellen können."],
    ["B","Weil es zehn Jahre oder länger dauert."],
    ["C","Weil billige Medikamente bringen Firmen sehr wenig Geld, einige europäische Firmen hatten gestoppt, sie zu produzieren."],
    ["D","Weil man mit billigen Medikamenten kaum Geld verdient – deshalb haben einige europäische Firmen die Produktion eingestellt."]]],
- ["„Was will die Politik jetzt machen – und gibt es auch Kritik daran?“",
+ ["Was will die Politik jetzt machen – und gibt es auch Kritik daran?",
   [["A","Man überlegt, mehr für wichtige Medikamente zu bezahlen, wenn sie in Europa hergestellt werden, und Firmen zu größeren Vorräten für mindestens sechs Monate zu verpflichten. Kritiker warnen, dass Medikamente teurer werden und neue Fabriken zehn Jahre oder länger brauchen."],
    ["B","Die Politik will ab sofort alle Medikamente in Europa herstellen lassen. Kritik gibt es daran keine."],
    ["C","Firmen sollen größere Vorräte anlegen, damit es für mindestens sechs Monate reicht."],
    ["D","Medikamente sollen billiger werden, damit Eltern mehr davon kaufen können."]]]];
-R[6]=()=>{
-  let t=`${ARTICLE}<div class="paper stack"><h3>Grandma's three questions. Choose the best German answer for each one.</h3>`;
-  QS.forEach((q,i)=>{t+=`<div class="q"><div class="ask" lang="de">${i+1}. ${q[0]}</div><div class="opts">`;q[1].forEach(o=>{t+=`<button type="button" class="opt ${S.r6[i]===o[0]?"on":""}" data-act="r6" data-i="${i}" data-o="${o[0]}" lang="de" ${S.r6ok?"disabled":""}><b>${o[0]}</b><span>${o[1]}</span></button>`});t+=`</div></div>`});
+P[6]=()=>{
+  let t=`${ARTICLE}<div class="phone"><div class="chat">${QS.map((q,i)=>`<div class="in" lang="de"><div class="nm">Oma · ${i+1}</div>${q[0]}</div>`).join("")}</div></div>
+  <div class="box stack"><h3>Choose the best German answer to each of Grandma's messages.</h3>`;
+  QS.forEach((q,i)=>{t+=`<div class="q"><div class="ask" lang="de">${i+1}. „${q[0]}“</div><div class="opts">`;q[1].forEach(o=>{t+=`<button type="button" class="opt ${S.r6[i]===o[0]?"on":""}" data-act="r6" data-i="${i}" data-o="${o[0]}" lang="de" ${S.solved.includes(6)?"disabled":""}><b>${o[0]}</b><span>${o[1]}</span></button>`});t+=`</div></div>`});
   t+=`</div>`;
-  if(!S.r6ok){t+=`<div class="lock"><div class="row"><button class="btn primary" type="button" data-act="r6check">Send the answers to Grandma</button></div><p class="fb" id="fb6" role="status"></p></div>`;}
-  else{
-    const cool=S.cool[7]&&S.cool[7]>Date.now();
-    t+=`<div class="door"><div class="in stack"><div><div class="eyebrow">Admin login</div><h3>Grandma is happy – and the last firewall is open. Now for the admin password.</h3></div>
-    <div class="term"><b>N0RM4N:</b> The admin password uses each of your six fragment digits <b>exactly once</b>.<br>It is the <b>largest</b> such six-digit number that is <b>divisible by 11</b>.<br><span class="dim">// Remember: a number is divisible by 11 if (sum of the digits in odd positions) − (sum of the digits in even positions) is divisible by 11.</span></div>
-    <div class="row"><input class="field code" id="code7" inputmode="numeric" autocomplete="off" placeholder="______" ${cool?"disabled":""}><button class="btn primary" type="button" data-act="unlock" data-n="7" ${cool?"disabled":""}>Log in</button></div>
-    <p class="fb" id="fb7" role="status">${cool?"The firewall is blocked. Wait a moment …":""}</p></div></div>`;
-  }
-  return shell(6,t);
+  t+=done(6)||`<div class="lock"><label>Send your answers</label><div class="row"><button class="btn neon" type="button" data-act="r6check">Send to Grandma</button></div><p class="fb" id="fb6" role="status"></p></div>`;
+  return sheet(6,t);
 };
-
-/* ---------- SCREENS ---------- */
-function intro(){
-  const resume=S.start&&S.screen==="intro";
-  return `<section class="stack">
-  <div><div class="eyebrow">An escape game · Unit 2, Topic 2 · pp. 44–47</div><h1>Hacked!</h1>
-  <p class="story">Last night Benjamin posted about where our medicine comes from – and asked his readers to sign a petition. This morning his blog was hacked. A user called <b>N0RM4N</b> has locked the admin panel.</p></div>
-  ${scene(`<p>Help! N0RM4N wants to replace my petition with fake news – and the fake post goes online in <b>45 minutes</b>.</p><p>He has built six firewalls. Only people who really understand my post, the comments and a bit of maths will get through. Every firewall gives you one digit of the admin password.</p>`)}
-  <div class="rules">
-   <div><b>Team</b>Work in pairs. Read together, discuss, calculate on paper, then decide.</div>
-   <div><b>Book</b>You need pages 44–47. Line numbers matter.</div>
-   <div><b>Wrong code</b>Costs 30 seconds. Three wrong codes in a row block the firewall for 20 seconds.</div>
-   <div><b>Hints</b>Hint 1 costs 1 minute, hint 2 costs 2 minutes.</div>
-  </div>
-  <div class="lock"><label for="team">Your team name</label>
-  <div class="row"><input class="field" id="team" maxlength="40" autocomplete="off" value="${esc(S.team)}" placeholder="e.g. Lena &amp; Jonas"><button class="btn primary" type="button" data-act="start">${resume?"Continue":"Start the clock"}</button></div>
-  <p class="fb" id="fb0" role="status"></p></div></section>`;
+/* laptop after login: status or final */
+function laptopSheet(){
+  const all=[1,2,3,4,5,6].every(k=>S.solved.includes(k));
+  const st=ROOMS.map((r,i)=>`<div class="${S.solved.includes(i+1)?"ok":""}">${S.solved.includes(i+1)?"✓":"✗"} FW${i+1} · ${r.obj}<br>${S.solved.includes(i+1)?"fragment "+DIGITS[i]:"locked"}</div>`).join("");
+  const cool=S.cool[7]&&S.cool[7]>Date.now();
+  return `<div class="closebar"><div class="eyebrow">Laptop · admin panel</div><button class="btn ghost" type="button" data-act="closesheet">← Back to the room</button></div>
+  <h2>${all?"Admin login":"Firewall status"}</h2>
+  <div class="say"><div class="av">${benji()}</div><div class="bub">${all?"<p>All six firewalls are down! Now the admin password – one last maths problem from N0RM4N.</p>":"<p>I'm logged in, but the admin panel is still locked. The other firewalls are hidden somewhere in my room. Look around – move things, flip things, check everything!</p>"}</div></div>
+  <div class="status">${st}</div>
+  ${all?`<div class="term"><b>N0RM4N:</b> The admin password uses each of your six fragment digits <b>exactly once</b>.<br>It is the <b>largest</b> such six-digit number that is <b>divisible by 11</b>.<br><span class="dim">// A number is divisible by 11 if (sum of the digits in odd positions) − (sum of the digits in even positions) is divisible by 11.</span></div>
+  <div class="lock"><label for="code7">Admin password</label><div class="row"><input class="field code" id="code7" inputmode="numeric" autocomplete="off" placeholder="______" ${cool?"disabled":""}><button class="btn neon" type="button" data-act="unlock" data-n="7" ${cool?"disabled":""}>Log in</button></div><p class="fb" id="fb7" role="status">${cool?"The firewall is blocked. Wait a moment …":""}</p></div>`:""}`;
 }
+
+/* ================= SCREENS ================= */
+function words(s){return (s.trim().match(/\S+/g)||[]).length}
 function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 function elapsed(){if(!S.start)return 0;return((S.end||Date.now())-S.start)/1000}
 function left(){return TOTAL+S.added-elapsed()-S.penalty}
-function words(s){return (s.trim().match(/\S+/g)||[]).length}
+function roomView(){
+  const introCard=S.screen==="intro"?`<div class="intro"><div class="card">
+   <div class="eyebrow">Escape game · Unit 2, Topic 2 · pp. 44–47</div><h1>Hacked!</h1>
+   <p>Last night Benjamin posted about where our medicine comes from and asked his readers to sign a petition. At 23:15 his blog was hacked. A user called <b>N0RM4N</b> cut the power to the main light, locked the admin panel and hid six firewalls <b>somewhere in Benjamin's room</b>.</p>
+   <p>In <b>45 minutes</b> a fake news post goes online. Search the room, find the firewalls and break them.</p>
+   <div class="rules"><div><b>Search</b>Tap things in the room. Some objects hide other objects.</div><div><b>Book</b>You need pages 44–47. Line numbers matter.</div><div><b>Wrong code</b>−30 s. Three in a row block the firewall for 20 s.</div><div><b>Help</b>Hints cost 1–2 min. Scanning the room costs 30 s.</div></div>
+   <label for="team" style="font-weight:700">Your team name</label>
+   <div class="row" style="margin-top:6px"><input class="field" id="team" maxlength="40" autocomplete="off" value="${esc(S.team)}" placeholder="e.g. Lena &amp; Jonas"><button class="btn primary" type="button" data-act="start">Enter the room</button></div>
+   <p class="fb" id="fb0" role="status"></p></div></div>`:"";
+  return `<div class="stage"><div class="roomwrap ${S.lamp?"lit":""}" id="roomwrap"><div class="scroller"><div class="room" id="room">${roomSVG()}<div class="dark" id="dark"></div><div class="vignette"></div></div></div>
+  <div class="toast" id="toast"></div>${introCard}</div><p class="swipe">Swipe sideways to look around the room.</p></div>`;
+}
 function endScreen(){
   const used=elapsed()+S.penalty, l=left(), made=l>=0;
   const hints=Object.values(S.hints).reduce((a,b)=>a+b,0);
   const BQ=["In which line does Benjamin give a percentage?","In which line does Benjamin say that the drugs have to travel all around the world?","In which line does someone ask for more staff in hospitals?"];
-  let b="";BQ.forEach((q,i)=>{const ok=S.bonusOk.includes(i);b+=`<div class="paper"><p>${q}</p><div class="row"><span>Line</span><input class="field" id="b${i}" inputmode="numeric" value="${esc(S.bonus[i]||"")}" ${ok?"readonly":""}><button class="btn ghost" type="button" data-act="bonus" data-i="${i}" ${ok?"disabled":""}>Check</button><span id="bf${i}" class="${ok?"ok-t":""}">${ok?"Correct!":""}</span></div></div>`});
-  return `<section class="stack">
-  <div><div class="eyebrow">${esc(S.team||"Your team")}</div><h1>${made?"Blog restored – just in time!":"You're in – but the fake post went online."}</h1></div>
-  <div class="mapwrap">${mapSVG()}</div>
-  ${scene(made?"<p>You did it! N0RM4N is locked out and my petition is back online. Thank you!</p>":"<p>The fake post was online for a few minutes – but you got me back into my blog. Let's delete it right now!</p>")}
-  <div class="stats"><div><span>Time used</span><b>${fmt(used)}</b></div><div><span>Time left</span><b>${made?fmt(l):"0:00"}</b></div><div><span>Hints</span><b>${hints}</b></div><div><span>Wrong codes</span><b>${S.wrong}</b></div></div>
-  <div class="paper stack"><div><div class="eyebrow">Exit ticket</div><h3>Post your own comment on Benjamin's blog (about 80 words). Do you agree with his petition? Give one argument and one suggestion. Use one phrase for giving your opinion and one past modal (<i>should have / could have / wouldn't have …</i>).</h3></div>
+  let b="";BQ.forEach((q,i)=>{const ok=S.bonusOk.includes(i);b+=`<div class="paperbox"><p>${q}</p><div class="row"><span>Line</span><input class="field" id="b${i}" inputmode="numeric" value="${esc(S.bonus[i]||"")}" ${ok?"readonly":""}><button class="btn ghost" type="button" data-act="bonus" data-i="${i}" ${ok?"disabled":""}>Check</button><span id="bf${i}" class="${ok?"ok-t":""}">${ok?"Correct!":""}</span></div></div>`});
+  return `<div class="stage"><div class="end">
+  <div><div class="eyebrow">${esc(S.team||"Your team")}</div><h1>${made?"Blog restored!":"Back in – but late."}</h1><p style="color:var(--on-muted)">${made?"N0RM4N is locked out, the fake post never went online and Benjamin's petition is back.":"The fake post was online for a few minutes – but you got Benjamin back into his blog and deleted it."}</p></div>
+  <div class="roomwrap lit"><div class="scroller"><div class="room">${roomSVG()}</div></div></div>
+  <div class="stats"><div><span>Time used</span><b>${fmt(used)}</b></div><div><span>Time left</span><b>${made?fmt(l):"0:00"}</b></div><div><span>Hints</span><b>${hints}</b></div><div><span>Wrong codes</span><b>${S.wrong}</b></div><div><span>Objects explored</span><b>${S.seen.length}/${OBJS.length}</b></div></div>
+  <div class="paperbox"><div class="eyebrow">Exit ticket</div><h3>Post your own comment on Benjamin's blog (about 80 words). Do you agree with his petition? Give one argument and one suggestion. Use one phrase for giving your opinion and one past modal (<i>should have / could have / wouldn't have …</i>).</h3>
   <textarea id="ticket" aria-label="Your comment">${esc(S.ticket)}</textarea><div class="wc" id="wc">${words(S.ticket)} words</div></div>
-  <div class="bonus"><div><div class="eyebrow">Bonus vault – for fast teams</div><h3>Find the line. Use your book (pp. 44–45).</h3></div>${b}</div>
-  <p><b>Show this screen to your teacher.</b></p></section>`;
+  <div class="bonus stack"><div><div class="eyebrow">Bonus vault – for fast teams</div><h3 style="font-family:var(--f-head);margin:4px 0">Find the line. Use your book (pp. 44–45).</h3></div>${b}</div>
+  <p><b>Show this screen to your teacher.</b></p></div></div>`;
 }
 function render(){
   const app=$("#app");
-  if(S.screen==="intro")app.innerHTML=intro();
-  else if(S.screen==="end")app.innerHTML=endScreen();
-  else if(S.screen==="map")app.innerHTML=mapView();
-  else app.innerHTML=R[S.screen]();
-  head(); window.scrollTo(0,0);
+  app.innerHTML=S.screen==="end"?endScreen():roomView();
+  head();
+  if(PANEL!==null)openSheet(PANEL,true);
+  bindFlash();
 }
 function head(){
-  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-  let l="";for(let i=1;i<=6;i++){const done=S.solved.includes(i);l+=done?ICON.lockO(css("--ok")):ICON.lockC(S.screen===i?css("--sea"):css("--line"))}
-  $("#locks").innerHTML=l;
-  $("#frag").innerHTML=DIGITS.map((d,i)=>S.solved.includes(i+1)?`<span class="got">${d}</span>`:`<span>?</span>`).join("");
+  $("#notes").innerHTML=DIGITS.map((d,i)=>S.solved.includes(i+1)?`<span class="got">${d}</span>`:`<span>?</span>`).join("");
+  $("#count").innerHTML=`Firewalls <b>${S.solved.length}/6</b> · explored <b>${S.seen.length}/${OBJS.length}</b>`;
   tick();
 }
 function tick(){
   const t=$("#timer");
-  if(!S.start){t.className="timer";t.innerHTML=ICON.clock+"45:00";return}
+  if(!S.start){t.className="timer";t.textContent="45:00";return}
   const l=left();
-  if(l>=0){t.className="timer";t.innerHTML=ICON.clock+fmt(l)}
-  else{t.className="timer late";t.innerHTML=ICON.clock+"live +"+fmt(-l)}
-  for(const k in S.cool){if(S.cool[k]&&S.cool[k]<=Date.now()){delete S.cool[k];save();const inp=$("#code"+k),btn=document.querySelector(`[data-act="unlock"][data-n="${k}"]`);if(inp){inp.disabled=false}if(btn){btn.disabled=false}const f=$("#fb"+k);if(f){f.textContent="";f.className="fb"}}}
+  if(l>=0){t.className="timer"+(l<300?" warn":"");t.textContent=fmt(l)}
+  else{t.className="timer late";t.textContent="LIVE +"+fmt(-l)}
+  for(const k in S.cool){if(S.cool[k]&&S.cool[k]<=Date.now()){delete S.cool[k];save();const inp=$("#code"+k),btn=document.querySelector(`[data-act="unlock"][data-n="${k}"]`);if(inp)inp.disabled=false;if(btn)btn.disabled=false;const f=$("#fb"+k);if(f){f.textContent="";f.className="fb"}}}
 }
 setInterval(tick,1000);
 
-/* ---------- ACTIONS ---------- */
+/* flashlight */
+function bindFlash(){
+  const room=$("#room"),dark=$("#dark");if(!room||!dark)return;
+  const mv=(x,y)=>{const r=room.getBoundingClientRect();dark.style.setProperty("--x",(x-r.left)+"px");dark.style.setProperty("--y",(y-r.top)+"px")};
+  room.addEventListener("pointermove",e=>mv(e.clientX,e.clientY));
+  room.addEventListener("pointerdown",e=>mv(e.clientX,e.clientY));
+}
+
+/* toast */
+let TT=null;
+function say(html,ms=5200){const t=$("#toast");if(!t)return;t.innerHTML=`<div class="av">${benji()}</div><div class="msg"><b class="who">Benjamin</b>${html}</div>`;clearTimeout(TT);TT=setTimeout(()=>{t.innerHTML=""},ms)}
+
+/* ================= OBJECTS ================= */
+const FLAVOUR={
+ window:"It's raining again. Somewhere out there, N0RM4N is sitting at his computer and laughing at me …",
+ pills:"My medication. The packaging says it's from Europe – but the tablets were really produced in India. That's what started it all.",
+ poster:"I made this poster for my petition. 90 % of our medicine from India and China – I still can't believe it!",
+ mug:"Cold tea. I've been sitting here for hours. Concentrate, team!",
+ plant:"My plant. It needs water – and I need my blog back.",
+ books:"Comics, maths books, a cookbook … nothing useful here. Is one of the books different?",
+ clock:null
+};
+function seen(o){if(!S.seen.includes(o)){S.seen.push(o);save();head()}}
+function clickObj(o,el){
+  if(S.screen==="intro")return;
+  if(!S.lamp&&o!=="lamp"&&o!=="laptop"&&o!=="window"){seen(o);say("It's too dark to see anything properly. Where's my <b>desk lamp</b>?");return}
+  seen(o);
+  if(o==="lamp"){if(!S.lamp){S.lamp=true;save();render();say("Light! Much better. N0RM4N hid six firewalls in my room – my <b>laptop</b> is the first one. Then search everywhere.",6500)}else say("The lamp is on. Leave it on!");return}
+  if(o==="cat"){if(!S.cat){S.cat=true;save();const c=$("#cat");c.classList.add("moved");say("Miaow! Mr Biscuit jumps onto the rug. He was sitting right in front of my <b>desk drawer</b> – now you can open it.");}else say("Mr Biscuit is sleeping on the rug now. Don't wake him up!");return}
+  if(o==="drawer"){if(!S.cat){say("Mr Biscuit is sitting right in front of the drawer and won't move. Maybe you can make him go somewhere else?");return}openSheet(2);return}
+  if(o==="board"){if(!S.flip){S.flip=true;save();const g=$("#boardInner");g.classList.add("flipping");setTimeout(()=>{render();openSheet(3)},380);return}openSheet(3);return}
+  if(o==="frame"){if(!S.frame){S.frame=true;save();$("#frameObj").classList.add("fallen");say("Oops – the picture fell down! There's a yellow note on the wall behind it. Looks like a maths tip from N0RM4N … maybe useful for the very end.",7000)}else say("The note says: <b>odd − even = 0 → ÷ 11</b>. Remember it for the admin password!",6000);return}
+  if(o==="clock"){say(S.start?`The fake post goes online in <b>${fmt(Math.max(0,left()))}</b> minutes. Hurry!`:"Tick, tock …");return}
+  if(o==="laptop"){if(!S.solved.includes(1))openSheet(1);else openSheet(7);return}
+  if(FWOBJ[o]){openSheet(FWOBJ[o]);return}
+  say(FLAVOUR[o]||"Nothing special here.");
+}
+function openSheet(n,keep){
+  PANEL=n;
+  const html=n===7?laptopSheet():P[n]();
+  $("#sheetroot").innerHTML=`<div class="sheetveil" data-act="closesheet"></div><aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Puzzle">${html}</aside>`;
+  if(!keep){const s=$("#sheet");s.scrollTop=0;const f=s.querySelector(".closebar button");if(f)f.focus({preventScroll:true})}
+}
+function closeSheet(){PANEL=null;$("#sheetroot").innerHTML=""}
+function refreshSheet(){if(PANEL===null)return;const s=$("#sheet"),y=s?s.scrollTop:0;openSheet(PANEL,true);const s2=$("#sheet");if(s2)s2.scrollTop=y}
+
+/* ================= ACTIONS ================= */
 function modal(html){$("#modal").innerHTML=html;$("#veil").hidden=false;const f=$("#modal").querySelector("input,button");if(f)f.focus()}
 function closeModal(){$("#veil").hidden=true}
 function wrongCode(n,msg){
   S.wrong++;S.penalty+=30;S.streak[n]=(S.streak[n]||0)+1;document.body.classList.remove("flash");void document.body.offsetWidth;document.body.classList.add("flash");
   const f=$("#fb"+n), inp=$("#code"+n);
   if(S.streak[n]>=3){S.streak[n]=0;S.cool[n]=Date.now()+20000;if(inp)inp.disabled=true;const b=document.querySelector(`[data-act="unlock"][data-n="${n}"]`);if(b)b.disabled=true;msg="Three wrong codes – the firewall is blocked for 20 seconds. (−30 s)"}
-  if(f){f.textContent=msg||"Access denied. (−30 s)";f.className="fb bad"}
+  if(f){f.textContent=msg||"ACCESS DENIED. (−30 s)";f.className="fb bad"}
   const el=inp||f;if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
   save();tick();
 }
 function solve(n){
   S.streak[n]=0;if(!S.solved.includes(n))S.solved.push(n);save();head();
-  modal(`<div class="eyebrow">Firewall ${n} opened</div><h2>Access granted</h2><div class="shield">${shieldArt(DIGITS[n-1])}</div><p>Behind the firewall you find a fragment of the admin password: <b>${DIGITS[n-1]}</b>. It is now in the bar at the top.</p><div class="row"><button class="btn primary" type="button" data-act="next">Back to the network map</button></div>`);
+  const rest=6-S.solved.length;
+  modal(`<div class="eyebrow">Firewall ${n} · ${ROOMS[n-1].obj}</div><h2>Access granted</h2><div class="bignote">${DIGITS[n-1]}</div><p>You found a fragment of the admin password: <b>${DIGITS[n-1]}</b>. It's now on the sticky notes at the top.</p><p>${rest?`${rest} firewall${rest>1?"s are":" is"} still hidden in the room.${n===1?" Look around – some things have to be moved first!":""}`:"All six fragments found! Go back to the <b>laptop</b> for the admin login."}</p><div class="row"><button class="btn primary" type="button" data-act="backroom">Back to the room</button></div>`);
 }
 function finish(){
-  S.end=Date.now();S.screen="end";if(!S.solved.includes(6))S.solved.push(6);save();setTimeout(confetti,300);
-  modal(`<div class="eyebrow">Admin login</div><h2>9 8 4 7 2 0</h2><p>Access granted. N0RM4N is locked out, his fake post has been deleted and Benjamin's petition is back online.</p><p>Check: 9 + 4 + 2 = 15 and 8 + 7 + 0 = 15, so 15 − 15 = 0 is divisible by 11.</p><div class="row"><button class="btn primary" type="button" data-act="close">See your result</button></div>`);
+  S.end=Date.now();S.screen="end";if(!S.solved.includes(6))S.solved.push(6);save();closeSheet();setTimeout(confetti,300);
+  modal(`<div class="eyebrow">Admin login</div><h2>9 8 4 7 2 0</h2><p>Access granted. N0RM4N is locked out, his fake post has been deleted and Benjamin's petition is back online.</p><p>Check: 9 + 4 + 2 = 15 and 8 + 7 + 0 = 15, so 15 − 15 = 0 – divisible by 11. And no larger arrangement works.</p><div class="row"><button class="btn primary" type="button" data-act="close">See your result</button></div>`);
   render();
 }
 function check(n){
@@ -549,23 +766,32 @@ function check(n){
   if(v===ans){if(n===7)finish();else solve(n)}
   else wrongCode(n, n===5&&v.length!==7?"The code has 7 digits. (−30 s)":n===7&&v.length!==6?"The password has 6 digits. (−30 s)":null);
 }
+function confetti(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);
+  const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;
+  const cols=["#FF4F8B","#FFD25A","#3CF0B4","#2D7FF9","#FFFFFF"];
+  const P=Array.from({length:160},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let t=0;(function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<220)requestAnimationFrame(f);else c.remove()})();
+}
 
 document.addEventListener("click",e=>{
+  const ob=e.target.closest("[data-obj]");if(ob&&!e.target.closest("[data-act]")){clickObj(ob.dataset.obj,ob);return}
   const b=e.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act,n=+b.dataset.n,i=+b.dataset.i;
-  if(a==="start"){const t=$("#team").value.trim();if(!t){$("#fb0").textContent="Please enter a team name.";$("#fb0").className="fb bad";return}S.team=t;if(!S.start)S.start=Date.now();S.screen="map";save();render()}
+  if(a==="start"){const t=$("#team").value.trim();if(!t){$("#fb0").textContent="Please enter a team name.";$("#fb0").className="fb bad";return}S.team=t;if(!S.start)S.start=Date.now();S.screen="room";save();render();say(S.lamp?"Welcome back! Keep searching.":"It's pitch-dark! N0RM4N cut the power to the main light. Move your finger or mouse to look around – and find my <b>desk lamp</b>.",7000)}
   else if(a==="unlock")check(n);
-  else if(a==="next"){closeModal();S.screen="map";save();render()}
-  else if(a==="map"){S.screen="map";save();render()}
-  else if(a==="room"){S.screen=n;save();render()}
-  else if(a==="close"){closeModal()}
-  else if(a==="hint"){const h=S.hints[n]||0;S.hints[n]=h+1;S.penalty+=h===0?60:120;save();render()}
+  else if(a==="closesheet")closeSheet();
+  else if(a==="backroom"){closeModal();closeSheet();render()}
+  else if(a==="close")closeModal();
+  else if(a==="hint"){const h=S.hints[n]||0;S.hints[n]=h+1;S.penalty+=h===0?60:120;save();tick();refreshSheet()}
+  else if(a==="scan"){if(S.screen!=="room")return;S.penalty+=30;save();tick();const w=$("#roomwrap");w.classList.add("scan");if(!S.lamp)say("The scanner shows the hidden firewalls for a moment – but first you need light. Find the <b>lamp</b>!");setTimeout(()=>w.classList.remove("scan"),2600)}
   else if(a==="r1"){S.r1[i]=+b.dataset.k;save();b.closest("tr").querySelectorAll(".cell").forEach(c=>c.classList.toggle("on",c===b))}
   else if(a==="r2"){S.r2[i]=b.dataset.u;save();b.parentElement.querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b))}
   else if(a==="r4check"){
     let bad=0;BOARD.forEach((x,k)=>{const el=$("#g"+k);S.r4[k]=el.value;if(S.r4ok.includes(k))return;if(D.r4[k].includes(norm(el.value))){S.r4ok.push(k)}else bad++});
-    if(bad){S.wrong++;S.penalty+=30}
-    save();render();
+    if(bad){S.wrong++;S.penalty+=30;tick()}
+    save();refreshSheet();
     const f=$("#fb4w");
     if(!bad){f.textContent="All six words are correct. Now solve the maths and find the password!";f.className="fb good"}
     else{BOARD.forEach((x,k)=>{if(!S.r4ok.includes(k))$("#g"+k).classList.add("no")});f.textContent=`${bad} word${bad>1?"s are":" is"} still wrong. (−30 s)`;f.className="fb bad"}
@@ -575,26 +801,26 @@ document.addEventListener("click",e=>{
     const f=$("#fb6");
     if(Object.keys(S.r6).length<3){f.textContent="Answer all three questions first.";f.className="fb bad";return}
     const right=D.r6.filter((x,k)=>S.r6[k]===x).length;
-    if(right===3){S.r6ok=true;save();render();const c=$("#code7");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})}
+    if(right===3){solve(6);refreshSheet()}
     else{S.wrong++;S.penalty+=30;save();tick();f.textContent=`Grandma is confused. ${right} of 3 answers are good – but she won't tell you which. (−30 s)`;f.className="fb bad"}
   }
-  else if(a==="bonus"){const el=$("#b"+i);S.bonus[i]=el.value;const ok=D.bonus[i].includes(norm(el.value));const f=$("#bf"+i);if(ok){S.bonusOk.push(i);el.readOnly=true;b.disabled=true;f.textContent="Correct!";f.className="ok-t"}else{f.textContent="Not this line.";f.className="fb bad"}save()}
+  else if(a==="bonus"){const el=$("#b"+i);S.bonus[i]=el.value;const ok=D.bonus[i].includes(norm(el.value));const f=$("#bf"+i);if(ok){if(!S.bonusOk.includes(i))S.bonusOk.push(i);el.readOnly=true;b.disabled=true;f.textContent="Correct!";f.className="ok-t"}else{f.textContent="Not this line.";f.className="fb bad"}save()}
   else if(a==="teacher")teacherOpen();
   else if(a==="tlogin"){if(norm($("#tcode").value)===D.teacher){teacher=true;teacherOpen()}else{$("#tfb").textContent="Wrong teacher code.";$("#tfb").className="fb bad"}}
-  else if(a==="tskip"){closeModal();const r=S.screen;if(typeof r==="number"){if(!S.start)S.start=Date.now();if(r===6){finish()}else{if(!S.solved.includes(r))S.solved.push(r);S.screen="map";save();render()}}}
-  else if(a==="tgo"){closeModal();if(!S.start)S.start=Date.now();S.end=0;S.screen=n;S.solved=[];for(let k=1;k<n;k++)S.solved.push(k);save();render()}
+  else if(a==="tskip"){closeModal();const r=PANEL;if(r&&r<=6){if(!S.start)S.start=Date.now();if(!S.solved.includes(r))S.solved.push(r);save();head();refreshSheet();render()}}
+  else if(a==="tgo"){closeModal();if(!S.start)S.start=Date.now();if(S.screen!=="room"){S.screen="room";S.end=0}S.lamp=true;S.cat=true;S.flip=true;save();render();openSheet(n)}
+  else if(a==="tlight"){S.lamp=true;S.cat=true;S.flip=true;S.frame=true;if(!S.start)S.start=Date.now();if(S.screen==="intro")S.screen="room";save();closeModal();render()}
   else if(a==="tadd"){S.added+=300;save();tick();teacherOpen()}
   else if(a==="treset"){$("#tconfirm").hidden=false}
-  else if(a==="treset2"){S=fresh();save();closeModal();render()}
+  else if(a==="treset2"){S=fresh();PANEL=null;save();closeModal();closeSheet();render()}
 });
 document.addEventListener("input",e=>{
   if(e.target.id==="ticket"){S.ticket=e.target.value;save();const w=$("#wc");if(w)w.textContent=words(S.ticket)+" words"}
   else if(/^g\d$/.test(e.target.id)){S.r4[+e.target.id.slice(1)]=e.target.value;e.target.classList.remove("no");save()}
 });
 document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"&&!$("#veil").hidden){closeModal();return}
-  if(e.key!=="Enter"&&e.key!==" ")return;
-  if(e.target.classList&&e.target.classList.contains("node")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));return}
+  if(e.key==="Escape"){if(!$("#veil").hidden){closeModal();return}if(PANEL!==null){closeSheet();return}}
+  if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.obj){e.preventDefault();clickObj(e.target.dataset.obj,e.target);return}
   if(e.key!=="Enter")return;const id=e.target.id||"";
   if(/^code\d$/.test(id))check(+id.slice(4));
   else if(id==="team")$('[data-act="start"]').click();
@@ -604,17 +830,16 @@ $("#veil").addEventListener("click",e=>{if(e.target.id==="veil"&&teacher)closeMo
 
 function teacherOpen(){
   if(!teacher){modal(`<div class="eyebrow">Teacher mode</div><h2>Teacher code</h2><div class="row"><input class="field" id="tcode" autocomplete="off" autocapitalize="characters"><button class="btn primary" type="button" data-act="tlogin">Enter</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div><p class="fb" id="tfb" role="status"></p>`);return}
-  const r=S.screen;const sol=typeof r==="number"?D.sol[r]:"";
-  let go="";for(let k=1;k<=6;k++)go+=`<button class="btn ghost" type="button" data-act="tgo" data-n="${k}">Firewall ${k}</button>`;
+  const r=PANEL;const sol=r&&r<=6?D.sol[r]:r===7?D.sol[6]:"";
+  let go="";for(let k=1;k<=6;k++)go+=`<button class="btn ghost" type="button" data-act="tgo" data-n="${k}">FW ${k} · ${ROOMS[k-1].obj}</button>`;
   modal(`<div class="eyebrow">Teacher mode</div><h2>Control panel</h2>
-  ${sol?`<h3>Solution – firewall ${r}</h3><div class="sol">${esc(sol)}</div>`:"<p>Open a firewall to see its solution here.</p>"}
-  <div class="row" style="margin:12px 0">${typeof r==="number"?`<button class="btn primary" type="button" data-act="tskip">Skip this firewall</button>`:""}<button class="btn" type="button" data-act="tadd">+5 minutes</button></div>
-  <h3>Jump to a firewall</h3><div class="tgrid">${go}</div>
+  ${sol?`<h3>Solution – firewall ${r===7?"final":r}</h3><div class="sol">${esc(sol)}</div>`:"<p>Open a firewall to see its solution here.</p>"}
+  <div class="row" style="margin:12px 0">${r&&r<=6?`<button class="btn primary" type="button" data-act="tskip">Solve this firewall</button>`:""}<button class="btn" type="button" data-act="tadd">+5 minutes</button><button class="btn" type="button" data-act="tlight">Light on + reveal all</button></div>
+  <h3>Open a firewall</h3><div class="tgrid">${go}</div>
   <div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-act="treset">Reset game</button><button class="btn ghost" type="button" data-act="close">Close</button></div>
   <div id="tconfirm" hidden><p class="fb bad">This deletes all progress on this device.</p><button class="btn" type="button" data-act="treset2">Yes, reset</button></div>`);
 }
 render();
 </script>
-
 </body>
 </html>
