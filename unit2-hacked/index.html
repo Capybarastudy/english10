@@ -6,7 +6,7 @@
 <title>Hacked!</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=VT323&family=Space+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Glitch&family=Permanent+Marker&family=Special+Elite&family=Caveat:wght@500;700&family=Libre+Baskerville:wght@400;700&family=VT323&family=Space+Grotesk:wght@500;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: a full virtual room (Benjamin's bedroom at night). Objects hide the six firewalls; puzzles open in a paper sheet that slides in. */
 :root{
@@ -254,6 +254,235 @@ textarea{width:100%;min-height:150px;border:2px solid var(--ink);border-radius:1
 .bonus .row input{width:90px}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ================= SKINS ================= */
+.skin{position:fixed;inset:0;z-index:36;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(18px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 40px max(14px,env(safe-area-inset-left,0px));display:flex;justify-content:center;align-items:flex-start}
+.skin .fb{min-height:1.4em;margin:6px 0 0;font-weight:700}
+.skin .hints{display:flex;flex-direction:column;gap:8px}
+.skin .shake{animation:shake .35s}
+
+/* ---------- 1 TERMINAL ---------- */
+.sk-term .win{margin:auto;width:min(900px,100%);background:#070B16;border-radius:12px;border:2px solid #2B3A5C;box-shadow:0 0 0 1px #000,0 30px 70px rgba(0,0,0,.7),0 0 60px rgba(60,240,180,.12);overflow:hidden;animation:crt .55s cubic-bezier(.2,.9,.2,1);transform-origin:center}
+@keyframes crt{0%{transform:scale(1,.01);filter:brightness(4)}45%{transform:scale(1,.01)}100%{transform:none;filter:none}}
+.sk-term .tbar{display:flex;align-items:center;gap:8px;background:#1A2138;padding:10px 14px;font-family:var(--f-mono);font-size:13px;color:#8FA0C8;position:sticky;top:0}
+.sk-term .dot{width:14px;height:14px;border-radius:50%;border:0;padding:0;display:inline-block}
+.sk-term .dot.r{background:#FF5F57;cursor:pointer}.sk-term .dot.y{background:#FEBC2E}.sk-term .dot.g{background:#28C840}
+.sk-term .ttl{margin:0 auto}
+.sk-term .tx{background:none;border:1px solid #3A4A70;color:#8FA0C8;border-radius:6px;padding:4px 10px;cursor:pointer;font-family:var(--f-mono);font-size:13px}
+.sk-term .tbody{padding:18px 20px 26px;font-family:var(--f-mono);font-size:15px;line-height:1.65;color:#3CF0B4;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 2px,transparent 2px 4px)}
+.sk-term h3{font-family:var(--f-pixel);font-size:26px;font-weight:400;color:#FFD25A;margin:18px 0 8px;letter-spacing:.04em}
+.sk-term .boot{color:#7C86B8;margin:0 0 10px}.sk-term .boot span{color:#FF4F8B}
+.blinkc{animation:blink 1s steps(2) infinite}
+.sk-term .cm{color:#9AA5D1;margin:0 0 10px}
+.sk-term .trows{display:flex;flex-direction:column;gap:2px}
+.sk-term .trow{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:7px 6px;border-bottom:1px dashed #1F2A48}
+.sk-term .trow:hover{background:rgba(60,240,180,.05)}
+.sk-term .no{color:#FFD25A}
+.sk-term .st{color:#E6EAFF;font-family:var(--f-body);font-size:16px}
+.sk-term .tg{white-space:nowrap;color:#4D5B85}
+.sk-term .tg button{background:none;border:0;color:#3CF0B4;font-family:var(--f-mono);font-weight:600;font-size:17px;padding:6px 9px;cursor:pointer;border-radius:4px;min-width:36px;min-height:38px}
+.sk-term .tg button.on{background:#3CF0B4;color:#06231B}
+.sk-term .asc{background:#0B1226;border-left:3px solid #FFD25A;padding:12px 14px;color:#C9D3FF;font-size:14px;overflow-x:auto;margin:0 0 10px}
+.sk-term .prompt{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;font-size:17px}
+.sk-term .prompt label{color:#FF4F8B}
+.sk-term .tin{background:transparent;border:0;border-bottom:2px solid #3CF0B4;color:#3CF0B4;font-family:var(--f-pixel);font-size:34px;width:180px;caret-color:#3CF0B4;padding:0 4px;outline:none}
+.sk-term .tenter{background:#3CF0B4;color:#06231B;border:0;border-radius:6px;padding:9px 14px;font-family:var(--f-mono);font-weight:600;cursor:pointer;min-height:44px}
+.sk-term .fb.bad{color:#FF5F7A} .sk-term .fb.good,.sk-term .ok,.sk-term .okc{color:#3CF0B4}
+.sk-term .bad{color:#FF5F7A}
+.sk-term .hint{color:#FFD25A;border-left:3px solid #FFD25A;padding:4px 10px;background:#141A30}
+.sk-term .hint b{color:#FF4F8B;margin-right:6px}
+.sk-term .hintbtn{align-self:flex-start;background:none;border:1px dashed #3A4A70;color:#9AA5D1;font-family:var(--f-mono);padding:8px 12px;border-radius:6px;cursor:pointer;margin-top:14px}
+
+/* ---------- 2 FOLDER ---------- */
+.sk-folder>*{margin:auto auto 0!important}
+.sk-folder .folder{position:relative;width:min(880px,100%);margin-top:40px;background:#E8C98A;border-radius:6px 14px 14px 14px;padding:16px;box-shadow:0 30px 70px rgba(0,0,0,.6);animation:fup .5s cubic-bezier(.2,.9,.2,1.1)}
+@keyframes fup{from{transform:translateY(80vh) rotate(4deg)}}
+.sk-folder .ftab{position:absolute;top:-34px;left:0;background:#E8C98A;padding:8px 20px 6px;border-radius:10px 10px 0 0;font-family:"Special Elite",var(--f-mono);font-size:15px;color:#6B4A18;letter-spacing:.06em}
+.sk-folder .fclose{position:absolute;top:-38px;right:0;background:#1D1A2E;color:#F7F2E7;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font-family:"Special Elite",var(--f-mono)}
+.sk-folder .fpaper{background:#FBF8F0;background-image:repeating-linear-gradient(0deg,transparent 0 31px,#E3E8F0 31px 32px);border-radius:4px;padding:22px 22px 28px;color:#26221A;box-shadow:3px 3px 0 #D9CFB8,6px 6px 0 #CFC3A6;font-family:var(--f-body);display:flex;flex-direction:column;gap:14px}
+.sk-folder .tw{font-family:"Special Elite",var(--f-mono);font-weight:400;margin:6px 0 0;letter-spacing:.03em}
+.sk-folder h2.tw{font-size:30px;text-decoration:underline;text-decoration-color:#D93A49;text-decoration-thickness:3px}
+.sk-folder h3.tw{font-size:18px;color:#6B4A18}
+.sk-folder .memo{align-self:flex-end;max-width:360px;background:#FFE680;padding:14px 16px;transform:rotate(2deg);box-shadow:0 6px 14px rgba(0,0,0,.15);font-family:"Caveat",cursive;font-size:21px;line-height:1.25;color:#2B2410}
+.sk-folder .memo b{display:block;font-family:var(--f-head);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#A62B58}
+.sk-folder .memo i{display:block;font-size:17px;margin-top:6px;color:#5A4A20}
+.sk-folder .idcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sk-folder .idcard{display:grid;grid-template-columns:40px 1fr auto;gap:8px;align-items:center;background:#fff;border:2px solid #26221A;border-radius:10px;padding:8px 10px;box-shadow:3px 3px 0 #26221A}
+.sk-folder .pic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.sk-folder .idcard small{display:block;font-size:10px;letter-spacing:.12em;color:#8A7F66}
+.sk-folder .idcard b{font-size:14px;word-break:break-word}
+.sk-folder .pid{text-align:center;font-family:"Special Elite",var(--f-mono);font-size:26px;line-height:1}
+.sk-folder .slips{display:flex;flex-direction:column;gap:12px}
+.sk-folder .slip{position:relative;background:#fff;border:1px solid #D8CDB3;padding:12px 14px 12px;box-shadow:0 2px 0 #E9E0CA;transform:rotate(-.3deg)}
+.sk-folder .slip:nth-child(even){transform:rotate(.4deg)}
+.sk-folder .sn{font-family:"Special Elite",var(--f-mono);font-size:13px;color:#8A7F66}
+.sk-folder .slip p{font-family:"Special Elite",var(--f-mono);font-size:16px;margin:4px 0 10px;padding-right:120px}
+.sk-folder .stampmark{position:absolute;right:14px;top:14px;border:3px solid;border-radius:6px;padding:2px 8px;font-family:"Special Elite",var(--f-mono);font-size:15px;text-transform:uppercase;transform:rotate(-10deg);opacity:.85;animation:stamp .25s}
+@keyframes stamp{from{transform:rotate(-10deg) scale(2);opacity:0}}
+.sk-folder .stamps{display:flex;flex-wrap:wrap;gap:6px}
+.sk-folder .stamps button{border:2px dashed #B9AE94;background:#FBF8F0;border-radius:6px;padding:6px 10px;cursor:pointer;font-family:"Special Elite",var(--f-mono);font-size:13px;min-height:38px;color:#26221A}
+.sk-folder .stamps button.on{border-style:solid;border-color:#26221A;background:#26221A;color:#FBF8F0}
+.sk-folder .clipnote{position:relative;background:#DCEBFF;border-radius:4px;padding:16px 16px 14px;font-family:var(--f-mono);font-size:14.5px;transform:rotate(-1deg)}
+.sk-folder .clip{position:absolute;top:-14px;left:24px;width:16px;height:40px;border:3px solid #8A93A6;border-radius:10px}
+.sk-folder .stamplock{border:3px double #D93A49;border-radius:8px;padding:14px;background:#FFF5F5}
+.sk-folder .stamplock label{font-family:"Special Elite",var(--f-mono);color:#D93A49;font-size:18px;letter-spacing:.1em}
+.sk-folder .twin{font-family:"Special Elite",var(--f-mono);font-size:30px;width:180px;border:0;border-bottom:3px solid #26221A;background:transparent;text-align:center;color:#26221A;padding:2px 6px}
+.sk-folder .stampbtn{background:#D93A49;color:#fff;border:0;border-radius:6px;padding:10px 14px;font-family:"Special Elite",var(--f-mono);font-size:16px;cursor:pointer;transform:rotate(-2deg);box-shadow:0 3px 0 #8E1F2B;min-height:46px}
+.sk-folder .approved{align-self:flex-start;border:4px solid #1F9D63;color:#1F9D63;font-family:"Special Elite",var(--f-mono);font-size:24px;padding:6px 14px;transform:rotate(-6deg)}
+.sk-folder .fb.bad{color:#D93A49}
+.sk-folder .hint{background:#FFE680;padding:10px 14px;font-family:"Caveat",cursive;font-size:21px;line-height:1.2;transform:rotate(-1deg);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.sk-folder .hint b{font-family:var(--f-head);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#A62B58;display:block}
+.sk-folder .hintbtn{align-self:flex-start;background:#FFE680;border:0;padding:8px 14px;font-family:"Caveat",cursive;font-size:20px;cursor:pointer;transform:rotate(-1.5deg);box-shadow:0 3px 8px rgba(0,0,0,.15)}
+
+/* ---------- 3 WHITEBOARD ---------- */
+.sk-board>*{margin:auto}
+.sk-board .wb{position:relative;width:min(1000px,100%);background:#FAFCFD;border:16px solid #B9C3CC;border-radius:10px;box-shadow:inset 0 0 40px rgba(0,0,0,.06),0 30px 70px rgba(0,0,0,.6);padding:28px 30px 60px;color:#1D1A2E;animation:zoomin .5s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zoomin{from{transform:scale(.4) rotate(-3deg);opacity:0}}
+.sk-board .mag{position:absolute;width:26px;height:26px;border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sk-board .m1{top:10px;left:14px;background:#D93A49}.sk-board .m2{top:12px;right:180px;background:#2D7FF9}.sk-board .m3{bottom:70px;left:40%;background:#FFD25A}
+.sk-board .wbclose{position:absolute;top:14px;right:14px;background:#1D1A2E;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-family:"Permanent Marker",cursive;cursor:pointer}
+.sk-board h2.mk{font-family:"Permanent Marker",cursive;font-weight:400;font-size:clamp(30px,5vw,46px);color:#D93A49;margin:6px 0 12px;transform:rotate(-1.5deg)}
+.sk-board .sticky{background:#FFE680;padding:14px 16px;box-shadow:0 8px 18px rgba(0,0,0,.15);font-family:"Caveat",cursive;font-size:22px;line-height:1.25}
+.sk-board .note1{float:right;width:min(300px,100%);margin:0 0 14px 18px;transform:rotate(3deg)}
+.sk-board .note1 small{display:block;font-size:17px;margin-top:6px;color:#5A4A20}
+.sk-board .mksteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;font-family:"Caveat",cursive;font-size:24px;line-height:1.3}
+.sk-board .mksteps li{display:flex;gap:14px;align-items:flex-start}
+.sk-board .mksteps .n{flex:none;width:44px;height:44px;border:3px solid currentColor;border-radius:50%;display:grid;place-items:center;font-family:"Permanent Marker",cursive;font-size:22px}
+.sk-board .mksteps li:nth-child(6n+1){color:#1D1A2E}.sk-board .mksteps li:nth-child(6n+2){color:#2D7FF9}.sk-board .mksteps li:nth-child(6n+3){color:#1F9D63}.sk-board .mksteps li:nth-child(6n+4){color:#D93A49}.sk-board .mksteps li:nth-child(6n+5){color:#7A4FB5}.sk-board .mksteps li:nth-child(6n+6){color:#1D1A2E}
+.sk-board .mksteps div{color:#1D1A2E}
+.sk-board .v{font-family:var(--f-mono);font-size:17px;background:rgba(255,210,90,.35);padding:0 6px;border-radius:4px;white-space:nowrap}
+.sk-board u{text-decoration-thickness:2px;text-decoration-color:#D93A49}
+.sk-board .wbfoot{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:26px;clear:both}
+.sk-board .sticky.big{width:260px;transform:rotate(-3deg);font-family:"Permanent Marker",cursive;font-size:24px}
+.sk-board .sticky.big span{font-size:20px}
+.sk-board .mkin{display:block;width:100%;border:0;border-bottom:3px solid #1D1A2E;background:transparent;font-family:"Permanent Marker",cursive;font-size:34px;color:#2D7FF9;margin:6px 0 10px;padding:0 4px}
+.sk-board .mkbtn{background:#1D1A2E;color:#FFE680;border:0;border-radius:6px;padding:8px 14px;font-family:"Permanent Marker",cursive;font-size:18px;cursor:pointer;min-height:44px}
+.sk-board .fb{font-family:var(--f-body);font-size:15px}.sk-board .fb.bad{color:#D93A49}
+.sk-board .wbhints{flex:1;min-width:240px}
+.sk-board .hint{background:#DCEBFF;padding:10px 14px;font-family:"Caveat",cursive;font-size:21px;transform:rotate(1deg);box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.sk-board .hint b{font-family:"Permanent Marker",cursive;color:#2D7FF9;margin-right:6px}
+.sk-board .hintbtn{background:none;border:3px dashed #9AA4AE;border-radius:10px;padding:8px 14px;font-family:"Permanent Marker",cursive;font-size:16px;color:#5C5670;cursor:pointer;align-self:flex-start}
+.sk-board .tray{position:absolute;left:30px;right:30px;bottom:-16px;height:22px;background:#9AA4AE;border-radius:0 0 6px 6px;display:flex;gap:14px;align-items:center;padding-left:30px}
+.sk-board .tray span{width:56px;height:12px;border-radius:6px}
+
+/* ---------- 4 BOOK ---------- */
+.sk-book{perspective:1800px}.sk-book>*{margin:auto}
+.sk-book .bookwrap{width:min(1180px,100%);animation:bopen .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes bopen{from{transform:rotateY(-70deg) scale(.6);opacity:0}}
+.sk-book .book{display:grid;grid-template-columns:1fr 1.3fr;background:#6B2E1F;padding:12px;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.sk-book .page{background:#FBF4E2;color:#2A2016;padding:28px 28px 34px;font-family:"Libre Baskerville",Georgia,serif;font-size:16px;line-height:1.75;position:relative}
+.sk-book .left{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#FBF4E2 85%,#E9DEC2)}
+.sk-book .right{border-radius:0 6px 6px 0;background:linear-gradient(270deg,#FBF4E2 88%,#E6DABD)}
+.sk-book .ribbon{position:absolute;top:-12px;right:40px;width:22px;height:120px;background:#D93A49;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%)}
+.sk-book .dhead{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#8C7A5A;border-bottom:1px solid #D9CBA8;padding-bottom:6px;margin-bottom:14px}
+.sk-book .dhead.r{text-align:right}
+.sk-book .torn{color:#D93A49}
+.sk-book .bt{font-family:"Libre Baskerville",Georgia,serif;font-size:30px;font-weight:700;margin:0 0 12px;line-height:1.15}
+.sk-book .hand{font-family:"Caveat",cursive;font-size:23px;line-height:1.3;color:#1F4A8A;transform:rotate(-1deg);margin:0 0 12px}
+.sk-book .bnote{font-size:14px;color:#6B5A3A;margin:10px 0}
+.sk-book .entry{border-left:3px solid #C9B27A;padding-left:12px;font-size:14.5px}
+.sk-book .margin{margin-top:18px}
+.sk-book .hint{font-family:"Caveat",cursive;font-size:21px;line-height:1.25;color:#55493A;border-bottom:1px dashed #B9A77E;padding-bottom:6px}
+.sk-book .hint b{color:#D93A49;margin-right:6px}
+.sk-book .hintbtn{align-self:flex-start;background:none;border:0;border-bottom:2px solid #55493A;font-family:"Caveat",cursive;font-size:21px;color:#55493A;cursor:pointer;padding:2px 0}
+.sk-book .bclose{margin-top:20px;background:#6B2E1F;color:#FBF4E2;border:0;border-radius:6px;padding:9px 14px;font-family:"Libre Baskerville",Georgia,serif;cursor:pointer}
+.sk-book .gtext{line-height:2.7;margin:0 0 12px}
+.sk-book .gap{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.sk-book .gn{font-family:var(--f-mono);font-size:11px;color:#fff;background:#6B2E1F;border-radius:50%;width:18px;height:18px;display:inline-grid;place-items:center;align-self:center}
+.sk-book .gap input{border:0;border-bottom:2px dotted #2A2016;background:rgba(255,255,255,.6);width:9.5em;padding:0 4px;font-family:"Libre Baskerville",Georgia,serif;font-size:16px;color:#1F4A8A;border-radius:0}
+.sk-book .gap input.ok{border-bottom:2px solid #1F9D63;color:#1F9D63;font-weight:700}
+.sk-book .gap input.no{background:#FADADD;border-bottom-color:#D93A49}
+.sk-book .src{font-size:13px;color:#8C7A5A;font-style:italic}
+.sk-book .pos{font-family:var(--f-mono);font-size:12.5px;color:#D93A49;font-weight:600}
+.sk-book .inkbtn{background:#2A2016;color:#FBF4E2;border:0;border-radius:6px;padding:10px 16px;font-family:"Libre Baskerville",Georgia,serif;cursor:pointer;min-height:46px}
+.sk-book .inkbtn.ghost{background:none;color:#2A2016;border:2px solid #2A2016}
+.sk-book .pwrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;padding:14px;border:2px solid #C9B27A;border-radius:8px;background:#F4EAD0}
+.sk-book .pwl{font-weight:700;margin-right:4px}
+.sk-book .lb{width:46px;height:56px;text-align:center;font-family:"Libre Baskerville",Georgia,serif;font-size:28px;font-weight:700;text-transform:uppercase;border:2px solid #2A2016;border-radius:6px;background:#fff;color:#6B2E1F}
+.sk-book .inkok{font-family:"Caveat",cursive;font-size:26px;color:#1F9D63}
+.sk-book .fb.bad{color:#D93A49}.sk-book .fb.good{color:#1F9D63}
+@media (max-width:820px){.sk-book .book{grid-template-columns:1fr}.sk-book .left{border-radius:6px 6px 0 0}.sk-book .right{border-radius:0 0 6px 6px}}
+
+/* ---------- 5 CONTROL PANEL ---------- */
+.sk-panel>*{margin:auto auto 0!important}
+.sk-panel .panel{position:relative;width:min(1100px,100%);background:linear-gradient(160deg,#4A4F5E,#2B2F3B 60%,#22252F);border-radius:16px;border:3px solid #15171F;padding:22px 24px 28px;color:#E6EAF5;box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 30px 70px rgba(0,0,0,.7);animation:clunk .55s cubic-bezier(.3,1.4,.4,1)}
+@keyframes clunk{from{transform:translateY(100vh)}}
+.sk-panel .screw{position:absolute;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#C9CEDA,#6B7080);box-shadow:inset 0 0 0 1px #2B2F3B}
+.sk-panel .screw::after{content:"";position:absolute;left:3px;right:3px;top:7px;height:2px;background:#3A3E4A;transform:rotate(35deg)}
+.sk-panel .s1{top:10px;left:10px}.sk-panel .s2{top:10px;right:10px}.sk-panel .s3{bottom:10px;left:10px}.sk-panel .s4{bottom:10px;right:10px}
+.sk-panel .plate{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(#C9CEDA,#9AA0AE);color:#15171F;font-family:var(--f-head);font-weight:700;letter-spacing:.14em;font-size:14px;padding:8px 14px;border-radius:6px;margin:6px 14px 14px}
+.sk-panel .pclose{background:#D93A49;color:#fff;border:0;border-radius:6px;padding:7px 12px;font-family:var(--f-head);font-weight:700;letter-spacing:.1em;cursor:pointer;box-shadow:0 3px 0 #7A1E28}
+.sk-panel .lcd{background:#0E1A12;color:#7CFF9E;font-family:var(--f-pixel);font-size:22px;border-radius:6px;border:3px solid #15171F;box-shadow:inset 0 0 18px rgba(124,255,158,.18);padding:8px 12px;overflow:hidden}
+.sk-panel .scroll1{white-space:nowrap}
+.sk-panel .scroll1 span{display:inline-block;padding-left:100%;animation:ticker 26s linear infinite}
+@keyframes ticker{to{transform:translateX(-100%)}}
+.sk-panel .lcd.ok{font-size:26px;text-align:center}
+.sk-panel .lcd.small{font-size:18px;margin-top:14px;white-space:normal}
+.sk-panel .pgrid{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:22px;margin-top:18px}
+@media (max-width:860px){.sk-panel .pgrid{grid-template-columns:1fr}}
+.sk-panel .dial{width:300px;height:300px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#3A3F4D 0 55%,#1B1E27 56% 58%,#5A6070 59% 100%);border:4px solid #15171F;box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 4px 0 rgba(255,255,255,.12);position:relative;animation:dspin 1s ease-out}
+@keyframes dspin{from{transform:rotate(-120deg)}}
+.sk-panel .dface{position:absolute;inset:0}
+.sk-panel .knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:3px solid #15171F;background:radial-gradient(circle at 35% 30%,#FFE6A8,#E0901A);color:#15171F;font-family:var(--f-pixel);font-size:30px;cursor:pointer;transform:rotate(var(--a)) translateY(-112px) rotate(calc(-1 * var(--a)));box-shadow:0 4px 0 #8A5A10;transition:filter .15s}
+.sk-panel .knob:active{filter:brightness(1.3)}
+.sk-panel .knob span{display:block;line-height:1}
+.sk-panel .hub{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6B7080,#2B2F3B);display:grid;place-items:center;text-align:center;font-family:var(--f-head);font-weight:700;font-size:13px;letter-spacing:.14em;color:#C9CEDA;border:3px solid #15171F}
+.sk-panel .legend{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:15px}
+.sk-panel .legend b{display:inline-block;width:24px;color:#FFD25A;font-family:var(--f-pixel);font-size:22px}
+.sk-panel .entry{margin-top:14px;background:#1B1E27;border-radius:10px;padding:12px;border:2px solid #15171F}
+.sk-panel .plabel{font-family:var(--f-head);font-weight:700;letter-spacing:.2em;font-size:12px;color:#9AA0AE}
+.sk-panel .seg{display:block;width:100%;background:#0E0606;color:#FF4F4F;border:3px solid #15171F;border-radius:6px;font-family:var(--f-pixel);font-size:46px;letter-spacing:.3em;text-align:center;padding:2px 6px;text-shadow:0 0 10px rgba(255,79,79,.8);margin:6px 0 10px}
+.sk-panel .pbtns{display:flex;gap:8px}
+.sk-panel .pbtn{flex:1;background:linear-gradient(#5A6070,#3A3F4D);color:#E6EAF5;border:2px solid #15171F;border-radius:8px;padding:10px;font-family:var(--f-head);font-weight:700;letter-spacing:.1em;cursor:pointer;box-shadow:0 4px 0 #15171F;min-height:48px}
+.sk-panel .pbtn.go{background:linear-gradient(#3CF0B4,#1C9C72);color:#06231B}
+.sk-panel .pbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #15171F}
+.sk-panel .fb.bad{color:#FF6B6B}
+.sk-panel .ptitle{font-family:var(--f-head);font-weight:700;letter-spacing:.12em;font-size:13px;color:#9AA0AE;margin-bottom:10px}
+.sk-panel .packets{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.sk-panel .packets li{display:grid;grid-template-columns:14px 58px 1fr;gap:10px;align-items:start;background:#1B1E27;border:1.5px solid #3A3F4D;border-radius:8px;padding:10px 12px;font-size:15.5px;line-height:1.5}
+.sk-panel .pled{width:12px;height:12px;border-radius:50%;background:#3CF0B4;margin-top:5px;animation:blink 1.3s steps(2) infinite}
+.sk-panel .packets li:nth-child(odd) .pled{animation-duration:.8s;background:#FFD25A}
+.sk-panel .pn{font-family:var(--f-pixel);font-size:20px;color:#FFD25A;line-height:1.2}
+.sk-panel .blank{display:inline-block;width:6.5em;border-bottom:2px dashed #FFD25A;margin:0 4px}
+.sk-panel .hint{color:#7CFF9E;font-family:var(--f-pixel);font-size:19px}
+.sk-panel .hint b{color:#FFD25A;margin-right:6px}
+.sk-panel .hintbtn{align-self:flex-start;background:#15171F;color:#7CFF9E;border:1px solid #3A6B48;border-radius:4px;font-family:var(--f-pixel);font-size:19px;padding:4px 10px;cursor:pointer}
+
+/* ---------- 6 PHONE ---------- */
+.sk-phone>*{margin:auto}
+.sk-phone .phonewrap{width:min(440px,100%);animation:phup .6s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes phup{from{transform:translateY(90vh) rotate(-14deg)}}
+.sk-phone .device{position:relative;width:100%;background:#ECE5DD;border:12px solid #14122A;border-radius:44px;box-shadow:0 0 0 2px #3A3566,0 30px 70px rgba(0,0,0,.7);overflow:hidden;color:#111;font-family:var(--f-body)}
+.sk-phone .island{position:absolute;top:8px;left:50%;width:110px;height:28px;margin-left:-55px;background:#14122A;border-radius:20px;z-index:3}
+.sk-phone .sbar{display:flex;justify-content:space-between;padding:12px 24px 6px;font-size:13px;font-weight:700;background:#075E54;color:#fff}
+.sk-phone .chathead{display:flex;gap:10px;align-items:center;background:#075E54;color:#fff;padding:6px 12px 10px;position:sticky;top:0;z-index:2}
+.sk-phone .chathead small{display:block;font-size:12px;opacity:.8}
+.sk-phone .back{background:none;border:0;color:#fff;font-size:34px;line-height:1;cursor:pointer;padding:0 6px;min-height:44px}
+.sk-phone .ava{width:40px;height:40px;border-radius:50%;background:#FF4F8B;display:grid;place-items:center;font-weight:700;font-size:20px}
+.sk-phone .notif{margin:10px;background:rgba(255,255,255,.96);border-radius:16px;padding:10px 14px;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.2);animation:tin .3s}
+.sk-phone .notif b{display:block;font-size:12px;color:#075E54;text-transform:uppercase;letter-spacing:.1em}
+.sk-phone .chatbody{padding:12px 12px 6px;display:flex;flex-direction:column;gap:8px;background:#ECE5DD;background-image:radial-gradient(#D8CFC4 1px,transparent 1px);background-size:18px 18px}
+.sk-phone .sys{align-self:center;background:#FFF5C4;border-radius:10px;padding:8px 12px;font-size:13.5px;text-align:center;max-width:92%;box-shadow:0 1px 0 rgba(0,0,0,.1)}
+.sk-phone .bin{align-self:flex-start;background:#fff;border-radius:2px 14px 14px 14px;padding:8px 12px;max-width:86%;font-size:15.5px;box-shadow:0 1px 0 rgba(0,0,0,.12);animation:tin .3s}
+.sk-phone .nm{font-size:12px;font-weight:700;color:#D93A49;margin-bottom:2px}
+.sk-phone .link{padding:6px;max-width:94%}
+.sk-phone .lk{display:flex;gap:10px;align-items:center;background:#F0F2F5;border-radius:10px;padding:8px}
+.sk-phone .lkimg{flex:none;width:52px;height:52px;border-radius:8px;background:#FFD25A;display:grid;place-items:center;font-size:28px}
+.sk-phone .lk small{display:block;font-size:12px;color:#5C5670}
+.sk-phone .art{font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.55;padding:6px 6px 0}
+.sk-phone .art p{margin:0 0 8px}
+.sk-phone .choose{align-self:flex-end;font-size:12px;font-weight:700;color:#075E54;text-transform:uppercase;letter-spacing:.08em;margin-top:4px}
+.sk-phone .replies{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.sk-phone .rep{max-width:92%;text-align:left;background:#fff;border:2px dashed #9FC9B9;border-radius:14px 2px 14px 14px;padding:8px 12px;font-size:14.5px;cursor:pointer;color:#111;line-height:1.4}
+.sk-phone .rep b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#E3E8E5;margin-right:6px;font-size:12px}
+.sk-phone .rep.on{background:#DCF8C6;border:2px solid #25D366}
+.sk-phone .rep.on b{background:#25D366;color:#fff}
+.sk-phone .bout{align-self:flex-end;background:#DCF8C6;border-radius:14px 2px 14px 14px;padding:8px 12px;max-width:86%;font-size:15px;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.sk-phone .tick{display:block;text-align:right;font-size:12px;color:#34B7F1}
+.sk-phone .composer{position:sticky;bottom:0;display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 12px;background:#F0F0F0;border-top:1px solid #D9D9D9;font-size:14px;color:#075E54;font-weight:700}
+.sk-phone .send{background:#25D366;color:#fff;border:0;border-radius:24px;padding:10px 18px;font-weight:700;cursor:pointer;min-height:44px}
+.sk-phone .hintpill{background:#fff;border:1px solid #C9C9C9;border-radius:24px;padding:8px 12px;cursor:pointer;min-height:44px}
+.sk-phone .fb{padding:0 14px 10px;margin:0}.sk-phone .fb.bad{color:#D93A49}
+
 </style>
 </head>
 <body>
@@ -277,7 +506,7 @@ const D=JSON.parse(decodeURIComponent(escape(atob(ENC))).split("").reverse().joi
 const TOTAL=45*60, KEY="hacked-room-v1";
 const DIGITS=["7","4","9","2","8","0"];
 const OBJS=["lamp","laptop","cat","drawer","board","dict","tower","phone","frame","pills","poster","window","mug","plant","clock","books"];
-const fresh=()=>({screen:"intro",team:"",start:0,end:0,penalty:0,added:0,solved:[],hints:{},wrong:0,streak:{},cool:{},r1:{},r2:{},r4:{},r4ok:[],r6:{},ticket:"",bonus:{},bonusOk:[],lamp:false,cat:false,flip:false,frame:false,seen:[]});
+const fresh=()=>({screen:"intro",team:"",start:0,end:0,penalty:0,added:0,solved:[],hints:{},wrong:0,streak:{},cool:{},r1:{},r2:{},r4:{},r4ok:[],r6:{},ticket:"",bonus:{},bonusOk:[],pw:[],lamp:false,cat:false,flip:false,frame:false,seen:[]});
 let S=fresh(); let teacher=false; let PANEL=null;
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.screen) S=Object.assign(fresh(),s);}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -480,69 +709,81 @@ function roomSVG(){
 /* ================= PUZZLES ================= */
 const ROOMS=[
 {t:"The login screen", obj:"Laptop", read:"the whole blog post and all comments (pp. 44–45, ll. 1–50).",
- say:"<p>N0RM4N has changed my login. The new one is a number – and he loves strange number systems.</p><p>Decide: <b>true</b>, <b>false</b> or <b>not in the text</b>? Then turn your answers into a number in <b>base 3</b>.</p>",
+ say:"N0RM4N has changed my login. The new one is a number – and he loves strange number systems. Decide: true, false or not in the text? Then turn your answers into a number in base 3.",
  hints:["Statement 5: why exactly did the Admin delete the comment? Read line 41. Statement 4: does Benjamin ever say that he was in India himself?","Your six base-3 digits are 2 1 1 0 1 2. Now multiply each digit by its place value and add."]},
 {t:"The user database", obj:"Desk drawer", read:"the comments (ll. 32–50) and the last part of the blog post (ll. 25–31).",
- say:"<p>The drawer is full of printouts – N0RM4N mixed up my user database. Every user has a secret <b>prime number ID</b>.</p><p>Who could have written these sentences? Then calculate the weighted sum.</p>",
- hints:["Sentence 6: who uses the word 'backward' (l. 44)? Sentences 2 and 7: who works in healthcare (ll. 48–50)? Two users appear twice.","The IDs in order are 7, 11, 3, 2, 5, 7, 11. Now calculate 1·7 + 2·11 + 3·3 + …"]},
+ say:"This folder was in my drawer – N0RM4N mixed up my user database! Every user has a secret prime number ID. Who could have written these messages? Stamp each one, then calculate the weighted sum.",
+ hints:["Message 6: who uses the word 'backward' (l. 44)? Messages 2 and 7: who works in healthcare (ll. 48–50)? Two users appear twice.","The IDs in order are 7, 11, 3, 2, 5, 7, 11. Now calculate 1·7 + 2·11 + 3·3 + …"]},
 {t:"The hacker's algorithm", obj:"Whiteboard", read:"lines 7–20 and the comments (ll. 32–50). Look at the times of the comments!",
- say:"<p>So that's what was on the back of my whiteboard! N0RM4N's algorithm runs through six steps – but every step has two paths, and only the text tells you which one is true.</p>",
+ say:"So that's what was on the back of my whiteboard! Every step has two paths – only the text tells you which one is true.",
  hints:["Step 3: KimAmberley wrote 16 hours ago, Norman67 1 hour ago. Does Kim agree with Benjamin (l. 48)?","After step 3 your number is 2500."]},
 {t:"The corrupted dictionary", obj:"Dictionary", read:"the whole blog post. You need words from the same word family as the words in brackets.",
- say:"<p>Inside my dictionary there's a printout of my new post – and the hacker has cut out words. Repair them with words from the same <b>word family</b>.</p><p>Then solve the maths: each result tells you which letter of your word goes into the password.</p>",
+ say:"N0RM4N hid a printout of my new post in my dictionary – and cut out six words! Repair them with words from the same word family. Then solve the maths: it tells you which letter goes into the password.",
  hints:["Gap 1 needs an adjective, gaps 2–6 need nouns. Gap 5 has two correct forms, but both give the same letter.","The password is something you should always check when you read news online."]},
 {t:"The modal firewall", obj:"Server tower", read:"the 'Language detectives' box and the blog post (ll. 16–31).",
- say:"<p>My server! The firewall only accepts perfect grammar. Each modal on the dial has a number – find the one that fits each sentence in <b>meaning</b> and <b>form</b>.</p><p>Every modal is used <b>once at most</b>. Three of them are traps.</p>",
+ say:"GRAMMAR FILTER ACTIVE. Turn the dial: one modal per packet, in meaning AND form. Each modal once at most – three are traps.",
  hints:["'needn't have' = it wasn't necessary, but you did it. 'couldn't have' = it is impossible. 'could have' = a chance that nobody used.","The code starts with 2, 1, 8."]},
-{t:"Grandma's messages", obj:"Phone", read:"the article on this page carefully. Grandma only speaks German.",
- say:"<p>Three messages from Grandma! She read a guest post on my blog and is worried. Help me answer her.</p><p>Choose the best German answer: <b>complete</b>, <b>correct</b> and <b>natural German</b> – no word-for-word translation.</p>",
+{t:"Grandma's messages", obj:"Phone", read:"the article in the chat carefully. Grandma only speaks German.",
+ say:"Help me answer Oma! Choose the best German reply each time: complete, correct and natural German – no word-for-word translation.",
  hints:["Watch out for answers that are correct but incomplete, and for answers that contain information which is not in the article.","Answer to question 2: D."]}
 ];
 const FWOBJ={laptop:1,drawer:2,board:3,dict:4,tower:5,phone:6};
+const SKIN={1:"term",2:"folder",3:"board",4:"book",5:"panel",6:"phone",7:"term"};
 
-function lockArea(n,label,ph,mode){
-  const cool=S.cool[n]&&S.cool[n]>Date.now();
-  return `<div class="lock"><label for="code${n}">${label}</label>
-  <div class="row"><input class="field code" id="code${n}" autocomplete="off" autocapitalize="characters" spellcheck="false" ${mode==="num"?'inputmode="numeric"':''} placeholder="${ph}" ${cool?"disabled":""}>
-  <button class="btn neon" type="button" data-act="unlock" data-n="${n}" ${cool?"disabled":""}>Unlock</button></div>
-  <p class="fb" id="fb${n}" role="status">${cool?"The firewall is blocked. Wait a moment …":""}</p></div>`;
-}
-function hintArea(n){
+function hintArea(n,label){
   const h=S.hints[n]||0, r=ROOMS[n-1];
   let out=`<div class="hints">`;
-  if(h>=1) out+=`<div class="hint"><div><b>Hint 1:</b> ${r.hints[0]}</div></div>`;
-  if(h>=2) out+=`<div class="hint"><div><b>Hint 2:</b> ${r.hints[1]}</div></div>`;
-  if(h<2&&!S.solved.includes(n)) out+=`<div class="row"><button class="btn ghost" type="button" data-act="hint" data-n="${n}">Get hint ${h+1} (costs ${h===0?1:2} min)</button></div>`;
+  for(let k=0;k<h&&k<2;k++) out+=`<div class="hint"><b>Hint ${k+1}</b> ${r.hints[k]}</div>`;
+  if(h<2&&!S.solved.includes(n)) out+=`<button class="hintbtn" type="button" data-act="hint" data-n="${n}">${label||"Get a hint"} ${h+1} · −${h===0?1:2} min</button>`;
   return out+`</div>`;
 }
-function done(n){return S.solved.includes(n)?`<div class="lock"><label>Firewall ${n} is open</label><p class="fb good">Fragment found: ${DIGITS[n-1]}</p></div>`:""}
-function sheet(n,inner){
-  const r=ROOMS[n-1];
-  return `<div class="closebar"><div class="eyebrow">Firewall ${n} of 6 · ${r.obj}</div><button class="btn ghost" type="button" data-act="closesheet">← Back to the room</button></div>
-   <h2>${r.t}</h2>
-   <div class="say"><div class="av">${benji()}</div><div class="bub">${r.say}</div></div>
-   <div class="read">${BOOK}<span>Read first: ${r.read}</span></div>
-   ${inner}${hintArea(n)}`;
-}
-const P={};
+const isDone=n=>S.solved.includes(n);
+const coolOn=n=>S.cool[n]&&S.cool[n]>Date.now();
+const coolMsg=n=>coolOn(n)?"Blocked. Wait a moment …":"";
+
+/* ---------- 1 · TERMINAL ---------- */
 const R1=["Before he read the article, Benjamin believed that his medication was produced in Europe.",
  "According to Benjamin, most of the drugs from Asia are complicated medicines.",
  "The workers in the Indian factories are paid well.",
  "Benjamin has visited a medicine factory in India.",
  "The Admin deleted a comment because it contained fake news.",
  "Heythere333 thinks it is dangerous to leave the production in China."];
-P[1]=()=>{
-  let t=`<div class="box stack"><h3>Step 1: True, false or not in the text?</h3>
-  <div class="scroll"><table class="tfn"><thead><tr><th>Statement</th><th class="c">True</th><th class="c">False</th><th class="c">Not in text</th></tr></thead><tbody>`;
-  R1.forEach((s,i)=>{t+=`<tr><td>${i+1}. ${s}</td>`;[["T",2],["F",1],["N",0]].forEach(([l,k])=>{t+=`<td class="c"><button type="button" class="cell ${S.r1[i]===k?"on":""}" data-act="r1" data-i="${i}" data-k="${k}" aria-label="Statement ${i+1}: ${l}">${l}</button></td>`});t+=`</tr>`});
-  t+=`</tbody></table></div>
-  <h3>Step 2: Base 3</h3>
-  <div class="term"><b>N0RM4N:</b> My login is written in base 3, where <b>True = 2</b>, <b>False = 1</b> and <b>Not in the text = 0</b>.<br>Statement 1 is the digit with the highest place value, statement 6 the one with the lowest.<br><span class="dim">// Type the login as a normal (base-10) number.</span></div>
-  <div class="math">Example: the base-3 number <code>1 2 0</code> means 1·3² + 2·3¹ + 0·3⁰ = 9 + 6 + 0 = <code>15</code>.
-  <table class="ptab"><tr><td>Statement</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>Place value</td><td>3⁵</td><td>3⁴</td><td>3³</td><td>3²</td><td>3¹</td><td>3⁰</td></tr></table></div></div>`;
-  return sheet(1,t+(done(1)||lockArea(1,"Login (base-10 number)","___","num")));
-};
-const USERS=[["Benjamin",2],["Norman67",3],["Heythere333",5],["othepal",7],["KimAmberley",11]];
+function termWin(title,body){
+  return `<div class="win"><div class="tbar"><button class="dot r" type="button" data-act="closesheet" aria-label="Close"></button><span class="dot y"></span><span class="dot g"></span><span class="ttl">${title}</span><button class="tx" type="button" data-act="closesheet">exit ✕</button></div><div class="tbody">${body}</div></div>`;
+}
+function P1(){
+  let rows=R1.map((s,i)=>`<div class="trow"><span class="no">0${i+1}</span><span class="st">${s}</span><span class="tg">[${[["T",2],["F",1],["N",0]].map(([l,k])=>`<button type="button" class="${S.r1[i]===k?"on":""}" data-act="r1" data-i="${i}" data-k="${k}" aria-label="Statement ${i+1}: ${l}">${l}</button>`).join("|")}]</span></div>`).join("");
+  const lock=isDone(1)?`<p class="ok">&gt; ACCESS GRANTED · fragment [${DIGITS[0]}] saved</p>`:
+   `<div class="prompt"><label for="code1">benjamin@blog login:</label><input class="tin" id="code1" inputmode="numeric" autocomplete="off" spellcheck="false" ${coolOn(1)?"disabled":""}><button class="tenter" type="button" data-act="unlock" data-n="1" ${coolOn(1)?"disabled":""}>⏎ enter</button></div><p class="fb" id="fb1" role="status">${coolMsg(1)}</p>`;
+  return termWin("n0rm4n@benjamins-blog: ~/login",`
+  <p class="boot">N0RM4N-OS v6.6.6 … <span>loading fake_news.exe</span> … <span class="blinkc">█</span></p>
+  <p class="cm">/* benjamin: ${ROOMS[0].say} */</p>
+  <p class="cm">$ cat README.txt<br>&gt; read first: ${ROOMS[0].read}</p>
+  <h3>## STEP 1 :: true / false / not in the text</h3>
+  <div class="trows">${rows}</div>
+  <h3>## STEP 2 :: base 3</h3>
+  <pre class="asc">LOGIN = base-3 number   T = 2   F = 1   N = 0
+statement   01   02   03   04   05   06
+place      3⁵   3⁴   3³   3²   3¹   3⁰
+example:   1 2 0 (base 3) = 1·9 + 2·3 + 0·1 = 15</pre>
+  <p class="cm">// type the login as a normal base-10 number</p>
+  ${lock}${hintArea(1,"$ hint --level")}`);
+}
+function P7(){
+  const all=[1,2,3,4,5,6].every(isDone);
+  const st=ROOMS.map((r,i)=>`<div class="trow"><span class="no">FW${i+1}</span><span class="st">${r.obj}</span><span class="${isDone(i+1)?"okc":"bad"}">${isDone(i+1)?"[ OPEN ] "+DIGITS[i]:"[LOCKED]"}</span></div>`).join("");
+  return termWin("n0rm4n@benjamins-blog: ~/admin",`
+  <p class="cm">/* benjamin: ${all?"All six firewalls are down! One last maths problem from N0RM4N.":"I'm logged in, but the admin panel is still locked. The other firewalls are hidden in my room – move things, flip things, check everything!"} */</p>
+  <h3>## FIREWALL STATUS</h3><div class="trows">${st}</div>
+  ${all?`<h3>## ADMIN LOGIN</h3><pre class="asc">password = your 6 fragment digits, each used exactly once
+           the LARGEST such number that is divisible by 11
+rule:      (sum of digits in odd positions)
+         − (sum of digits in even positions)  must be divisible by 11</pre>
+  <div class="prompt"><label for="code7">admin password:</label><input class="tin" id="code7" inputmode="numeric" autocomplete="off" ${coolOn(7)?"disabled":""}><button class="tenter" type="button" data-act="unlock" data-n="7" ${coolOn(7)?"disabled":""}>⏎ enter</button></div><p class="fb" id="fb7" role="status">${coolMsg(7)}</p>`:`<p class="cm">&gt; ${6-S.solved.length} firewall(s) missing. Go back and search the room.</p>`}`);
+}
+
+/* ---------- 2 · FOLDER ---------- */
+const USERS=[["Benjamin",2,"#2D7FF9"],["Norman67",3,"#D93A49"],["Heythere333",5,"#E0901A"],["othepal",7,"#7A4FB5"],["KimAmberley",11,"#1F9D63"]];
 const R2=["“We shouldn't bring the factories home – we should make the conditions over there better.”",
  "“In my job I see every day why we must be ready for the next emergency.”",
  "“Don't believe the official story – I know what really happened.”",
@@ -550,24 +791,44 @@ const R2=["“We shouldn't bring the factories home – we should make the condi
  "“One accident in a single factory can be enough to stop the supply of a medicine.”",
  "“Moving production back to Europe sounds to me like going backwards.”",
  "“Better protection is not enough – our hospitals also need more workers.”"];
-P[2]=()=>{
-  let t=`<div class="box stack"><h3>User IDs (prime numbers)</h3><div class="ulist">${USERS.map(u=>`<div><i>${u[1]}</i>${u[0]}</div>`).join("")}</div>
-  <h3>Who could have written these sentences? Users can appear more than once.</h3>`;
-  R2.forEach((s,i)=>{t+=`<div class="mrow"><div class="s">${i+1}. ${s}</div><div class="pick">${USERS.map(u=>`<button type="button" class="${S.r2[i]===u[0]?"on":""}" data-act="r2" data-i="${i}" data-u="${u[0]}">${u[0]}</button>`).join("")}</div></div>`});
-  t+=`<div class="term"><b>N0RM4N:</b> The code is the weighted sum<br>code = 1·ID₁ + 2·ID₂ + 3·ID₃ + 4·ID₄ + 5·ID₅ + 6·ID₆ + 7·ID₇<br><span class="dim">// IDₖ = the ID of the user who wrote sentence k</span></div></div>`;
-  return sheet(2,t+(done(2)||lockArea(2,"Code (number)","___","num")));
-};
-P[3]=()=>{
-  const t=`<div class="box"><h3>Run the algorithm. In every step only one path is true.</h3><ol class="steps">
-  <li class="start"><div>Let <code>a</code> = the percentage of our drugs and medicine that, according to Benjamin, are produced in India and China (use the number in the text).</div></li>
-  <li><div>If Benjamin is talking about <b>complicated medication</b>: <code>a = a − 45</code>.<br>If he is talking about <b>simple drugs like aspirin</b>: <code>a = a + 10</code>.</div></li>
-  <li><div>If the production was moved to Asia because the <b>standards are lower and costs are lower</b>: <code>a = a²</code>.<br>If it was moved because the factories there are <b>cleaner</b>: <code>a = 2a</code>.</div></li>
-  <li><div>Let <code>t</code> = the number of hours between KimAmberley's comment and Norman67's comment.<br>If KimAmberley <b>agrees</b> with Benjamin: <code>a = a ÷ (t − 11)</code>.<br>If she <b>disagrees</b>: <code>a = a − t</code>.</div></li>
-  <li><div>Let <code>h</code> = how many hours ago othepal wrote the comment.<br>If othepal wants to <b>move production back to Europe</b>: <code>a = a + h</code>.<br>If othepal wants to <b>keep production in Asia</b>: <code>a = a + h² + 3h</code>.</div></li>
-  <li><div>Let <code>m</code> = how many hours ago the Admin wrote the message.<br>If the Admin deleted a comment because of its <b>language</b>: <code>a = a + 7m</code>.<br>If because of <b>fake news</b>: <code>a = a − 100</code>.</div></li>
-  </ol></div>`;
-  return sheet(3,t+(done(3)||lockArea(3,"Code (4 digits)","____","num")));
-};
+function P2(){
+  const cards=USERS.map(([n,id,c])=>`<div class="idcard"><div class="pic" style="background:${c}">${n[0]}</div><div><small>USER</small><b>${n}</b></div><div class="pid"><small>ID</small>${id}</div></div>`).join("");
+  const slips=R2.map((s,i)=>{const u=USERS.find(x=>x[0]===S.r2[i]);return `<div class="slip"><div class="sn">MSG #${i+1}</div><p>${s}</p>${u?`<div class="stampmark" style="color:${u[2]};border-color:${u[2]}">${u[0]}</div>`:""}<div class="stamps">${USERS.map(x=>`<button type="button" class="${S.r2[i]===x[0]?"on":""}" data-act="r2" data-i="${i}" data-u="${x[0]}">${x[0]}</button>`).join("")}</div></div>`}).join("");
+  const lock=isDone(2)?`<div class="approved">APPROVED · fragment ${DIGITS[1]}</div>`:
+   `<div class="stamplock"><label for="code2">ACCESS CODE</label><div class="row"><input id="code2" class="twin" inputmode="numeric" autocomplete="off" ${coolOn(2)?"disabled":""}><button class="stampbtn" type="button" data-act="unlock" data-n="2" ${coolOn(2)?"disabled":""}>STAMP &amp; ENTER</button></div><p class="fb" id="fb2" role="status">${coolMsg(2)}</p></div>`;
+  return `<div class="folder"><div class="ftab">USERS · CONFIDENTIAL</div><button class="fclose" type="button" data-act="closesheet">Close folder ✕</button>
+  <div class="fpaper">
+   <div class="memo"><b>Memo – Benjamin</b>${ROOMS[1].say}<br><i>Read first: ${ROOMS[1].read}</i></div>
+   <h2 class="tw">THE USER DATABASE</h2>
+   <h3 class="tw">1 · ID cards (prime numbers)</h3><div class="idcards">${cards}</div>
+   <h3 class="tw">2 · Intercepted messages – who could have written them?</h3><div class="slips">${slips}</div>
+   <div class="clipnote"><span class="clip"></span><b>N0RM4N's formula</b><br>code = 1·ID₁ + 2·ID₂ + 3·ID₃ + 4·ID₄ + 5·ID₅ + 6·ID₆ + 7·ID₇<br><small>IDₖ = the ID of the user who wrote message k</small></div>
+   ${lock}${hintArea(2,"Ask Benjamin – hint")}
+  </div></div>`;
+}
+
+/* ---------- 3 · WHITEBOARD ---------- */
+function P3(){
+  const lock=isDone(3)?`<div class="sticky big">CODE ✓<br><span>fragment ${DIGITS[2]}</span></div>`:
+   `<div class="sticky big"><label for="code3">CODE =</label><input id="code3" class="mkin" inputmode="numeric" autocomplete="off" ${coolOn(3)?"disabled":""}><button class="mkbtn" type="button" data-act="unlock" data-n="3" ${coolOn(3)?"disabled":""}>try it!</button><p class="fb" id="fb3" role="status">${coolMsg(3)}</p></div>`;
+  return `<div class="wb"><span class="mag m1"></span><span class="mag m2"></span><span class="mag m3"></span>
+  <button class="wbclose" type="button" data-act="closesheet">✕ step back</button>
+  <h2 class="mk">N0RM4N's algorithm</h2>
+  <div class="sticky note1">${ROOMS[2].say}<br><small>Read first: ${ROOMS[2].read}</small></div>
+  <ol class="mksteps">
+   <li class="s0"><span class="n">0</span><div>Let <b class="v">a</b> = the percentage of our drugs and medicine that, according to Benjamin, are produced in India and China.</div></li>
+   <li><span class="n">1</span><div><u>complicated medication</u> → <b class="v">a = a − 45</b><br><u>simple drugs like aspirin</u> → <b class="v">a = a + 10</b></div></li>
+   <li><span class="n">2</span><div>moved to Asia because <u>standards and costs are lower</u> → <b class="v">a = a²</b><br>because the factories are <u>cleaner</u> → <b class="v">a = 2a</b></div></li>
+   <li><span class="n">3</span><div><b class="v">t</b> = hours between KimAmberley's and Norman67's comments.<br>Kim <u>agrees</u> with Benjamin → <b class="v">a = a ÷ (t − 11)</b><br>Kim <u>disagrees</u> → <b class="v">a = a − t</b></div></li>
+   <li><span class="n">4</span><div><b class="v">h</b> = how many hours ago othepal commented.<br>othepal wants to <u>move production back to Europe</u> → <b class="v">a = a + h</b><br>othepal wants to <u>keep production in Asia</u> → <b class="v">a = a + h² + 3h</b></div></li>
+   <li><span class="n">5</span><div><b class="v">m</b> = how many hours ago the Admin wrote.<br>comment deleted because of its <u>language</u> → <b class="v">a = a + 7m</b><br>because of <u>fake news</u> → <b class="v">a = a − 100</b></div></li>
+  </ol>
+  <div class="wbfoot">${lock}<div class="wbhints">${hintArea(3,"Peek at Benjamin's notes")}</div></div>
+  <div class="tray"><span style="background:#D93A49"></span><span style="background:#2D7FF9"></span><span style="background:#1F9D63"></span><span style="background:#1D1A2E"></span></div>
+  </div>`;
+}
+
+/* ---------- 4 · BOOK ---------- */
 const BOARD=[
  ["Benjamin thinks that companies must meet the ","necessity"," social and environmental standards.","√25"],
  [" During the last pandemic it was difficult to get enough ","protect",".","log₃ 27"],
@@ -575,35 +836,65 @@ const BOARD=[
  [" Benjamin wants the ","produce"," of medicines to come back to Europe.","√(3² − 5)"],
  [" KimAmberley is worried about Europe's ","depend"," on the Asian market.","∛729"],
  [" But othepal would prefer a new trading ","agree"," with Asia.","2² · 1⁷"]];
-P[4]=()=>{
-  let t=`<div class="box"><h3>Complete each gap with a word from the same word family as the word in brackets. Then work out the maths in [ ]: the result tells you which letter of your word goes into the password.</h3>
-  <div class="board"><div class="board-h"><span>BENJAMIN'S BLOG</span><span>NEW POST · DRAFT (CORRUPTED)</span></div><p>`;
-  BOARD.forEach((b,i)=>{const ok=S.r4ok.includes(i);t+=`${b[0]}<span class="gap"><input id="g${i}" class="${ok?"ok":""}" value="${esc(S.r4[i]||"")}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Gap ${i+1}, word family ${b[1]}" ${ok?"readonly":""}><span class="src">(${b[1]})</span><span class="pos">[${b[3]}]</span></span>${b[2]}`});
-  t+=`</p></div><div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-act="r4check">Check my words</button></div><p class="fb" id="fb4w" role="status"></p></div>`;
-  return sheet(4,t+(done(4)||lockArea(4,"Password (6 letters) – take the letters from your words","______","word")));
-};
+function P4(){
+  let gaps="";BOARD.forEach((b,i)=>{const ok=S.r4ok.includes(i);gaps+=`${b[0]}<span class="gap"><span class="gn">${i+1}</span><input id="g${i}" class="${ok?"ok":""}" value="${esc(S.r4[i]||"")}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Gap ${i+1}, word family ${b[1]}" ${ok?"readonly":""}><span class="src">(${b[1]})</span><span class="pos">[${b[3]}]</span></span>${b[2]}`});
+  const pw=S.pw||[];
+  const lock=isDone(4)?`<p class="inkok">Password accepted – fragment ${DIGITS[3]}.</p>`:
+   `<div class="pwrow" id="pwrow"><span class="pwl">Password:</span>${[0,1,2,3,4,5].map(k=>`<input class="lb" id="pw${k}" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Letter ${k+1}" value="${esc(pw[k]||"")}" ${coolOn(4)?"disabled":""}>`).join("")}<button class="inkbtn" type="button" data-act="unlock" data-n="4" ${coolOn(4)?"disabled":""}>Unlock</button></div><p class="fb" id="fb4" role="status">${coolMsg(4)}</p>`;
+  return `<div class="bookwrap"><div class="book">
+  <div class="page left"><span class="ribbon"></span>
+   <div class="dhead">Dictionary · <i>D – F</i></div>
+   <h2 class="bt">The corrupted post</h2>
+   <p class="hand">${ROOMS[3].say}</p>
+   <p class="bnote"><b>Read first:</b> ${ROOMS[3].read}</p>
+   <p class="entry"><b>word family</b> <i>n.</i> – a group of words that come from the same root, e.g. <i>produce · product · production · productive</i>.</p>
+   <div class="margin">${hintArea(4,"Pencil note")}</div>
+   <button class="bclose" type="button" data-act="closesheet">Close the book</button>
+  </div>
+  <div class="page right">
+   <div class="dhead r">Benjamin's blog · draft <span class="torn">(corrupted)</span></div>
+   <p class="gtext">${gaps}</p>
+   <button class="inkbtn ghost" type="button" data-act="r4check">Check my words</button><p class="fb" id="fb4w" role="status"></p>
+   <p class="bnote">Solve the maths in [ ]: the result is the position of the letter in your word.</p>
+   ${lock}
+  </div></div></div>`;
+}
+
+/* ---------- 5 · CONTROL PANEL ---------- */
 const DIAL=[["0","must have"],["1","should have"],["2","shouldn't have"],["3","could have"],["4","couldn't have"],["5","may"],["6","needn't have"],["7","have to"],["8","wouldn't have"],["9","must"]];
-P[5]=()=>{
-  let t=`<div class="box stack"><h3>Find the modal that fits each gap. The code is the seven dial numbers in the order of the sentences.</h3><div class="dial">`;
-  DIAL.forEach(d=>t+=`<div><i>${d[0]}</i>${d[1]}</div>`);
-  t+=`</div><ol class="sent">
-  <li>1. Benjamin is angry: “Our governments <span class="blank"></span> allowed the production to move to Asia.”</li>
-  <li>2. In his opinion, companies <span class="blank"></span> been forced to meet higher standards many years ago.</li>
-  <li>3. If Europe had kept its own factories, we <span class="blank"></span> been so dependent on the Asian market.</li>
-  <li>4. Patients waited for their antibiotic for months. I'm sure the explosion <span class="blank"></span> been a disaster for them.</li>
-  <li>5. Norman67 <span class="blank"></span> known about hidden masks – there is no reliable source for his story at all.</li>
-  <li>6. Benjamin bought fifty expensive masks in a panic. Later his hospital gave him free ones, so he <span class="blank"></span> spent all that money.</li>
-  <li>7. Europe had the money and the experts. It <span class="blank"></span> built new factories long ago – but nobody did it.</li></ol>
-  <p style="margin:0">Careful: each modal is used once at most, and some words on the dial don't fit grammatically.</p></div>`;
-  return sheet(5,t+(done(5)||lockArea(5,"Code (7 digits)","_______","num")));
-};
-const ARTICLE=`<div class="article"><h3>Empty shelves at the chemist's</h3><div class="by">Guest post on Benjamin's blog · by a pharmacist from Manchester</div>
-<p>In the winter of 2022, many parents in Germany and the UK went from chemist to chemist – but they could not find fever syrup for their children. Even some common antibiotics were hard to get.</p>
+const R5=["Benjamin is angry: “Our governments ___ allowed the production to move to Asia.”",
+ "In his opinion, companies ___ been forced to meet higher standards many years ago.",
+ "If Europe had kept its own factories, we ___ been so dependent on the Asian market.",
+ "Patients waited for their antibiotic for months. I'm sure the explosion ___ been a disaster for them.",
+ "Norman67 ___ known about hidden masks – there is no reliable source for his story at all.",
+ "Benjamin bought fifty expensive masks in a panic. Later his hospital gave him free ones, so he ___ spent all that money.",
+ "Europe had the money and the experts. It ___ built new factories long ago – but nobody did it."];
+function P5(){
+  const knobs=DIAL.map(([d],i)=>`<button type="button" class="knob" style="--a:${i*36}deg" data-act="dial" data-d="${d}" aria-label="Dial ${d}"><span>${d}</span></button>`).join("");
+  const pk=R5.map((s,i)=>`<li><span class="pled"></span><span class="pn">PKT ${i+1}</span><span>${s.replace("___",'<span class="blank"></span>')}</span></li>`).join("");
+  const lock=isDone(5)?`<div class="lcd ok">FILTER OFF · FRAGMENT ${DIGITS[4]}</div>`:
+   `<label class="plabel" for="code5">CODE</label><input id="code5" class="seg" inputmode="numeric" maxlength="7" autocomplete="off" placeholder="-------" ${coolOn(5)?"disabled":""}>
+    <div class="pbtns"><button type="button" class="pbtn" data-act="dialback">⌫</button><button type="button" class="pbtn" data-act="dialclear">CLR</button><button type="button" class="pbtn go" data-act="unlock" data-n="5" ${coolOn(5)?"disabled":""}>ENTER</button></div>
+    <p class="fb" id="fb5" role="status">${coolMsg(5)}</p>`;
+  return `<div class="panel"><span class="screw s1"></span><span class="screw s2"></span><span class="screw s3"></span><span class="screw s4"></span>
+  <div class="plate"><span>FIREWALL MK-5 · GRAMMAR FILTER</span><button class="pclose" type="button" data-act="closesheet">POWER OFF ✕</button></div>
+  <div class="lcd scroll1"><span>${ROOMS[4].say} · READ FIRST: ${ROOMS[4].read.toUpperCase()}</span></div>
+  <div class="pgrid">
+   <div class="dialbox"><div class="dial"><div class="dface">${knobs}<div class="hub">MODAL<br>DIAL</div></div></div>
+    <ul class="legend">${DIAL.map(([d,w])=>`<li><b>${d}</b>${w}</li>`).join("")}</ul>
+    <div class="entry">${lock}</div></div>
+   <div><div class="ptitle">INCOMING PACKETS · find the modal for each gap</div><ol class="packets">${pk}</ol>
+   <div class="lcd small">${hintArea(5,"DIAGNOSTICS")}</div></div>
+  </div></div>`;
+}
+
+/* ---------- 6 · PHONE ---------- */
+const ARTICLE=`<p>In the winter of 2022, many parents in Germany and the UK went from chemist to chemist – but they could not find fever syrup for their children. Even some common antibiotics were hard to get.</p>
 <p>Experts say there were several reasons. More children than usual were ill at the same time, so demand suddenly went up. At the same time, most of the active ingredients for these medicines are made by just a few factories in China and India. When one of them has a problem, the whole world feels it. And because cheap medicines bring companies very little money, some European companies had stopped producing them.</p>
 <p>Since then, politicians have been discussing how Europe can become less dependent. One idea is to pay more for important medicines if they are produced in Europe. Another is to make companies keep bigger stocks, so that there is enough for at least six months.</p>
-<p>But critics warn that medicines will become more expensive – and that it could take ten years or more to build new factories.</p></div>`;
+<p>But critics warn that medicines will become more expensive – and that it could take ten years or more to build new factories.</p>`;
 const QS=[
- ["Warum gab es damals in den Apotheken keinen Fiebersaft für Kinder?",
+ ["Warum gab es damals in den Apotheken keinen Fiebersaft für Kinder? 🤔",
   [["A","Weil die Fabriken in Deutschland den Saft absichtlich zurückgehalten haben, um die Preise zu erhöhen."],
    ["B","Weil viele Kinder gleichzeitig krank waren und die Nachfrage plötzlich stieg. Außerdem werden die Wirkstoffe nur in wenigen Fabriken in China und Indien hergestellt – hat eine davon ein Problem, merkt das die ganze Welt."],
    ["C","Mehr Kinder als gewöhnlich waren krank zur gleichen Zeit, so die Nachfrage ging plötzlich hoch."],
@@ -618,26 +909,28 @@ const QS=[
    ["B","Die Politik will ab sofort alle Medikamente in Europa herstellen lassen. Kritik gibt es daran keine."],
    ["C","Firmen sollen größere Vorräte anlegen, damit es für mindestens sechs Monate reicht."],
    ["D","Medikamente sollen billiger werden, damit Eltern mehr davon kaufen können."]]]];
-P[6]=()=>{
-  let t=`${ARTICLE}<div class="phone"><div class="chat">${QS.map((q,i)=>`<div class="in" lang="de"><div class="nm">Oma · ${i+1}</div>${q[0]}</div>`).join("")}</div></div>
-  <div class="box stack"><h3>Choose the best German answer to each of Grandma's messages.</h3>`;
-  QS.forEach((q,i)=>{t+=`<div class="q"><div class="ask" lang="de">${i+1}. „${q[0]}“</div><div class="opts">`;q[1].forEach(o=>{t+=`<button type="button" class="opt ${S.r6[i]===o[0]?"on":""}" data-act="r6" data-i="${i}" data-o="${o[0]}" lang="de" ${S.solved.includes(6)?"disabled":""}><b>${o[0]}</b><span>${o[1]}</span></button>`});t+=`</div></div>`});
-  t+=`</div>`;
-  t+=done(6)||`<div class="lock"><label>Send your answers</label><div class="row"><button class="btn neon" type="button" data-act="r6check">Send to Grandma</button></div><p class="fb" id="fb6" role="status"></p></div>`;
-  return sheet(6,t);
-};
-/* laptop after login: status or final */
-function laptopSheet(){
-  const all=[1,2,3,4,5,6].every(k=>S.solved.includes(k));
-  const st=ROOMS.map((r,i)=>`<div class="${S.solved.includes(i+1)?"ok":""}">${S.solved.includes(i+1)?"✓":"✗"} FW${i+1} · ${r.obj}<br>${S.solved.includes(i+1)?"fragment "+DIGITS[i]:"locked"}</div>`).join("");
-  const cool=S.cool[7]&&S.cool[7]>Date.now();
-  return `<div class="closebar"><div class="eyebrow">Laptop · admin panel</div><button class="btn ghost" type="button" data-act="closesheet">← Back to the room</button></div>
-  <h2>${all?"Admin login":"Firewall status"}</h2>
-  <div class="say"><div class="av">${benji()}</div><div class="bub">${all?"<p>All six firewalls are down! Now the admin password – one last maths problem from N0RM4N.</p>":"<p>I'm logged in, but the admin panel is still locked. The other firewalls are hidden somewhere in my room. Look around – move things, flip things, check everything!</p>"}</div></div>
-  <div class="status">${st}</div>
-  ${all?`<div class="term"><b>N0RM4N:</b> The admin password uses each of your six fragment digits <b>exactly once</b>.<br>It is the <b>largest</b> such six-digit number that is <b>divisible by 11</b>.<br><span class="dim">// A number is divisible by 11 if (sum of the digits in odd positions) − (sum of the digits in even positions) is divisible by 11.</span></div>
-  <div class="lock"><label for="code7">Admin password</label><div class="row"><input class="field code" id="code7" inputmode="numeric" autocomplete="off" placeholder="______" ${cool?"disabled":""}><button class="btn neon" type="button" data-act="unlock" data-n="7" ${cool?"disabled":""}>Log in</button></div><p class="fb" id="fb7" role="status">${cool?"The firewall is blocked. Wait a moment …":""}</p></div>`:""}`;
+function P6(){
+  const d=isDone(6);
+  let chat=`<div class="sys">Benjamin: ${ROOMS[5].say}</div>
+  <div class="bin" lang="de"><div class="nm">Oma</div>Benjamin, mein Schatz! Ich habe den Gastbeitrag auf deinem Blog gelesen, aber mein Englisch … 🙈 Kannst du mir helfen?</div>
+  <div class="bin link"><div class="lk"><div class="lkimg">💊</div><div><b>Empty shelves at the chemist's</b><small>Guest post on Benjamin's blog · by a pharmacist from Manchester</small></div></div><div class="art">${ARTICLE}</div></div>`;
+  QS.forEach((q,i)=>{
+    chat+=`<div class="bin" lang="de"><div class="nm">Oma</div>${q[0]}</div>`;
+    if(d){const o=q[1].find(x=>x[0]===S.r6[i]);chat+=`<div class="bout" lang="de">${o?o[1]:""}<span class="tick">✓✓</span></div>`}
+    else chat+=`<div class="choose">Choose your reply ${i+1}:</div><div class="replies">${q[1].map(o=>`<button type="button" class="rep ${S.r6[i]===o[0]?"on":""}" data-act="r6" data-i="${i}" data-o="${o[0]}" lang="de"><b>${o[0]}</b>${o[1]}</button>`).join("")}</div>`;
+  });
+  if(d)chat+=`<div class="bin" lang="de"><div class="nm">Oma</div>Danke, jetzt verstehe ich alles! ❤️ Übrigens: Auf deinem Bildschirm blinkt eine <b>0</b>.</div>`;
+  const notif=(S.hints[6]||0)>0?`<div class="notif"><b>Benjamin</b>${ROOMS[5].hints.slice(0,S.hints[6]).map((h,k)=>`<div>Hint ${k+1}: ${h}</div>`).join("")}</div>`:"";
+  return `<div class="phonewrap"><div class="device"><div class="island"></div>
+  <div class="sbar"><span>23:17</span><span>▂▄▆ 5G · 82 %</span></div>
+  <div class="chathead"><button type="button" class="back" data-act="closesheet" aria-label="Back to the room">‹</button><div class="ava">O</div><div><b>Oma</b><small>online</small></div></div>
+  ${notif}
+  <div class="chatbody">${chat}</div>
+  <div class="composer">${d?`<span>Messages sent · fragment ${DIGITS[5]}</span>`:`<button type="button" class="hintpill" data-act="hint" data-n="6" ${(S.hints[6]||0)>=2?"disabled":""}>💡 −${(S.hints[6]||0)===0?1:2} min</button><button type="button" class="send" data-act="r6check">Send replies ➤</button>`}</div>
+  <p class="fb" id="fb6" role="status"></p>
+  </div></div>`;
 }
+const PUZ={1:P1,2:P2,3:P3,4:P4,5:P5,6:P6,7:P7};
 
 /* ================= SCREENS ================= */
 function words(s){return (s.trim().match(/\S+/g)||[]).length}
@@ -731,9 +1024,9 @@ function clickObj(o,el){
 }
 function openSheet(n,keep){
   PANEL=n;
-  const html=n===7?laptopSheet():P[n]();
-  $("#sheetroot").innerHTML=`<div class="sheetveil" data-act="closesheet"></div><aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Puzzle">${html}</aside>`;
-  if(!keep){const s=$("#sheet");s.scrollTop=0;const f=s.querySelector(".closebar button");if(f)f.focus({preventScroll:true})}
+  $("#sheetroot").innerHTML=`<div class="sheetveil"></div><div class="skin sk-${SKIN[n]}" id="sheet" role="dialog" aria-modal="true" aria-label="${n===7?"Admin login":ROOMS[n-1].t}">${PUZ[n]()}</div>`;
+  if(keep){$("#sheet").querySelectorAll(".win,.folder,.wb,.bookwrap,.panel,.phonewrap,.dial,.stampmark,.notif,.bin").forEach(e=>{e.style.animation="none"})}
+  else{const s=$("#sheet");s.scrollTop=0}
 }
 function closeSheet(){PANEL=null;$("#sheetroot").innerHTML=""}
 function refreshSheet(){if(PANEL===null)return;const s=$("#sheet"),y=s?s.scrollTop:0;openSheet(PANEL,true);const s2=$("#sheet");if(s2)s2.scrollTop=y}
@@ -746,7 +1039,7 @@ function wrongCode(n,msg){
   const f=$("#fb"+n), inp=$("#code"+n);
   if(S.streak[n]>=3){S.streak[n]=0;S.cool[n]=Date.now()+20000;if(inp)inp.disabled=true;const b=document.querySelector(`[data-act="unlock"][data-n="${n}"]`);if(b)b.disabled=true;msg="Three wrong codes – the firewall is blocked for 20 seconds. (−30 s)"}
   if(f){f.textContent=msg||"ACCESS DENIED. (−30 s)";f.className="fb bad"}
-  const el=inp||f;if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
+  const el=inp||$("#pwrow")||f;if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
   save();tick();
 }
 function solve(n){
@@ -760,7 +1053,7 @@ function finish(){
   render();
 }
 function check(n){
-  const inp=$("#code"+n);const v=norm(inp&&inp.value);
+  const inp=$("#code"+n);const v=n===4?norm([...document.querySelectorAll(".lb")].map(x=>x.value).join("")):norm(inp&&inp.value);
   if(!v){const f=$("#fb"+n);f.textContent="Type a code first.";f.className="fb bad";return}
   const ans={1:D.r1,2:D.r2,3:D.r3,4:D.r4.map((w,k)=>w[0][D.r4pos[k]-1]).join(""),5:D.r5,7:D.door}[n];
   if(v===ans){if(n===7)finish();else solve(n)}
@@ -776,18 +1069,22 @@ function confetti(){
 }
 
 document.addEventListener("click",e=>{
+  if(e.target.id==="sheet"){closeSheet();return}
   const ob=e.target.closest("[data-obj]");if(ob&&!e.target.closest("[data-act]")){clickObj(ob.dataset.obj,ob);return}
   const b=e.target.closest("[data-act]");if(!b)return;
   const a=b.dataset.act,n=+b.dataset.n,i=+b.dataset.i;
   if(a==="start"){const t=$("#team").value.trim();if(!t){$("#fb0").textContent="Please enter a team name.";$("#fb0").className="fb bad";return}S.team=t;if(!S.start)S.start=Date.now();S.screen="room";save();render();say(S.lamp?"Welcome back! Keep searching.":"It's pitch-dark! N0RM4N cut the power to the main light. Move your finger or mouse to look around – and find my <b>desk lamp</b>.",7000)}
   else if(a==="unlock")check(n);
   else if(a==="closesheet")closeSheet();
+  else if(a==="dial"){const c=$("#code5");if(c&&!c.disabled&&c.value.length<7){c.value+=b.dataset.d;b.animate([{transform:getComputedStyle(b).transform+" scale(.85)"},{transform:getComputedStyle(b).transform}],{duration:180})}}
+  else if(a==="dialback"){const c=$("#code5");if(c)c.value=c.value.slice(0,-1)}
+  else if(a==="dialclear"){const c=$("#code5");if(c)c.value=""}
   else if(a==="backroom"){closeModal();closeSheet();render()}
   else if(a==="close")closeModal();
   else if(a==="hint"){const h=S.hints[n]||0;S.hints[n]=h+1;S.penalty+=h===0?60:120;save();tick();refreshSheet()}
   else if(a==="scan"){if(S.screen!=="room")return;S.penalty+=30;save();tick();const w=$("#roomwrap");w.classList.add("scan");if(!S.lamp)say("The scanner shows the hidden firewalls for a moment – but first you need light. Find the <b>lamp</b>!");setTimeout(()=>w.classList.remove("scan"),2600)}
-  else if(a==="r1"){S.r1[i]=+b.dataset.k;save();b.closest("tr").querySelectorAll(".cell").forEach(c=>c.classList.toggle("on",c===b))}
-  else if(a==="r2"){S.r2[i]=b.dataset.u;save();b.parentElement.querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b))}
+  else if(a==="r1"){S.r1[i]=+b.dataset.k;save();b.closest(".tg").querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b))}
+  else if(a==="r2"){S.r2[i]=b.dataset.u;save();b.parentElement.querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b));const sl=b.closest(".slip");if(sl){const u=USERS.find(x=>x[0]===b.dataset.u);const old=sl.querySelector(".stampmark");if(old)old.remove();sl.insertAdjacentHTML("beforeend",`<div class="stampmark" style="color:${u[2]};border-color:${u[2]}">${u[0]}</div>`)}}
   else if(a==="r4check"){
     let bad=0;BOARD.forEach((x,k)=>{const el=$("#g"+k);S.r4[k]=el.value;if(S.r4ok.includes(k))return;if(D.r4[k].includes(norm(el.value))){S.r4ok.push(k)}else bad++});
     if(bad){S.wrong++;S.penalty+=30;tick()}
@@ -816,6 +1113,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("input",e=>{
   if(e.target.id==="ticket"){S.ticket=e.target.value;save();const w=$("#wc");if(w)w.textContent=words(S.ticket)+" words"}
+  else if(/^pw\d$/.test(e.target.id)){const k=+e.target.id.slice(2);e.target.value=e.target.value.slice(-1).toUpperCase();S.pw[k]=e.target.value;save();if(e.target.value&&k<5){const nx=$("#pw"+(k+1));if(nx)nx.focus()}}
   else if(/^g\d$/.test(e.target.id)){S.r4[+e.target.id.slice(1)]=e.target.value;e.target.classList.remove("no");save()}
 });
 document.addEventListener("keydown",e=>{
@@ -823,6 +1121,7 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.obj){e.preventDefault();clickObj(e.target.dataset.obj,e.target);return}
   if(e.key!=="Enter")return;const id=e.target.id||"";
   if(/^code\d$/.test(id))check(+id.slice(4));
+  else if(/^pw\d$/.test(id))check(4);
   else if(id==="team")$('[data-act="start"]').click();
   else if(id==="tcode")$('[data-act="tlogin"]').click();
 });
