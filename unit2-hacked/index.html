@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hacked!</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one admin-panel column; sticky header carries timer, padlocks and the password fragments. Same design family as "The Last Ferry". */
+:root{
+  --bg:#0E3B4F; --bg2:#08283A; --on-bg:#F2F7F7; --on-bg-muted:#A8C6CC;
+  --surface:#FBFAF6; --surface-2:#E3ECEA; --ink:#14262E; --muted:#4E6268; --line:#C3D1D0;
+  --sea:#0F8B8D; --sea-ink:#FFFFFF; --coral:#F0745A; --coral-ink:#FFFFFF; --sun:#FFC845;
+  --key:#D9860F; --key-soft:#FFF0CC; --stamp:#D9453A; --stamp-soft:#FBDCD7; --ok:#24965E; --ok-soft:#D4F0E0;
+  --term:#7CF2B0; --termbg:#0A1F2A;
+  --f-display:"Saira Stencil One","Impact","Arial Narrow",sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;-webkit-text-size-adjust:100%;background:radial-gradient(ellipse at 50% -10%,#1C6B80 0%,var(--bg) 45%,var(--bg2) 100%) fixed var(--bg);color:var(--on-bg);font-family:var(--f-body);font-size:17px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
+body.flash{animation:flash .45s}
+@keyframes flash{30%{box-shadow:inset 0 0 0 8px var(--stamp)}}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg2);border-bottom:3px solid var(--coral);color:var(--on-bg)}
+.top-in{max-width:980px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.brand{font-family:var(--f-display);font-size:22px;letter-spacing:.04em;line-height:1;margin-right:auto}
+.brand small{display:block;font-family:var(--f-body);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--on-bg-muted);margin-top:3px}
+.locks{display:flex;gap:4px}
+.locks svg{width:22px;height:26px}
+.frag{display:flex;gap:4px;align-items:center}
+.frag span{width:26px;height:32px;border:2px solid var(--sun);border-radius:4px;display:grid;place-items:center;font-family:var(--f-mono);font-weight:600;font-size:18px;color:var(--sun)}
+.frag span.got{background:var(--sun);color:var(--ink);box-shadow:0 0 12px rgba(255,200,69,.6)}
+.timer{font-family:var(--f-mono);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.12)}
+.timer.late{background:var(--stamp);color:var(--surface)}
+.timer svg{width:22px;height:22px}
+.tbtn{border:1.5px solid rgba(255,255,255,.3);background:transparent;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer;color:var(--on-bg-muted)}
+
+main{max-width:980px;margin:0 auto;padding-block:22px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sun);font-weight:700}
+.paper .eyebrow,.modal .eyebrow,.lock .eyebrow,.door .eyebrow{color:var(--key)}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1;margin:6px 0 14px;text-wrap:balance}
+h2{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,4.5vw,40px);line-height:1.05;margin:4px 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.paper,.lock,.rules div,.stats div,.q,.modal,.bubble,.hint,.sent li,.steps li,.card,.dial div,.opt,.read,textarea,input,.btn,.door,.math,.ulist div,.mrow{color:var(--ink)}
+.story{font-size:18px}
+.paper{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:18px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.read{display:flex;gap:12px;align-items:center;background:var(--key-soft);border-left:6px solid var(--key);border-radius:6px;padding:12px 14px;font-weight:700}
+.read svg{flex:none;width:28px;height:28px;color:var(--key)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.rules div{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px;font-size:15px}
+.rules b{display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:2px}
+
+.btn{border:2px solid var(--ink);background:var(--surface);border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;min-height:48px}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:var(--coral-ink);box-shadow:0 4px 0 #B84C36}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 #B84C36}
+.btn.ghost{border-color:var(--line);font-weight:400;background:var(--surface)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.backmap{align-self:flex-start}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input.field{border:2px solid var(--ink);background:var(--surface);border-radius:8px;padding:10px 12px;min-height:48px}
+
+/* terminal / math box */
+.term{background:var(--termbg);color:var(--term);font-family:var(--f-mono);border-radius:10px;padding:16px 18px;border:2px solid #1E4A5A;font-size:15px;line-height:1.6}
+.term b{color:var(--sun)}
+.term .dim{color:#6FA6B3}
+.math{background:var(--surface-2);border-radius:8px;padding:12px 14px;font-size:16px}
+.math code{font-family:var(--f-mono);font-weight:600;background:var(--surface);padding:1px 6px;border-radius:4px}
+.ptab{border-collapse:collapse;font-family:var(--f-mono);font-size:15px;margin-top:6px}
+.ptab td{border:1.5px solid var(--line);padding:4px 10px;text-align:center;background:var(--surface)}
+.ptab tr:first-child td{background:var(--ink);color:var(--surface)}
+
+/* lock */
+.lock{background:var(--surface-2);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.lock label{font-weight:700}
+.code{font-family:var(--f-mono);font-weight:600;font-size:26px;letter-spacing:.25em;text-transform:uppercase;width:min(100%,320px);text-align:center}
+.fb{min-height:1.5em;margin:0;font-weight:700}
+.fb.bad{color:var(--stamp)} .fb.good{color:var(--ok)}
+.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* hints */
+.hints{display:flex;flex-direction:column;gap:8px}
+.hint{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:2px solid var(--sun);border-radius:12px;padding:10px 14px;font-size:16px}
+.hint svg{flex:none;width:40px;height:40px}
+.hint b{color:var(--sea)}
+
+/* scene */
+.scene{display:flex;gap:14px;align-items:flex-end}
+.scene .av{flex:none;width:96px}
+.scene .av svg{width:100%;height:auto;display:block}
+.bubble{position:relative;background:var(--surface);border:2px solid var(--ink);border-radius:16px;padding:14px 16px;flex:1;min-width:0}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:22px;border:10px solid transparent;border-right-color:var(--ink);border-left:0}
+.bubble .who{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--coral);margin-bottom:4px}
+.bubble p:last-child{margin-bottom:0}
+@media (max-width:540px){.scene .av{width:64px}}
+
+/* room 1 table */
+.tfn{width:100%;border-collapse:collapse;font-size:16px}
+.tfn th,.tfn td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+.tfn th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tfn td.c{width:68px;text-align:center}
+.cell{width:52px;height:44px;border:2px solid var(--line);border-radius:6px;background:var(--surface);font-family:var(--f-mono);font-weight:600;font-size:18px;cursor:pointer}
+.cell.on{border-color:var(--sea);background:var(--sea);color:var(--sea-ink)}
+.scroll{overflow-x:auto}
+
+/* room 2 */
+.ulist{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.ulist div{background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+.ulist i{font-style:normal;flex:none;min-width:34px;height:34px;border-radius:50%;background:var(--sea);color:var(--sea-ink);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600}
+.mrow{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.mrow .s{font-style:italic}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{border:2px solid var(--line);background:var(--surface-2);border-radius:999px;padding:6px 12px;cursor:pointer;font-size:14px;min-height:40px}
+.pick button.on{background:var(--sea);border-color:var(--sea);color:var(--sea-ink)}
+
+/* room 3 steps */
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{display:flex;gap:12px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-weight:700;font-size:15px}
+.steps li.start::before{content:"0"}
+.steps li div{min-width:0}
+.steps code{font-family:var(--f-mono);font-weight:600}
+
+/* room 4 board */
+.board{background:var(--surface);border:3px solid var(--ink);border-radius:4px;padding:20px 22px}
+.board-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px;font-family:var(--f-display);font-size:20px;letter-spacing:.03em}
+.board p{line-height:2.4;max-width:none}
+.gap{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap}
+.gap input{border:none;border-bottom:2px solid var(--ink);background:transparent;width:10.5em;padding:0 4px;font-size:17px;line-height:1.3;border-radius:0}
+.gap input.ok{border-bottom-color:var(--ok);color:var(--ok);font-weight:700}
+.gap input.no{border-bottom-color:var(--stamp);background:var(--stamp-soft)}
+.gap .pos{font-family:var(--f-mono);font-size:13px;color:var(--key);font-weight:600}
+.gap .src{font-size:14px;color:var(--muted)}
+
+/* room 5 dial */
+.dial{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.dial div{display:flex;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px}
+.dial i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--key);color:var(--surface);display:grid;place-items:center;font-family:var(--f-mono);font-weight:600}
+.sent{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.sent li{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px}
+.blank{display:inline-block;width:7.5em;border-bottom:2px solid var(--ink);margin:0 4px}
+
+/* room 6 */
+.article{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:18px 20px;font-family:Georgia,"Times New Roman",serif;font-size:17px;line-height:1.6}
+.article h3{font-family:var(--f-body)}
+.article .by{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-bottom:10px}
+.q{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:16px}
+.q .ask{font-style:italic;font-size:18px;margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);border-radius:8px;background:var(--surface-2);padding:10px 12px;cursor:pointer;font-size:16px;line-height:1.45}
+.opt:hover{border-color:var(--sea)}
+.opt.on{background:#D9F1EE;border-color:var(--sea)}
+.opt b{flex:none;width:30px;height:30px;border-radius:6px;border:2px solid var(--ink);display:grid;place-items:center}
+.opt.on b{background:var(--sea);border-color:var(--sea);color:var(--sea-ink)}
+.door{border:3px solid var(--ink);border-radius:10px;padding:20px;background:var(--termbg)}
+.door .in{background:var(--surface);border-radius:8px;padding:16px;max-width:560px}
+
+/* modal */
+.veil{position:fixed;inset:0;background:rgba(10,16,18,.6);z-index:20;display:grid;place-items:center;padding:16px}
+.modal{background:var(--surface);border:2px solid var(--ink);border-radius:12px;max-width:540px;width:100%;padding:24px;max-height:90vh;overflow:auto}
+.big{font-family:var(--f-display);font-size:64px;line-height:1;color:var(--key)}
+.sol{font-family:var(--f-mono);font-size:14px;background:var(--surface-2);border-radius:6px;padding:10px;white-space:pre-wrap}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shield{display:grid;place-items:center;padding:10px}
+.shield svg{width:140px;height:auto}
+/* end */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stats div{background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:12px}
+.stats b{display:block;font-family:var(--f-mono);font-size:26px;font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+textarea{width:100%;min-height:150px;border:2px solid var(--ink);border-radius:8px;background:var(--surface);padding:10px;line-height:1.6}
+.bonus{display:flex;flex-direction:column;gap:10px}
+.bonus .row input{width:90px}
+.ok-t{color:var(--ok);font-weight:700}
+.wc{font-size:14px;color:var(--muted)}
+/* map */
+.maphead{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.maphead p{margin:0;color:var(--on-bg-muted)}
+.mapwrap{border-radius:18px;overflow:hidden;border:3px solid #0A2230;box-shadow:0 18px 40px rgba(0,0,0,.35);background:var(--termbg)}
+.mapwrap svg{display:block;width:100%;height:auto}
+.lbl{font-family:var(--f-body);font-weight:700;font-size:20px;fill:#FFFFFF;stroke:#0A1F2A;stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+.lbl.small{font-size:14px;stroke-width:4px;fill:#A8C6CC}
+.node[role=button]{cursor:pointer}
+.node.cur .pulse{animation:pulse 1.6s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+.flow{stroke-dasharray:6 12;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.glitch{animation:glitch 2.4s infinite steps(1)}
+@keyframes glitch{0%,92%{transform:none}93%{transform:translateX(3px)}95%{transform:translateX(-3px)}97%{transform:none}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="top-in">
+  <div class="brand">HACKED!<small>Benjamin's blog · admin panel</small></div>
+  <div class="locks" id="locks" aria-label="Firewalls opened"></div>
+  <div class="frag" id="frag" aria-label="Password fragments"></div>
+  <div class="timer" id="timer" aria-live="off"></div>
+  <button class="tbtn" data-act="teacher" type="button">Teacher</button>
+</div></header>
+
+<main id="app"></main>
+<div class="veil" id="veil" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+
+<script>
+const ENC="fX0iMDI3NDg5ID0gMCAyIDcgNCA4IDkgOnRzZWdyYUwgLn0wLDcsOHsgZG5hIH0yLDQsOXsgPi0gNTEgPSBtdXMgbm9pdGlzb3AtbmV2ZSA9IG11cyBub2l0aXNvcC1kZG8gPi0gMTEgeWIgZWxiaXNpdmlEIC4pMDMgbXVzKCAwLDgsMiw5LDQsNyBzdGlnaWQgOmxhbmlGblwpZWxjaXRyYSBlaHQgbmkgdG9uIHNpIHRzZXIgZWh0IDtzZWlyb3RjYWYgd2VuIHR1b2JhIG9mbmkgPSBCIDJRIDttc2ljaXRpcmMgb24gLGV0ZWxwbW9jbmkgPSBDIDNRIDtuYW1yZUcgZHJvdy1yb2YtZHJvdyA9IEMgMlEvMVEoIEEgM1EgfCBEIDJRIHwgQiAxUSI6IjYiLCIpOSggdHN1bSAsKTcoIG90IGV2YWggLCk1KCB5YW0gOnNwYXJUblwzNjQwODEyICA+PSAgKTMoIGV2YWggZGx1b2MgNyB8ICk2KCBldmFoIHQnbmRlZW4gNiB8ICk0KCBldmFoIHQnbmRsdW9jIDUgfCApMCggZXZhaCB0c3VtIDQgfCApOCggZXZhaCB0J25kbHVvdyAzIHwgKTEoIGV2YWggZGx1b2hzIDIgfCApMiggZXZhaCB0J25kbHVvaHMgMSI6IjUiLCJFQ1JVT1MgID49ICBFID0gXTRbIHRuZW1lZXJnYSB8IEMgPSBdOSA9IDkyNyB0cmJjWyB5Y25lZG5lcGVkL2VjbmVkbmVwZWQgfCBSID0gXTIgPSApNS05KHRycXNbIG5vaXRjdWRvcnAgfCBVID0gXTUgPSAhNC8hNVsgbm9pdHVsbG9wIHwgTyA9IF0zID0gNzIgM2dvbFsgbm9pdGNldG9ycCB8IFMgPSBdNSA9IDUydHJxc1sgeXJhc3NlY2VuIjoiNCIsIjM0NjIgPSA1MyArIDgwNjIgPi0gKTE0IC5sKCBlZ2F1Z25hbCAsNSA9IG0gfCA4MDYyID0gNzIgKyAxOCArIDAwNTIgPi0gYWlzQSBuaSBub2l0Y3Vkb3JwIHNwZWVrIGxhcGVodG8gLDkgPSBoIHwgMDA1MiA9IDQgLyAwMDAwMSA+LSBzZWVyZ2EgbWlLICw1MSA9IDEtNjEgPSB0IHwgMDAwMDEgPSApOTEtODEgLmwgLHN0c29jL3NkcmFkbmF0cyByZXdvbCggZGVyYXVxcyB8IDAwMSA9ICkxMS0wMSAubCAsbmlyaXBzYSggMDErIHwgKTkgLmwoIDA5ID0gYSI6IjMiLCIwOTEgPSA3NysyNCs1Mis4KzkrMjIrNyA9IDExKjcgKyA3KjYgKyA1KjUgKyAyKjQgKyAzKjMgKyAxMSoyICsgNyoxblwpMDUgLmwgLGZmYXRzIGVyb20gLDExKCB5ZWxyZWJtQW1pSyA3IHwgKTQ0IC5sICwnZHJhd2tjYWInICw3KCBsYXBlaHRvIDYgfCApNSggMzMzZXJlaHR5ZUggNSB8ICkyKCBuaW1ham5lQiA0IHwgKTMoIDc2bmFtcm9OIDMgfCApMTEoIHllbHJlYm1BbWlLIDIgfCApNyggbGFwZWh0byAxIjoiMiIsIjk5NSA9IDIrMyswKzcyKzE4KzY4NCA9IDEqMiArIDMqMSArIDkqMCArIDcyKjEgKyAxOCoxICsgMzQyKjIgPSAyMTAxMTIgOjMgZXNhQm5cMiA9ICk5My04MyAubCAsJ2VyZWh0IHJldm8gbm9pdGN1ZG9ycCBlaHQgZXZhZWwgb3QgeXphcmMgcyd0SScoIGV1clQgNiB8IDEgPSApMTQgLmwgLGVnYXVnbmFsIGV0YWlycG9ycHBhbmkoIGVzbGFGIDUgfCAwID0gdHhldCBlaHQgbmkgdG9OIDQgfCAxID0gKTYxIC5sICx0b2wgYSBucmFlIHQnbm9kIHNyZWtyb3coIGVzbGFGIDMgfCAxID0gKTExLTAxIC5sICxuaXJpcHNhIHR1YiBub2l0YWNpZGVtIGRldGFjaWxwbW9jIHRvbiggZXNsYUYgMiB8IDIgPSApJ2Vwb3J1RSBuaSBkZWN1ZG9ycCBzYXcgc2lodCB0aGd1b2h0IHN5YXdsYSBJJyA6OS03IC5sKCBldXJUIDEiOiIxIns6ImxvcyIsIjYyMDJHT0xCIjoicmVoY2FldCIsXV0iMDUiWyxdIjAyIiwiOTEiWyxdIjkiW1s6InN1bm9iIiwiMDI3NDg5Ijoicm9vZCIsXSJBIiwiRCIsIkIiWzoiNnIiLCIzNjQwODEyIjoiNXIiLF00LDksMiw1LDMsNVs6InNvcDRyIixdXSJUTkVNRUVSR0EiWyxdIllDTkVETkVQRUQiLCJFQ05FRE5FUEVEIlssXSJOT0lUQ1VET1JQIlssXSJOT0lUVUxMT1AiWyxdIk5PSVRDRVRPUlAiWyxdIllSQVNTRUNFTiJbWzoiNHIiLCIzNDYyIjoiM3IiLCIwOTEiOiIyciIsIjk5NSI6IjFyIns=";
+const D=JSON.parse(decodeURIComponent(escape(atob(ENC))).split("").reverse().join(""));
+const TOTAL=45*60, KEY="hacked-blog-v1";
+const DIGITS=["7","4","9","2","8","0"];
+const fresh=()=>({screen:"intro",team:"",start:0,end:0,penalty:0,added:0,solved:[],hints:{},wrong:0,streak:{},cool:{},r1:{},r2:{},r4:{},r4ok:[],r6:{},r6ok:false,ticket:"",bonus:{},bonusOk:[]});
+let S=fresh(); let teacher=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&s.screen) S=Object.assign(fresh(),s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s);
+const norm=v=>(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const ICON={
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5c3-1.5 6-1.5 9 0v15c-3-1.5-6-1.5-9 0z"/><path d="M21 5c-3-1.5-6-1.5-9 0v15c3-1.5 6-1.5 9 0z"/></svg>',
+ clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',
+ lockC:c=>`<svg viewBox="0 0 22 26" aria-hidden="true"><path d="M6 11V7a5 5 0 0 1 10 0v4" fill="none" stroke="${c}" stroke-width="2.4"/><rect x="2" y="11" width="18" height="13" rx="2" fill="${c}"/></svg>`,
+ lockO:c=>`<svg viewBox="0 0 22 26" aria-hidden="true"><path d="M6 11V7a5 5 0 0 1 10 0" fill="none" stroke="${c}" stroke-width="2.4"/><rect x="2" y="11" width="18" height="13" rx="2" fill="none" stroke="${c}" stroke-width="2.4"/></svg>`
+};
+
+/* ---------- ART ---------- */
+function benji(){
+  return `<svg viewBox="0 0 120 150" aria-hidden="true">
+  <path d="M14 150q4-44 46-46t46 46z" fill="#3D6E8F" stroke="#14262E" stroke-width="2.5"/>
+  <path d="M44 106q16 14 32 0" fill="none" stroke="#2A5470" stroke-width="5"/>
+  <rect x="52" y="86" width="16" height="18" fill="#E2B48E"/>
+  <ellipse cx="60" cy="58" rx="30" ry="34" fill="#F0C9A4" stroke="#14262E" stroke-width="2.5"/>
+  <path d="M31 70q4 26 29 26t29-26q-6 10-14 11-15 4-30 0-8-1-14-11z" fill="#B8783E"/>
+  <path d="M28 52q-2-30 30-32 34-2 34 26-6-12-16-12-6 6-26 4-12 2-22 14z" fill="#C98A48" stroke="#14262E" stroke-width="2"/>
+  <circle cx="48" cy="58" r="3.4" fill="#14262E"/><circle cx="72" cy="58" r="3.4" fill="#14262E"/>
+  <path d="M42 50q6-4 12 0M66 50q6-4 12 0" stroke="#8A5A2B" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M50 76q10 6 20 0" fill="none" stroke="#14262E" stroke-width="2.6" stroke-linecap="round"/>
+  <ellipse cx="29" cy="60" rx="5" ry="7" fill="#F0C9A4" stroke="#14262E" stroke-width="2"/><ellipse cx="91" cy="60" rx="5" ry="7" fill="#F0C9A4" stroke="#14262E" stroke-width="2"/>
+  </svg>`;
+}
+function scene(html,who="Benjamin · the blogger"){
+  return `<div class="scene"><div class="av">${benji()}</div><div class="bubble"><span class="who">${who}</span>${html}</div></div>`;
+}
+function shieldArt(d){
+  return `<svg viewBox="0 0 140 160" role="img" aria-label="Firewall opened, fragment ${d}"><path d="M70 6l58 20v46c0 40-26 68-58 82C38 140 12 112 12 72V26z" fill="#24965E" stroke="#14262E" stroke-width="4"/><path d="M70 22l44 15v35c0 30-19 52-44 64-25-12-44-34-44-64V37z" fill="#D4F0E0"/><text x="70" y="102" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="58" fill="#14262E">${d}</text></svg>`;
+}
+
+/* ---------- MAP ---------- */
+const NODES=[[150,430,"Login"],[300,250,"User database"],[480,420,"Algorithm"],[620,220,"Dictionary"],[770,400,"Modal firewall"],[880,200,"Chemist's message"]];
+const ADMIN=[500,90];
+let MOVE=null;
+function nextLock(){for(let i=1;i<=6;i++)if(!S.solved.includes(i))return i;return 7}
+function padlock(open,c){return open?`<g transform="translate(-11 -14)"><path d="M5 12V7a6 6 0 0 1 12 0" fill="none" stroke="${c}" stroke-width="3.4"/><rect x="0" y="11" width="22" height="17" rx="3" fill="${c}"/></g>`
+ :`<g transform="translate(-11 -14)"><path d="M5 12V7a6 6 0 0 1 12 0v5" fill="none" stroke="${c}" stroke-width="3.4"/><rect x="0" y="11" width="22" height="17" rx="3" fill="${c}"/></g>`}
+function nodeSVG(i,cur){
+  const [x,y,name]=NODES[i-1], done=S.solved.includes(i), isCur=i===cur;
+  let inner;
+  if(done) inner=`<rect x="-42" y="-34" width="84" height="68" rx="12" fill="#24965E" stroke="#7CF2B0" stroke-width="4"/>${padlock(true,"#FFFFFF")}<g transform="translate(30 -30)"><circle r="16" fill="var(--sun)" stroke="#0A1F2A" stroke-width="3"/><text y="7" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="20" fill="#14262E">${DIGITS[i-1]}</text></g>`;
+  else if(isCur) inner=`<rect class="pulse" x="-46" y="-38" width="92" height="76" rx="14" fill="var(--coral)"/><rect x="-42" y="-34" width="84" height="68" rx="12" fill="var(--coral)" stroke="#FFFFFF" stroke-width="4"/><text y="13" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="34" fill="#FFFFFF">${i}</text>`;
+  else inner=`<rect x="-42" y="-34" width="84" height="68" rx="12" fill="#2C4652" stroke="#4E6E7A" stroke-width="4"/>${padlock(false,"#8FB0BA")}`;
+  const act=(done||isCur)?`data-act="room" data-n="${i}" tabindex="0" role="button"`:"";
+  return `<g class="node ${done?"done":isCur?"cur":""}" transform="translate(${x} ${y})" ${act} aria-label="Firewall ${i}: ${name}${done?" (open)":isCur?" (next)":" (locked)"}">${inner}</g><text class="lbl" x="${x}" y="${y+62}" text-anchor="middle">${name}</text>`;
+}
+function mapSVG(){
+  const cur=nextLock();
+  let segs="";
+  for(let i=0;i<5;i++){const a=NODES[i],b=NODES[i+1];const d=`M${a[0]} ${a[1]} L${b[0]} ${b[1]}`;
+    segs+=`<path d="${d}" stroke="#1E4A5A" stroke-width="10" fill="none"/>`;
+    if(S.solved.includes(i+1)) segs+=`<path class="flow" d="${d}" stroke="var(--term)" stroke-width="5" fill="none"/>`;}
+  const last=NODES[5];segs+=`<path d="M${last[0]} ${last[1]} Q760 90 ${ADMIN[0]+90} ${ADMIN[1]}" stroke="#1E4A5A" stroke-width="10" fill="none"/>${S.solved.includes(6)?`<path class="flow" d="M${last[0]} ${last[1]} Q760 90 ${ADMIN[0]+90} ${ADMIN[1]}" stroke="var(--term)" stroke-width="5" fill="none"/>`:""}`;
+  let grid="";for(let x=0;x<=1000;x+=50)grid+=`<path d="M${x} 0V560" stroke="#12303D" stroke-width="1"/>`;for(let y=0;y<=560;y+=50)grid+=`<path d="M0 ${y}H1000" stroke="#12303D" stroke-width="1"/>`;
+  const bits="10110010 01101001 11000101 00111010 10010111 01011100".split(" ").map((b,i)=>`<text x="${30+i*160}" y="${535-(i%2)*14}" font-family="IBM Plex Mono,monospace" font-size="13" fill="#1E4A5A">${b}</text>`).join("");
+  return `<svg viewBox="0 0 1000 560" role="img" aria-label="Network map with six firewalls">
+  ${grid}${bits}${segs}
+  <g transform="translate(${ADMIN[0]} ${ADMIN[1]})"><rect x="-90" y="-46" width="180" height="92" rx="10" fill="#0A1F2A" stroke="${S.solved.length>=6?"var(--term)":"var(--stamp)"}" stroke-width="4"/>
+   <text class="${S.screen==="end"?"":"glitch"}" y="-8" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="20" fill="${S.screen==="end"?"#7CF2B0":"#F0745A"}">${S.screen==="end"?"ADMIN OK":"ADMIN"}</text>
+   <text y="22" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="14" fill="#A8C6CC">${S.screen==="end"?"blog restored":"locked by N0RM4N"}</text></g>
+  ${NODES.map((n,i)=>nodeSVG(i+1,cur)).join("")}
+  </svg>`;
+}
+function mapView(){
+  const cur=nextLock();
+  const t=cur<=6?ROOMS[cur-1].t:"";
+  return `<section class="stack"><div class="maphead"><div><div class="eyebrow">Benjamin's server · your way in</div><h2>Network map</h2><p>${cur<=6?`Next: Firewall ${cur} – ${t}. Tap the glowing firewall.`:"All firewalls are open!"}</p></div>
+  ${cur<=6?`<button class="btn primary" type="button" data-act="room" data-n="${cur}">Go to firewall ${cur}</button>`:""}</div>
+  <div class="mapwrap">${mapSVG()}</div></section>`;
+}
+function confetti(){
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.createElement("canvas");c.id="confetti";document.body.appendChild(c);
+  const x=c.getContext("2d"),W=c.width=innerWidth,H=c.height=innerHeight;
+  const cols=["#F0745A","#FFC845","#2FB872","#2AA3B4","#FFFFFF"];
+  const P=Array.from({length:140},()=>({x:W/2,y:H*.35,vx:(Math.random()-.5)*16,vy:-Math.random()*14-4,r:Math.random()*6+4,c:cols[Math.random()*5|0],a:Math.random()*6,s:(Math.random()-.5)*.3}));
+  let t=0;(function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(++t<200)requestAnimationFrame(f);else c.remove()})();
+}
+
+/* ---------- ROOMS ---------- */
+const ROOMS=[
+{t:"The login screen", read:"the whole blog post and all comments (pp. 44–45, ll. 1–50).",
+ say:"<p>N0RM4N has changed my login. The new one is a number – and he loves strange number systems.</p><p>Decide whether each statement is <b>true</b>, <b>false</b> or <b>not in the text</b>. Then turn your answers into a number in <b>base 3</b>.</p>",
+ hints:["Statement 5: why exactly did the Admin delete the comment? Read line 41. Statement 4: does Benjamin ever say that he was in India himself?","Your six base-3 digits are 2 1 1 0 1 2. Now multiply each digit by its place value and add."]},
+{t:"The user database", read:"the comments (ll. 32–50) and the last part of the blog post (ll. 25–31).",
+ say:"<p>The hacker mixed up my user database. Every user has a secret <b>prime number ID</b>.</p><p>Who could have written these sentences? Match each sentence to a user. Then calculate the weighted sum.</p>",
+ hints:["Sentence 6: who uses the word 'backward' (l. 44)? Sentence 2 and 7: who works in healthcare (l. 48–50)? Two users appear twice.","The IDs in order are 7, 11, 3, 2, 5, 7, 11. Now calculate 1·7 + 2·11 + 3·3 + …"]},
+{t:"The hacker's algorithm", read:"lines 7–20 and the comments (ll. 32–50). Look at the times of the comments!",
+ say:"<p>N0RM4N wrote a little program. It runs through six steps – but every step has two paths, and only the text tells you which path is true.</p><p>Run the algorithm in your head (or on paper). No calculator needed – but careful with the order of operations!</p>",
+ hints:["Step 3: KimAmberley wrote 16 hours ago, Norman67 1 hour ago. Does Kim agree with Benjamin (l. 48)?","After step 3 your number is 2500."]},
+{t:"The corrupted dictionary", read:"the whole blog post. You need words from the same word family as the words in brackets.",
+ say:"<p>The hacker deleted words from my new post. Repair them with words from the same <b>word family</b>.</p><p>Then solve the little maths problems: each result tells you which letter of your word goes into the password.</p>",
+ hints:["Gap 1 needs an adjective, gaps 2–6 need nouns. Gap 5 has two correct forms, but both give the same letter.","The password is something you should always check when you read news online."]},
+{t:"The modal firewall", read:"the 'Language detectives' box and the blog post (ll. 16–31).",
+ say:"<p>This firewall only accepts perfect grammar. Each modal on the dial has a number. Find the one that fits each sentence – in <b>meaning</b> and in <b>form</b>.</p><p>Every modal is used <b>once at most</b>. Three of them are traps.</p>",
+ hints:["'needn't have' = it wasn't necessary, but you did it. 'couldn't have' = it is impossible. 'could have' = a chance that nobody used.","The code starts with 2, 1, 8."]},
+{t:"The chemist's message", read:"the article on this page carefully. Your grandma only speaks German.",
+ say:"<p>Last firewall! My grandma read this article on my blog and is worried. She sent me three questions in German.</p><p>Choose the best German answer for each question: <b>complete</b>, <b>correct</b> and <b>natural German</b> – no word-for-word translation.</p>",
+ hints:["Watch out for answers that are correct but incomplete, and for answers that contain information which is not in the article.","Answer to question 2: D."]}
+];
+
+function lockArea(n,label,ph,mode){
+  const cool=S.cool[n]&&S.cool[n]>Date.now();
+  return `<div class="lock"><label for="code${n}">${label}</label>
+  <div class="row"><input class="field code" id="code${n}" autocomplete="off" autocapitalize="characters" spellcheck="false" ${mode==="num"?'inputmode="numeric"':''} placeholder="${ph}" ${cool?"disabled":""}>
+  <button class="btn primary" type="button" data-act="unlock" data-n="${n}" ${cool?"disabled":""}>Unlock</button></div>
+  <p class="fb" id="fb${n}" role="status">${cool?"The firewall is blocked. Wait a moment …":""}</p></div>`;
+}
+function hintArea(n){
+  const h=S.hints[n]||0, r=ROOMS[n-1];
+  let out=`<div class="hints">`;
+  if(h>=1) out+=`<div class="hint">${benji()}<div><b>Hint 1:</b> ${r.hints[0]}</div></div>`;
+  if(h>=2) out+=`<div class="hint">${benji()}<div><b>Hint 2:</b> ${r.hints[1]}</div></div>`;
+  if(h<2) out+=`<div class="row"><button class="btn ghost" type="button" data-act="hint" data-n="${n}">Get hint ${h+1} (costs ${h===0?1:2} min)</button></div>`;
+  return out+`</div>`;
+}
+function shell(n,inner){
+  const r=ROOMS[n-1];
+  return `<section class="stack">
+   <button class="btn ghost backmap" type="button" data-act="map">← Network map</button>
+   <div><div class="eyebrow">Firewall ${n} of 6</div><h2>${r.t}</h2></div>
+   ${scene(r.say)}
+   <div class="read">${ICON.book}<span>Read first: ${r.read}</span></div>
+   ${inner}${hintArea(n)}</section>`;
+}
+
+const R={};
+const R1=["Before he read the article, Benjamin believed that his medication was produced in Europe.",
+ "According to Benjamin, most of the drugs from Asia are complicated medicines.",
+ "The workers in the Indian factories are paid well.",
+ "Benjamin has visited a medicine factory in India.",
+ "The Admin deleted a comment because it contained fake news.",
+ "Heythere333 thinks it is dangerous to leave the production in China."];
+R[1]=()=>{
+  let t=`<div class="paper stack"><h3>Step 1: True, false or not in the text?</h3>
+  <div class="scroll"><table class="tfn"><thead><tr><th>Statement</th><th class="c">True</th><th class="c">False</th><th class="c">Not in text</th></tr></thead><tbody>`;
+  R1.forEach((s,i)=>{t+=`<tr><td>${i+1}. ${s}</td>`;[["T",2],["F",1],["N",0]].forEach(([l,k])=>{t+=`<td class="c"><button type="button" class="cell ${S.r1[i]===k?"on":""}" data-act="r1" data-i="${i}" data-k="${k}" aria-label="Statement ${i+1}: ${l}">${l}</button></td>`});t+=`</tr>`});
+  t+=`</tbody></table></div>
+  <h3>Step 2: Base 3</h3>
+  <div class="term"><b>N0RM4N:</b> My login is written in base 3, where <b>True = 2</b>, <b>False = 1</b> and <b>Not in the text = 0</b>.<br>Statement 1 is the digit with the highest place value, statement 6 the one with the lowest.<br><span class="dim">// Type the login as a normal (base-10) number.</span></div>
+  <div class="math">Example: the base-3 number <code>1 2 0</code> means 1·3² + 2·3¹ + 0·3⁰ = 9 + 6 + 0 = <code>15</code>.
+  <table class="ptab"><tr><td>Statement</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr><tr><td>Place value</td><td>3⁵</td><td>3⁴</td><td>3³</td><td>3²</td><td>3¹</td><td>3⁰</td></tr></table></div></div>`;
+  return shell(1,t+lockArea(1,"Login (base-10 number)","___","num"));
+};
+const USERS=[["Benjamin",2],["Norman67",3],["Heythere333",5],["othepal",7],["KimAmberley",11]];
+const R2=["“We shouldn't bring the factories home – we should make the conditions over there better.”",
+ "“In my job I see every day why we must be ready for the next emergency.”",
+ "“Don't believe the official story – I know what really happened.”",
+ "“I was shocked when I found out where my tablets really come from.”",
+ "“One accident in a single factory can be enough to stop the supply of a medicine.”",
+ "“Moving production back to Europe sounds to me like going backwards.”",
+ "“Better protection is not enough – our hospitals also need more workers.”"];
+R[2]=()=>{
+  let t=`<div class="paper stack"><h3>User IDs (prime numbers)</h3><div class="ulist">${USERS.map(u=>`<div><i>${u[1]}</i>${u[0]}</div>`).join("")}</div>
+  <h3>Who could have written these sentences? Users can appear more than once.</h3>`;
+  R2.forEach((s,i)=>{t+=`<div class="mrow"><div class="s">${i+1}. ${s}</div><div class="pick">${USERS.map(u=>`<button type="button" class="${S.r2[i]===u[0]?"on":""}" data-act="r2" data-i="${i}" data-u="${u[0]}">${u[0]}</button>`).join("")}</div></div>`});
+  t+=`<div class="term"><b>N0RM4N:</b> The code is the weighted sum<br>code = 1·ID₁ + 2·ID₂ + 3·ID₃ + 4·ID₄ + 5·ID₅ + 6·ID₆ + 7·ID₇<br><span class="dim">// IDₖ = the ID of the user who wrote sentence k</span></div></div>`;
+  return shell(2,t+lockArea(2,"Code (number)","___","num"));
+};
+R[3]=()=>{
+  const t=`<div class="paper"><h3>Run the algorithm. In every step only one path is true.</h3><ol class="steps">
+  <li class="start"><div>Let <code>a</code> = the percentage of our drugs and medicine that, according to Benjamin, are produced in India and China (use the number in the text).</div></li>
+  <li><div>If Benjamin is talking about <b>complicated medication</b>: <code>a = a − 45</code>.<br>If he is talking about <b>simple drugs like aspirin</b>: <code>a = a + 10</code>.</div></li>
+  <li><div>If the production was moved to Asia because the <b>standards are lower and costs are lower</b>: <code>a = a²</code>.<br>If it was moved because the factories there are <b>cleaner</b>: <code>a = 2a</code>.</div></li>
+  <li><div>Let <code>t</code> = the number of hours between KimAmberley's comment and Norman67's comment.<br>If KimAmberley <b>agrees</b> with Benjamin: <code>a = a ÷ (t − 11)</code>.<br>If she <b>disagrees</b>: <code>a = a − t</code>.</div></li>
+  <li><div>Let <code>h</code> = how many hours ago othepal wrote the comment.<br>If othepal wants to <b>move production back to Europe</b>: <code>a = a + h</code>.<br>If othepal wants to <b>keep production in Asia</b>: <code>a = a + h² + 3h</code>.</div></li>
+  <li><div>Let <code>m</code> = how many hours ago the Admin wrote the message.<br>If the Admin deleted a comment because of its <b>language</b>: <code>a = a + 7m</code>.<br>If because of <b>fake news</b>: <code>a = a − 100</code>.</div></li>
+  </ol></div>`;
+  return shell(3,t+lockArea(3,"Code (4 digits)","____","num"));
+};
+const BOARD=[
+ ["Benjamin thinks that companies must meet the ","necessity"," social and environmental standards.","√25"],
+ [" During the last pandemic it was difficult to get enough ","protect",".","log₃ 27"],
+ [" The ","pollute"," of air and ground around the factories is a serious problem.","5! ÷ 4!"],
+ [" Benjamin wants the ","produce"," of medicines to come back to Europe.","√(3² − 5)"],
+ [" KimAmberley is worried about Europe's ","depend"," on the Asian market.","∛729"],
+ [" But othepal would prefer a new trading ","agree"," with Asia.","2² · 1⁷"]];
+R[4]=()=>{
+  let t=`<div class="paper"><h3>Complete each gap with a word from the same word family as the word in brackets. Then work out the maths in [ ]: the result tells you which letter of your word goes into the password.</h3>
+  <div class="board"><div class="board-h"><span>BENJAMIN'S BLOG</span><span>NEW POST · DRAFT (CORRUPTED)</span></div><p>`;
+  BOARD.forEach((b,i)=>{const ok=S.r4ok.includes(i);t+=`${b[0]}<span class="gap"><input id="g${i}" class="${ok?"ok":""}" value="${esc(S.r4[i]||"")}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Gap ${i+1}, word family ${b[1]}" ${ok?"readonly":""}><span class="src">(${b[1]})</span><span class="pos">[${b[3]}]</span></span>${b[2]}`});
+  t+=`</p></div><div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-act="r4check">Check my words</button></div><p class="fb" id="fb4w" role="status"></p></div>`;
+  return shell(4,t+lockArea(4,"Password (6 letters) – take the letters from your words","______","word"));
+};
+const DIAL=[["0","must have"],["1","should have"],["2","shouldn't have"],["3","could have"],["4","couldn't have"],["5","may"],["6","needn't have"],["7","have to"],["8","wouldn't have"],["9","must"]];
+R[5]=()=>{
+  let t=`<div class="paper stack"><h3>Find the modal that fits each gap. The code is the seven dial numbers in the order of the sentences.</h3><div class="dial">`;
+  DIAL.forEach(d=>t+=`<div><i>${d[0]}</i>${d[1]}</div>`);
+  t+=`</div><ol class="sent">
+  <li>1. Benjamin is angry: “Our governments <span class="blank"></span> allowed the production to move to Asia.”</li>
+  <li>2. In his opinion, companies <span class="blank"></span> been forced to meet higher standards many years ago.</li>
+  <li>3. If Europe had kept its own factories, we <span class="blank"></span> been so dependent on the Asian market.</li>
+  <li>4. Patients waited for their antibiotic for months. I'm sure the explosion <span class="blank"></span> been a disaster for them.</li>
+  <li>5. Norman67 <span class="blank"></span> known about hidden masks – there is no reliable source for his story at all.</li>
+  <li>6. Benjamin bought fifty expensive masks in a panic. Later his hospital gave him free ones, so he <span class="blank"></span> spent all that money.</li>
+  <li>7. Europe had the money and the experts. It <span class="blank"></span> built new factories long ago – but nobody did it.</li></ol>
+  <p style="margin:0">Careful: each modal is used once at most, and some words on the dial don't fit grammatically.</p></div>`;
+  return shell(5,t+lockArea(5,"Code (7 digits)","_______","num"));
+};
+const ARTICLE=`<div class="article"><h3>Empty shelves at the chemist's</h3><div class="by">Guest post on Benjamin's blog · by a pharmacist from Manchester</div>
+<p>In the winter of 2022, many parents in Germany and the UK went from chemist to chemist – but they could not find fever syrup for their children. Even some common antibiotics were hard to get.</p>
+<p>Experts say there were several reasons. More children than usual were ill at the same time, so demand suddenly went up. At the same time, most of the active ingredients for these medicines are made by just a few factories in China and India. When one of them has a problem, the whole world feels it. And because cheap medicines bring companies very little money, some European companies had stopped producing them.</p>
+<p>Since then, politicians have been discussing how Europe can become less dependent. One idea is to pay more for important medicines if they are produced in Europe. Another is to make companies keep bigger stocks, so that there is enough for at least six months.</p>
+<p>But critics warn that medicines will become more expensive – and that it could take ten years or more to build new factories.</p></div>`;
+const QS=[
+ ["„Warum gab es damals in den Apotheken keinen Fiebersaft für Kinder?“",
+  [["A","Weil die Fabriken in Deutschland den Saft absichtlich zurückgehalten haben, um die Preise zu erhöhen."],
+   ["B","Weil viele Kinder gleichzeitig krank waren und die Nachfrage plötzlich stieg. Außerdem werden die Wirkstoffe nur in wenigen Fabriken in China und Indien hergestellt – hat eine davon ein Problem, merkt das die ganze Welt."],
+   ["C","Mehr Kinder als gewöhnlich waren krank zur gleichen Zeit, so die Nachfrage ging plötzlich hoch."],
+   ["D","Weil die Eltern zu viel Fiebersaft auf Vorrat gekauft haben."]]],
+ ["„Und warum stellen europäische Firmen diese Medikamente nicht einfach selbst her?“",
+  [["A","Weil es in Europa keine Fabriken gibt, die solche Medikamente herstellen können."],
+   ["B","Weil es zehn Jahre oder länger dauert."],
+   ["C","Weil billige Medikamente bringen Firmen sehr wenig Geld, einige europäische Firmen hatten gestoppt, sie zu produzieren."],
+   ["D","Weil man mit billigen Medikamenten kaum Geld verdient – deshalb haben einige europäische Firmen die Produktion eingestellt."]]],
+ ["„Was will die Politik jetzt machen – und gibt es auch Kritik daran?“",
+  [["A","Man überlegt, mehr für wichtige Medikamente zu bezahlen, wenn sie in Europa hergestellt werden, und Firmen zu größeren Vorräten für mindestens sechs Monate zu verpflichten. Kritiker warnen, dass Medikamente teurer werden und neue Fabriken zehn Jahre oder länger brauchen."],
+   ["B","Die Politik will ab sofort alle Medikamente in Europa herstellen lassen. Kritik gibt es daran keine."],
+   ["C","Firmen sollen größere Vorräte anlegen, damit es für mindestens sechs Monate reicht."],
+   ["D","Medikamente sollen billiger werden, damit Eltern mehr davon kaufen können."]]]];
+R[6]=()=>{
+  let t=`${ARTICLE}<div class="paper stack"><h3>Grandma's three questions. Choose the best German answer for each one.</h3>`;
+  QS.forEach((q,i)=>{t+=`<div class="q"><div class="ask" lang="de">${i+1}. ${q[0]}</div><div class="opts">`;q[1].forEach(o=>{t+=`<button type="button" class="opt ${S.r6[i]===o[0]?"on":""}" data-act="r6" data-i="${i}" data-o="${o[0]}" lang="de" ${S.r6ok?"disabled":""}><b>${o[0]}</b><span>${o[1]}</span></button>`});t+=`</div></div>`});
+  t+=`</div>`;
+  if(!S.r6ok){t+=`<div class="lock"><div class="row"><button class="btn primary" type="button" data-act="r6check">Send the answers to Grandma</button></div><p class="fb" id="fb6" role="status"></p></div>`;}
+  else{
+    const cool=S.cool[7]&&S.cool[7]>Date.now();
+    t+=`<div class="door"><div class="in stack"><div><div class="eyebrow">Admin login</div><h3>Grandma is happy – and the last firewall is open. Now for the admin password.</h3></div>
+    <div class="term"><b>N0RM4N:</b> The admin password uses each of your six fragment digits <b>exactly once</b>.<br>It is the <b>largest</b> such six-digit number that is <b>divisible by 11</b>.<br><span class="dim">// Remember: a number is divisible by 11 if (sum of the digits in odd positions) − (sum of the digits in even positions) is divisible by 11.</span></div>
+    <div class="row"><input class="field code" id="code7" inputmode="numeric" autocomplete="off" placeholder="______" ${cool?"disabled":""}><button class="btn primary" type="button" data-act="unlock" data-n="7" ${cool?"disabled":""}>Log in</button></div>
+    <p class="fb" id="fb7" role="status">${cool?"The firewall is blocked. Wait a moment …":""}</p></div></div>`;
+  }
+  return shell(6,t);
+};
+
+/* ---------- SCREENS ---------- */
+function intro(){
+  const resume=S.start&&S.screen==="intro";
+  return `<section class="stack">
+  <div><div class="eyebrow">An escape game · Unit 2, Topic 2 · pp. 44–47</div><h1>Hacked!</h1>
+  <p class="story">Last night Benjamin posted about where our medicine comes from – and asked his readers to sign a petition. This morning his blog was hacked. A user called <b>N0RM4N</b> has locked the admin panel.</p></div>
+  ${scene(`<p>Help! N0RM4N wants to replace my petition with fake news – and the fake post goes online in <b>45 minutes</b>.</p><p>He has built six firewalls. Only people who really understand my post, the comments and a bit of maths will get through. Every firewall gives you one digit of the admin password.</p>`)}
+  <div class="rules">
+   <div><b>Team</b>Work in pairs. Read together, discuss, calculate on paper, then decide.</div>
+   <div><b>Book</b>You need pages 44–47. Line numbers matter.</div>
+   <div><b>Wrong code</b>Costs 30 seconds. Three wrong codes in a row block the firewall for 20 seconds.</div>
+   <div><b>Hints</b>Hint 1 costs 1 minute, hint 2 costs 2 minutes.</div>
+  </div>
+  <div class="lock"><label for="team">Your team name</label>
+  <div class="row"><input class="field" id="team" maxlength="40" autocomplete="off" value="${esc(S.team)}" placeholder="e.g. Lena &amp; Jonas"><button class="btn primary" type="button" data-act="start">${resume?"Continue":"Start the clock"}</button></div>
+  <p class="fb" id="fb0" role="status"></p></div></section>`;
+}
+function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function elapsed(){if(!S.start)return 0;return((S.end||Date.now())-S.start)/1000}
+function left(){return TOTAL+S.added-elapsed()-S.penalty}
+function words(s){return (s.trim().match(/\S+/g)||[]).length}
+function endScreen(){
+  const used=elapsed()+S.penalty, l=left(), made=l>=0;
+  const hints=Object.values(S.hints).reduce((a,b)=>a+b,0);
+  const BQ=["In which line does Benjamin give a percentage?","In which line does Benjamin say that the drugs have to travel all around the world?","In which line does someone ask for more staff in hospitals?"];
+  let b="";BQ.forEach((q,i)=>{const ok=S.bonusOk.includes(i);b+=`<div class="paper"><p>${q}</p><div class="row"><span>Line</span><input class="field" id="b${i}" inputmode="numeric" value="${esc(S.bonus[i]||"")}" ${ok?"readonly":""}><button class="btn ghost" type="button" data-act="bonus" data-i="${i}" ${ok?"disabled":""}>Check</button><span id="bf${i}" class="${ok?"ok-t":""}">${ok?"Correct!":""}</span></div></div>`});
+  return `<section class="stack">
+  <div><div class="eyebrow">${esc(S.team||"Your team")}</div><h1>${made?"Blog restored – just in time!":"You're in – but the fake post went online."}</h1></div>
+  <div class="mapwrap">${mapSVG()}</div>
+  ${scene(made?"<p>You did it! N0RM4N is locked out and my petition is back online. Thank you!</p>":"<p>The fake post was online for a few minutes – but you got me back into my blog. Let's delete it right now!</p>")}
+  <div class="stats"><div><span>Time used</span><b>${fmt(used)}</b></div><div><span>Time left</span><b>${made?fmt(l):"0:00"}</b></div><div><span>Hints</span><b>${hints}</b></div><div><span>Wrong codes</span><b>${S.wrong}</b></div></div>
+  <div class="paper stack"><div><div class="eyebrow">Exit ticket</div><h3>Post your own comment on Benjamin's blog (about 80 words). Do you agree with his petition? Give one argument and one suggestion. Use one phrase for giving your opinion and one past modal (<i>should have / could have / wouldn't have …</i>).</h3></div>
+  <textarea id="ticket" aria-label="Your comment">${esc(S.ticket)}</textarea><div class="wc" id="wc">${words(S.ticket)} words</div></div>
+  <div class="bonus"><div><div class="eyebrow">Bonus vault – for fast teams</div><h3>Find the line. Use your book (pp. 44–45).</h3></div>${b}</div>
+  <p><b>Show this screen to your teacher.</b></p></section>`;
+}
+function render(){
+  const app=$("#app");
+  if(S.screen==="intro")app.innerHTML=intro();
+  else if(S.screen==="end")app.innerHTML=endScreen();
+  else if(S.screen==="map")app.innerHTML=mapView();
+  else app.innerHTML=R[S.screen]();
+  head(); window.scrollTo(0,0);
+}
+function head(){
+  const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  let l="";for(let i=1;i<=6;i++){const done=S.solved.includes(i);l+=done?ICON.lockO(css("--ok")):ICON.lockC(S.screen===i?css("--sea"):css("--line"))}
+  $("#locks").innerHTML=l;
+  $("#frag").innerHTML=DIGITS.map((d,i)=>S.solved.includes(i+1)?`<span class="got">${d}</span>`:`<span>?</span>`).join("");
+  tick();
+}
+function tick(){
+  const t=$("#timer");
+  if(!S.start){t.className="timer";t.innerHTML=ICON.clock+"45:00";return}
+  const l=left();
+  if(l>=0){t.className="timer";t.innerHTML=ICON.clock+fmt(l)}
+  else{t.className="timer late";t.innerHTML=ICON.clock+"live +"+fmt(-l)}
+  for(const k in S.cool){if(S.cool[k]&&S.cool[k]<=Date.now()){delete S.cool[k];save();const inp=$("#code"+k),btn=document.querySelector(`[data-act="unlock"][data-n="${k}"]`);if(inp){inp.disabled=false}if(btn){btn.disabled=false}const f=$("#fb"+k);if(f){f.textContent="";f.className="fb"}}}
+}
+setInterval(tick,1000);
+
+/* ---------- ACTIONS ---------- */
+function modal(html){$("#modal").innerHTML=html;$("#veil").hidden=false;const f=$("#modal").querySelector("input,button");if(f)f.focus()}
+function closeModal(){$("#veil").hidden=true}
+function wrongCode(n,msg){
+  S.wrong++;S.penalty+=30;S.streak[n]=(S.streak[n]||0)+1;document.body.classList.remove("flash");void document.body.offsetWidth;document.body.classList.add("flash");
+  const f=$("#fb"+n), inp=$("#code"+n);
+  if(S.streak[n]>=3){S.streak[n]=0;S.cool[n]=Date.now()+20000;if(inp)inp.disabled=true;const b=document.querySelector(`[data-act="unlock"][data-n="${n}"]`);if(b)b.disabled=true;msg="Three wrong codes – the firewall is blocked for 20 seconds. (−30 s)"}
+  if(f){f.textContent=msg||"Access denied. (−30 s)";f.className="fb bad"}
+  const el=inp||f;if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")}
+  save();tick();
+}
+function solve(n){
+  S.streak[n]=0;if(!S.solved.includes(n))S.solved.push(n);save();head();
+  modal(`<div class="eyebrow">Firewall ${n} opened</div><h2>Access granted</h2><div class="shield">${shieldArt(DIGITS[n-1])}</div><p>Behind the firewall you find a fragment of the admin password: <b>${DIGITS[n-1]}</b>. It is now in the bar at the top.</p><div class="row"><button class="btn primary" type="button" data-act="next">Back to the network map</button></div>`);
+}
+function finish(){
+  S.end=Date.now();S.screen="end";if(!S.solved.includes(6))S.solved.push(6);save();setTimeout(confetti,300);
+  modal(`<div class="eyebrow">Admin login</div><h2>9 8 4 7 2 0</h2><p>Access granted. N0RM4N is locked out, his fake post has been deleted and Benjamin's petition is back online.</p><p>Check: 9 + 4 + 2 = 15 and 8 + 7 + 0 = 15, so 15 − 15 = 0 is divisible by 11.</p><div class="row"><button class="btn primary" type="button" data-act="close">See your result</button></div>`);
+  render();
+}
+function check(n){
+  const inp=$("#code"+n);const v=norm(inp&&inp.value);
+  if(!v){const f=$("#fb"+n);f.textContent="Type a code first.";f.className="fb bad";return}
+  const ans={1:D.r1,2:D.r2,3:D.r3,4:D.r4.map((w,k)=>w[0][D.r4pos[k]-1]).join(""),5:D.r5,7:D.door}[n];
+  if(v===ans){if(n===7)finish();else solve(n)}
+  else wrongCode(n, n===5&&v.length!==7?"The code has 7 digits. (−30 s)":n===7&&v.length!==6?"The password has 6 digits. (−30 s)":null);
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,n=+b.dataset.n,i=+b.dataset.i;
+  if(a==="start"){const t=$("#team").value.trim();if(!t){$("#fb0").textContent="Please enter a team name.";$("#fb0").className="fb bad";return}S.team=t;if(!S.start)S.start=Date.now();S.screen="map";save();render()}
+  else if(a==="unlock")check(n);
+  else if(a==="next"){closeModal();S.screen="map";save();render()}
+  else if(a==="map"){S.screen="map";save();render()}
+  else if(a==="room"){S.screen=n;save();render()}
+  else if(a==="close"){closeModal()}
+  else if(a==="hint"){const h=S.hints[n]||0;S.hints[n]=h+1;S.penalty+=h===0?60:120;save();render()}
+  else if(a==="r1"){S.r1[i]=+b.dataset.k;save();b.closest("tr").querySelectorAll(".cell").forEach(c=>c.classList.toggle("on",c===b))}
+  else if(a==="r2"){S.r2[i]=b.dataset.u;save();b.parentElement.querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b))}
+  else if(a==="r4check"){
+    let bad=0;BOARD.forEach((x,k)=>{const el=$("#g"+k);S.r4[k]=el.value;if(S.r4ok.includes(k))return;if(D.r4[k].includes(norm(el.value))){S.r4ok.push(k)}else bad++});
+    if(bad){S.wrong++;S.penalty+=30}
+    save();render();
+    const f=$("#fb4w");
+    if(!bad){f.textContent="All six words are correct. Now solve the maths and find the password!";f.className="fb good"}
+    else{BOARD.forEach((x,k)=>{if(!S.r4ok.includes(k))$("#g"+k).classList.add("no")});f.textContent=`${bad} word${bad>1?"s are":" is"} still wrong. (−30 s)`;f.className="fb bad"}
+  }
+  else if(a==="r6"){S.r6[i]=b.dataset.o;save();b.parentElement.querySelectorAll(".opt").forEach(o=>o.classList.toggle("on",o===b))}
+  else if(a==="r6check"){
+    const f=$("#fb6");
+    if(Object.keys(S.r6).length<3){f.textContent="Answer all three questions first.";f.className="fb bad";return}
+    const right=D.r6.filter((x,k)=>S.r6[k]===x).length;
+    if(right===3){S.r6ok=true;save();render();const c=$("#code7");if(c)c.scrollIntoView({behavior:"smooth",block:"center"})}
+    else{S.wrong++;S.penalty+=30;save();tick();f.textContent=`Grandma is confused. ${right} of 3 answers are good – but she won't tell you which. (−30 s)`;f.className="fb bad"}
+  }
+  else if(a==="bonus"){const el=$("#b"+i);S.bonus[i]=el.value;const ok=D.bonus[i].includes(norm(el.value));const f=$("#bf"+i);if(ok){S.bonusOk.push(i);el.readOnly=true;b.disabled=true;f.textContent="Correct!";f.className="ok-t"}else{f.textContent="Not this line.";f.className="fb bad"}save()}
+  else if(a==="teacher")teacherOpen();
+  else if(a==="tlogin"){if(norm($("#tcode").value)===D.teacher){teacher=true;teacherOpen()}else{$("#tfb").textContent="Wrong teacher code.";$("#tfb").className="fb bad"}}
+  else if(a==="tskip"){closeModal();const r=S.screen;if(typeof r==="number"){if(!S.start)S.start=Date.now();if(r===6){finish()}else{if(!S.solved.includes(r))S.solved.push(r);S.screen="map";save();render()}}}
+  else if(a==="tgo"){closeModal();if(!S.start)S.start=Date.now();S.end=0;S.screen=n;S.solved=[];for(let k=1;k<n;k++)S.solved.push(k);save();render()}
+  else if(a==="tadd"){S.added+=300;save();tick();teacherOpen()}
+  else if(a==="treset"){$("#tconfirm").hidden=false}
+  else if(a==="treset2"){S=fresh();save();closeModal();render()}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="ticket"){S.ticket=e.target.value;save();const w=$("#wc");if(w)w.textContent=words(S.ticket)+" words"}
+  else if(/^g\d$/.test(e.target.id)){S.r4[+e.target.id.slice(1)]=e.target.value;e.target.classList.remove("no");save()}
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("#veil").hidden){closeModal();return}
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  if(e.target.classList&&e.target.classList.contains("node")){e.preventDefault();e.target.dispatchEvent(new MouseEvent("click",{bubbles:true}));return}
+  if(e.key!=="Enter")return;const id=e.target.id||"";
+  if(/^code\d$/.test(id))check(+id.slice(4));
+  else if(id==="team")$('[data-act="start"]').click();
+  else if(id==="tcode")$('[data-act="tlogin"]').click();
+});
+$("#veil").addEventListener("click",e=>{if(e.target.id==="veil"&&teacher)closeModal()});
+
+function teacherOpen(){
+  if(!teacher){modal(`<div class="eyebrow">Teacher mode</div><h2>Teacher code</h2><div class="row"><input class="field" id="tcode" autocomplete="off" autocapitalize="characters"><button class="btn primary" type="button" data-act="tlogin">Enter</button><button class="btn ghost" type="button" data-act="close">Cancel</button></div><p class="fb" id="tfb" role="status"></p>`);return}
+  const r=S.screen;const sol=typeof r==="number"?D.sol[r]:"";
+  let go="";for(let k=1;k<=6;k++)go+=`<button class="btn ghost" type="button" data-act="tgo" data-n="${k}">Firewall ${k}</button>`;
+  modal(`<div class="eyebrow">Teacher mode</div><h2>Control panel</h2>
+  ${sol?`<h3>Solution – firewall ${r}</h3><div class="sol">${esc(sol)}</div>`:"<p>Open a firewall to see its solution here.</p>"}
+  <div class="row" style="margin:12px 0">${typeof r==="number"?`<button class="btn primary" type="button" data-act="tskip">Skip this firewall</button>`:""}<button class="btn" type="button" data-act="tadd">+5 minutes</button></div>
+  <h3>Jump to a firewall</h3><div class="tgrid">${go}</div>
+  <div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-act="treset">Reset game</button><button class="btn ghost" type="button" data-act="close">Close</button></div>
+  <div id="tconfirm" hidden><p class="fb bad">This deletes all progress on this device.</p><button class="btn" type="button" data-act="treset2">Yes, reset</button></div>`);
+}
+render();
+</script>
+
+</body>
+</html>
