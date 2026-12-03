@@ -714,7 +714,10 @@ function teacherOpen(){
   <div class="row" style="margin-top:14px"><button class="btn ghost" type="button" data-act="treset">Reset game</button><button class="btn ghost" type="button" data-act="close">Close</button></div>
   <div id="tconfirm" hidden><p class="fb bad">This deletes all progress on this device.</p><button class="btn" type="button" data-act="treset2">Yes, reset</button></div>`);
 }
-render();
+(function(){const q=location.search.toLowerCase();
+ if(/[?&](neu|new|reset)/.test(q)){S=fresh();save();history.replaceState(null,"",location.pathname)}
+ render();
+ if(/[?&](lehrer|teacher)/.test(q))teacherOpen();})();
 </script>
 
 </body>

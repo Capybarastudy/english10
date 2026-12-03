@@ -579,6 +579,7 @@ document.addEventListener("change",e=>{const t=e.target;if(t.matches("select[dat
 document.addEventListener("input",e=>{const t=e.target;if(t.matches("input.gap")||t.matches("input[type=text][data-k]")){setV(t.dataset.k,t.value)}else if(t.dataset.text){setV(t.dataset.text,t.value);wc()}});
 function wc(){const x=$("#wc");if(x){const n=(V("ftext","").trim().match(/\S+/g)||[]).length;x.textContent=n+" words"}}
 window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id&&R[id])open(id);else if(!id)home()});
+(function(){if(/[?&](neu|new|reset)/.test(location.search.toLowerCase())){S={done:{},v:{},stat:{},time:{},pts:{}};save();history.replaceState(null,"",location.pathname)}})();
 (function init(){const L=$(".leaves");for(let i=0;i<9;i++){const e=document.createElement("i");e.style.left=(5+i*11)+"%";e.style.animationDuration=(16+i*2.3)+"s";e.style.animationDelay=(-i*3.1)+"s";e.style.transform="scale("+(.7+(i%3)*.4)+")";L.appendChild(e)}
   if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)setTimeout(()=>$$("svg.scene").forEach(v=>v.pauseAnimations&&v.pauseAnimations()),50);const id=location.hash.slice(1);if(id&&R[id])open(id);else home();progress()})();
 </script>
