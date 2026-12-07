@@ -530,9 +530,8 @@ Lösung: (1) **To begin with**, (2) **Furthermore**, (3) **Although**, (4) **How
 - Antworten stehen lesbar im Quelltext (nicht verschlüsselt). Bei Bedarf können sie später verschleiert werden.
 - Fortschritt wird nur im Browser gespeichert; „Delete all progress“ am Seitenende setzt zurück.
 
-## Neu in Version 2
+## Neu in Version 3
 
-- **Bibliothek als Hub:** Startseite mit anklickbaren Regalen, Türen und Schreibtischen (Staubpartikel im Lichtstrahl, flackernde Lampen, schwingende Vorhänge, Hover-Effekte). Jeder Raum hat ein eigenes Banner und eine eigene Farbwelt.
-- **Ms Page:** Bibliothekarin mit Sprechblase („Next tip / Got it / Hide“), jederzeit wieder einblendbar („Ask Ms Page“).
-- **Elaborated vs. fully elaborated:** farbcodierter Beispielsatz mit Legende und vier Schritten zum Antippen (Detail 1/2/3 mit Farbe, Unterstreichung und Ziffer, auch ohne Farbsehen erkennbar).
-- **Drag & Drop:** Reihenfolge-Aufgaben (am Griff ⠿ ziehen) und Sortier-Karten (in die Boxen ziehen). Tippen-und-Ablegen und die Pfeile ▲ ▼ funktionieren weiterhin.
+- **Ms Page** ist jetzt ein detailliertes, schattiertes Porträt (Brille mit Kette, Haarknoten, Cardigan, Buch, winkende Hand). Beim Erscheinen eines Tipps bewegt sie den Mund und blinzelt.
+- **Zertifikat** enthält jetzt zusätzlich die „Top 10 tips and tricks“ für das Guided Writing.
+- **Tips sheets (PDF):** Top-10-Seite plus je eine Seite pro Textsorte (Application, Review, Blog, Complaint, E-mail, Article) mit Struktur, Phrasen, Do/Don't und Pro-Tipp. Download im Library Card Desk (alle oder einzeln) und in den vier Genre-Räumen (nur diese Textsorte). Die PDFs bestehen pro Seite aus einem Bild, ohne eingebettete Schriften.

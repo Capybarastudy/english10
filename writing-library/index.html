@@ -291,6 +291,16 @@ body.dnd{cursor:grabbing}
 .signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .sg{background:var(--k);color:#fff;border-radius:6px 22px 22px 6px;padding:10px 16px;border:3px solid #fff;box-shadow:0 0 0 2px var(--k);position:relative}.sg b{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:13px}.sg span{font-size:14px}
 .tl{width:100%;height:auto;max-width:600px}
+
+.gav{width:112px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.gchip .gav{width:42px;filter:none}
+.mouth{transform-box:fill-box}
+.talk .mouth{animation:talk .28s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+.wave{animation:wave 7s ease-in-out infinite;transform-box:view-box}
+@keyframes wave{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-10deg)}}
+
+@media(max-width:560px){.gav{width:84px}}
 </style></head><body>
 <header class="top"><div class="top-in"><button class="brand" type="button" data-act="home" aria-label="Back to the library"><span id="brandicon" class="bi"></span><span>The Writing Library</span></button><div class="prog"><span id="pt">0 / 0</span><div class="bar"><i id="pb"></i></div><span id="sp">0 pts</span></div></div></header>
 <main id="app"></main>
@@ -341,7 +351,35 @@ function roomBanner(id){
   else p=`<rect x="520" y="70" width="190" height="110" rx="8" fill="#fffdf6"/><rect x="535" y="85" width="50" height="60" fill="${c}"/><path d="M600 95h95M600 115h95M600 135h60" stroke="#6b5d4d" stroke-width="5"/>`;
   const sh=[0,1,2,3,4,5].map(i=>`<g transform="translate(${i*150-20} 18)" opacity=".55">${shelfSvg(130,140,i+hsh(id)%50,3)}</g>`).join("");
   return SV("0 0 900 190",`<defs><linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#1f2b46"/></linearGradient></defs><rect width="900" height="190" fill="url(#bg${id})"/>${sh}<rect width="900" height="190" fill="${c}" opacity=".35"/>${p}<rect y="176" width="900" height="14" fill="#2a1d14" opacity=".55"/>`,"banner",R.t+" – room picture")}
-function guideSvg(){return SV("0 0 110 140",`<ellipse cx="55" cy="136" rx="36" ry="4" fill="#000" opacity=".12"/><path d="M18 140q0-52 37-52t37 52z" fill="#2f7a74"/><path d="M42 90l13 20 13-20z" fill="#fffdf6"/><circle cx="55" cy="118" r="2.4" fill="#e8dcc0"/><circle cx="55" cy="130" r="2.4" fill="#e8dcc0"/><g class="nod"><circle cx="55" cy="26" r="17" fill="#d8d8e0"/><circle cx="55" cy="14" r="9" fill="#d8d8e0"/><ellipse cx="55" cy="54" rx="22" ry="26" fill="#f3cfb0"/><path d="M33 46q0-22 22-22t22 22q-10-14-22-14t-22 14z" fill="#d8d8e0"/><g fill="none" stroke="#6b4a2f" stroke-width="2"><circle cx="46" cy="53" r="7.5"/><circle cx="64" cy="53" r="7.5"/><path d="M53.500 53h3"/></g><g class="blink" style="transform-origin:55px 53px"><circle cx="46" cy="53" r="2.2" fill="#2a2118"/><circle cx="64" cy="53" r="2.2" fill="#2a2118"/></g><path d="M47 66q8 7 16 0" fill="none" stroke="#a5503a" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="62" r="4" fill="#e9a58f" opacity=".5"/><circle cx="70" cy="62" r="4" fill="#e9a58f" opacity=".5"/></g><path d="M20 118q-8-12 0-26l8 6q-4 10 0 18z" fill="#2f7a74"/><rect x="12" y="104" width="26" height="9" rx="2" fill="#c0392b" transform="rotate(-12 25 108)"/>`,"gsv","Ms Page, the librarian")}
+function guideSvg(){const u="g"+Math.floor(Math.random()*1e6);
+return SV("0 0 200 200",`<defs><clipPath id="${u}c"><circle cx="100" cy="100" r="96"/></clipPath>
+<radialGradient id="${u}bg" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#f0c987"/></radialGradient>
+<linearGradient id="${u}sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9dcc2"/><stop offset="1" stop-color="#e8b894"/></linearGradient>
+<linearGradient id="${u}hr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".6" stop-color="#cfd5e0"/><stop offset="1" stop-color="#a9b1c2"/></linearGradient>
+<linearGradient id="${u}cd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa097"/><stop offset="1" stop-color="#22635e"/></linearGradient>
+<radialGradient id="${u}ch"><stop offset="0" stop-color="#ee8f86" stop-opacity=".75"/><stop offset="1" stop-color="#ee8f86" stop-opacity="0"/></radialGradient></defs>
+<circle cx="100" cy="100" r="98" fill="#c9993f"/><g clip-path="url(#${u}c)"><rect width="200" height="200" fill="url(#${u}bg)"/>
+<g opacity=".35"><rect x="6" y="14" width="30" height="120" fill="#8f6a3a"/><rect x="164" y="14" width="30" height="120" fill="#8f6a3a"/><g fill="#c0392b"><rect x="9" y="22" width="6" height="30"/></g><g fill="#2f5d9e"><rect x="17" y="26" width="6" height="26"/></g><g fill="#2b8a57"><rect x="25" y="20" width="6" height="32"/></g><g fill="#d9822b"><rect x="167" y="24" width="6" height="28"/></g><g fill="#6a3fa0"><rect x="175" y="20" width="6" height="32"/></g></g>
+<path d="M14 210C14 168 44 150 100 148C156 150 186 168 186 210Z" fill="url(#${u}cd)"/>
+<path d="M72 150L100 186L128 150Z" fill="#fffaf0"/><path d="M72 150l-8 12 14 6zM128 150l8 12-14 6z" fill="#fff"/>
+<path d="M76 150L90 210M124 150L110 210" stroke="#1b524d" stroke-width="3" fill="none"/><circle cx="93" cy="190" r="3" fill="#e8dcc0"/><circle cx="95" cy="206" r="3" fill="#e8dcc0"/>
+<circle cx="100" cy="172" r="7" fill="#c9993f"/><circle cx="100" cy="172" r="4.500" fill="#f4b8c4"/>
+<path d="M88 118V152Q100 162 112 152V118Z" fill="#e3b08c"/>
+<ellipse cx="66" cy="92" rx="5.500" ry="9" fill="#e8b894"/><ellipse cx="134" cy="92" rx="5.500" ry="9" fill="#e8b894"/><circle cx="66" cy="104" r="3.200" fill="#fff" stroke="#c9993f" stroke-width="1"/><circle cx="134" cy="104" r="3.200" fill="#fff" stroke="#c9993f" stroke-width="1"/>
+<circle cx="100" cy="40" r="21" fill="url(#${u}hr)"/><path d="M84 38q16-14 32 0M86 48q14-10 28 0" stroke="#aab2c2" stroke-width="1.500" fill="none"/><rect x="82" y="55" width="36" height="6" rx="3" fill="#8e2f3a"/>
+<ellipse cx="100" cy="88" rx="35" ry="41" fill="url(#${u}sk)"/>
+<path d="M62 92C54 48 80 52 100 52C120 52 146 48 138 92C134 70 122 62 100 62C78 62 66 70 62 92Z" fill="url(#${u}hr)"/><path d="M62 92c-6 14-2 26 4 30c-4-10-2-20 0-28zM138 92c6 14 2 26-4 30c4-10 2-20 0-28z" fill="#cfd5e0"/>
+<g stroke="#aab2c2" stroke-width="1.300" fill="none"><path d="M74 60q-8 12-10 28M90 55q-12 10-16 26M126 60q8 12 10 28M110 55q12 10 16 26"/></g>
+<path d="M76 76q7-5 14-1M110 75q7-4 14 1" stroke="#9aa1b3" stroke-width="3" stroke-linecap="round" fill="none"/>
+<circle cx="86" cy="104" r="10" fill="url(#${u}ch)"/><circle cx="114" cy="104" r="10" fill="url(#${u}ch)"/>
+<g class="blink" style="transform-origin:100px 88px"><circle cx="83" cy="88" r="4.200" fill="#3b2a1f"/><circle cx="117" cy="88" r="4.200" fill="#3b2a1f"/><circle cx="84.500" cy="86.500" r="1.400" fill="#fff"/><circle cx="118.500" cy="86.500" r="1.400" fill="#fff"/></g>
+<g fill="#fff" fill-opacity=".28" stroke="#8e2f3a" stroke-width="3"><circle cx="83" cy="88" r="13"/><circle cx="117" cy="88" r="13"/></g><path d="M96 86q4-3 8 0" stroke="#8e2f3a" stroke-width="3" fill="none"/><path d="M70 86L64 90M130 86L136 90" stroke="#8e2f3a" stroke-width="3"/><path d="M70 92Q54 128 74 150M130 92Q146 128 126 150" stroke="#c9993f" stroke-width="1.800" stroke-dasharray="2 3" fill="none"/>
+<path d="M100 92q-3 10-5 14q5 3 10 0" stroke="#d29b78" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g class="mouth" style="transform-origin:100px 116px"><path d="M86 114q14 14 28 0" fill="#fff" stroke="#b5483a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 116q10 6 20 0" fill="#e58b82" opacity=".8"/></g>
+<g transform="translate(22 128) rotate(-14 24 20)"><rect width="60" height="40" rx="5" fill="#a8362e"/><rect x="4" y="4" width="52" height="32" rx="3" fill="#c0492f"/><rect x="8" y="10" width="44" height="4" fill="#ffd76a" opacity=".8"/><rect x="8" y="18" width="30" height="3" fill="#ffd76a" opacity=".5"/><rect x="0" y="34" width="60" height="6" rx="3" fill="#fffaf0"/></g>
+<ellipse cx="62" cy="160" rx="13" ry="9" fill="url(#${u}sk)" transform="rotate(-12 62 160)"/>
+<g class="wave" style="transform-origin:160px 175px"><path d="M146 200Q150 168 162 150" stroke="#2c7770" stroke-width="22" stroke-linecap="round" fill="none"/><circle cx="165" cy="140" r="12" fill="url(#${u}sk)"/><path d="M158 132l2-9M164 130l1-10M170 132l3-8" stroke="#e8b894" stroke-width="4" stroke-linecap="round"/></g>
+</g><circle cx="100" cy="100" r="96" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>`,"gsv","Ms Page, the librarian")}
 const ROOMTIPS={
 home:["Welcome to the Writing Library! I'm Ms Page. Tap a shelf, a door or a desk to enter a room.","Start at the Entrance Hall. It explains what the examiners look for.","You can come back here any time: tap the library name at the top."],
 hall:["The Entrance Hall comes first. Read each card carefully before you start the tasks.","Remember: every content point is a ladder. More relevant details mean a higher band."],
@@ -360,7 +398,7 @@ function guideHtml(){const g=G;if(!g.tips.length)return "";
   if(!g.open)return `<button class="gchip" type="button" data-act="gshow" aria-label="Ask Ms Page for a tip"><span class="gav">${guideSvg()}</span>Ask Ms Page</button>`;
   const last=g.i>=g.tips.length-1;
   return `<div class="guide"><div class="gav">${guideSvg()}</div><div class="bubble" role="status"><div class="bn">Ms Page · tip ${g.i+1} of ${g.tips.length}</div><p>${esc(g.tips[g.i])}</p><div class="bb">${last?`<button class="btn sm" type="button" data-act="ghide">Got it</button>`:`<button class="btn sm" type="button" data-act="gnext">Next tip ›</button><button class="btn light sm" type="button" data-act="ghide">Hide</button>`}</div></div></div>`}
-function renderGuide(){const e=$("#guide");if(e)e.innerHTML=guideHtml()}
+function renderGuide(){const e=$("#guide");if(e){e.innerHTML=guideHtml();const g=$("#guide .gav");if(g){g.classList.add("talk");setTimeout(()=>g.classList.remove("talk"),2400)}}}
 
 /* ===== content: rooms and stations (part 1) ===== */
 const L=(t,h)=>`<div class="lcard"><h3>${t}</h3>${h}</div>`;
@@ -753,6 +791,57 @@ x1:VZ("Plan your time",`<div class="gauge tm"><div class="gb" style="--w:15%;--k
 };
 VIZ.x2=VIZ.x1;
 
+/* ===== tips and tricks (certificate + genre cheat sheets) ===== */
+const TOP10=[
+["Choose smart","Read both tasks. Pick the one where you have the most to say about all four content points."],
+["Plan with FIRST","Format, Information, Range, Style, Test. Note a topic sentence and three details for each content point."],
+["One paragraph per content point","Start every paragraph with a topic sentence. Leave an empty line between paragraphs."],
+["Three details = top marks","Elaborated = two relevant details, fully elaborated = three. A list of adjectives is only one detail."],
+["Do not copy the task","Paraphrase the wording of the task. Copied phrases do not count towards your vocabulary range."],
+["Write at least 200 words","Under 150 words, three of your four bands are capped. Longer texts are fine."],
+["Mix simple and complex grammar","Use the present perfect, an if-clause, a relative clause, the passive or an indirect question."],
+["Link your ideas","Use varied linkers (however, moreover, therefore, although) and place them correctly."],
+["Right format, right style","Choose the greeting, ending and tone that fit the text type and the reader."],
+["Upgrade and test","Replace nice, good, very and thing. Then check tenses, s-endings, word order and spelling."]];
+const GT=[
+{id:"application",t:"Letter of application",c:"#2f5d9e",
+ struct:["Dear Sir or Madam, (or Dear Ms / Mr …)","I am writing to apply for … (why you write)","¶ reasons · ¶ qualities and skills · ¶ questions · ¶ idea","I look forward to hearing from you.","Yours faithfully, (Dear Ms Taylor → Yours sincerely)"],
+ ph:["I am writing to apply for …","To begin with, I would like to explain why …","As for my personal qualities, I am …","I have experience of … / I have been … for two years","Before I come, I would like to find out …","Could you tell me whether / where / how …?","If I am accepted, I would love to …","I would be grateful if you could …"],
+ do:["Sound polite and professional","Give three different details per content point","Show you fit the job (experience, qualities)"],
+ dont:["No slang (wanna, guys, asap)","Do not write your whole CV","Do not repeat the same quality in new words"],
+ tip:"Use at least one if-clause (If I am accepted, …) and one polite request (I would be grateful if …)."},
+{id:"review",t:"Online review",c:"#c9741a",
+ struct:["Catchy title (Great idea, poor battery)","I recently bought / booked … because …","¶ problems · ¶ what you did · ¶ result","Advice: If you are thinking about …, I would advise you to …","No Dear Sir or Madam, no Yours faithfully"],
+ ph:["I recently bought … because …","Unfortunately, …","To begin with, … On top of that, …","I tried to solve the problem by …","In the end, …","If you are thinking about …, I would advise you to …","I can (not) recommend … because …","It was not worth the money."],
+ do:["Speak to other customers (you)","Give your opinion with reasons","End with clear advice"],
+ dont:["No formal letter frame","Do not only complain: tell the story","Avoid nice, good, bad: be precise"],
+ tip:"A relative clause is easy to add: The staff member who helped me was friendly."},
+{id:"blog",t:"Blog entry",c:"#1f8a8a",
+ struct:["Title (Day 1: Hello, Edinburgh!)","Hi everyone, (greet the readers)","¶ reasons · ¶ preparation · ¶ impressions · ¶ plans","Let me know in the comments … See you soon!","If the task gives a beginning, do not copy it"],
+ ph:["Hi everyone! …","I decided to … because …","Before I left, I …","My first day was … because …","I couldn't believe …","Tomorrow we are going to …","I'm really looking forward to …","Let me know in the comments …"],
+ do:["Be personal and lively","Show your feelings (thrilled, nervous, exhausted)","Mix past, present perfect and future"],
+ dont:["No Dear Sir or Madam","Do not only list facts","Do not forget the sign-off"],
+ tip:"Use the past tense for what happened and going to / will for your plans."},
+{id:"complaint",t:"Complaint (e-mail or letter)",c:"#b8483a",
+ struct:["Dear Sir or Madam,","I am writing to complain about …","¶ what you booked · ¶ what is wrong · ¶ what you did · ¶ what you expect","I look forward to hearing from you / get back to me within …","Yours faithfully, + full name"],
+ ph:["I am writing to complain about …","I booked … on … for …","However, when …, …","As you can imagine, I am extremely disappointed with …","I phoned / e-mailed …, but …","I am asking for … / I would like to receive …","I would appreciate it if you could get back to me …","Otherwise, I will have to …"],
+ do:["Stay firm but polite","Give clear facts: dates, amounts, names","Say exactly what you expect"],
+ dont:["No insults (useless, criminals)","Do not shout in capital letters","Do not forget a deadline or request"],
+ tip:"Student's Book, Unit 3, pp. 78–79: use the useful phrases (look into, get back to, refund, apology)."},
+{id:"email",t:"E-mail to a friend or group",c:"#6a3fa0",
+ struct:["Hi Patti, / Dear project group,","Thanks for … / I am writing because …","¶ one paragraph per content point","Let me know what you think.","Best wishes / Bye for now, + your name"],
+ ph:["Hi …, thanks for …","I am writing to tell you about …","To begin with, …","What is more, …","The main problem was …, but …","If you like, we could …","I'm looking forward to …","Let me know what you think."],
+ do:["Sound friendly but write complete sentences","Answer every content point","Add an idea or question for the reader"],
+ dont:["No text-message language (u, thx, gr8)","Do not use very formal phrases with friends","Do not forget the closing"],
+ tip:"Check who the reader is: a friend allows I'm and Bye for now; a company or headmaster does not."},
+{id:"article",t:"Article",c:"#4f8a4a",
+ struct:["Catchy title","Opening that grabs the reader (Have you ever wondered …?)","¶ one paragraph per content point, with facts and examples","Your opinion (In my view, …)","Closing that addresses the reader (Let's all do our bit!)"],
+ ph:["Have you ever wondered …?","It all started when …","As a result, …","So far, we have …","For instance, …","In my view, …","What can you do? First of all, …","Let's all do our bit!"],
+ do:["Use facts, examples and numbers","Speak to the readers (you, we)","Keep a clear line from paragraph to paragraph"],
+ dont:["No letter frame","Do not only describe: add your opinion","Do not end without a message"],
+ tip:"A strong title and a strong last sentence make a good impression (2 points)."}];
+const GS=g=>GT.find(x=>x.id===g);
+
 /* ===== engine ===== */
 "use strict";
 const KEY="cs-english10-writing-library-v1";
@@ -870,7 +959,7 @@ ${board()}
   updHead();window.scrollTo(0,0)}
 function roomView(id){
   const r=ROOMS.find(x=>x.id===id),sts=ST.filter(s=>s.room===id),dn=sts.filter(s=>S.done[s.id]).length;curSt=null;setTheme(r.c);setGuide("r_"+id,ROOMTIPS[id]||[]);
-  $("#app").innerHTML=`<button class="back" type="button" data-act="home">← Back to the library</button>${roomBanner(id)}<div class="eyebrow" style="--c:${r.c}">${esc(r.s)}<span class="tm">${dn} / ${sts.length} finished</span></div><h2>${esc(r.t)}</h2><div id="guide">${guideHtml()}</div><section class="room" style="--c:${r.c}">${stopsHtml(sts)}</section>`;
+  $("#app").innerHTML=`<button class="back" type="button" data-act="home">← Back to the library</button>${roomBanner(id)}<div class="eyebrow" style="--c:${r.c}">${esc(r.s)}<span class="tm">${dn} / ${sts.length} finished</span></div><h2>${esc(r.t)}</h2><div id="guide">${guideHtml()}</div><section class="room" style="--c:${r.c}">${stopsHtml(sts)}</section>${GS(id==="app"?"application":id==="rev"?"review":id==="comp"?"complaint":id)?`<div class="row" style="margin-top:14px"><button class="btn light" type="button" data-act="tipspdf" data-g="${id==="app"?"application":id==="rev"?"review":id==="comp"?"complaint":id}">Download tips for this text type (PDF)</button></div>`:""}`;
   window.scrollTo(0,0)}
 function open(id){
   const st=ST.find(s=>s.id===id),room=roomOf(st.room),n=core().indexOf(st)+1;curSt=id;setTheme(room.c);setGuide(id,[ "Your goal here: "+st.goal].concat(ST_TIPS[id]||[],ROOMTIPS[st.room]?[ROOMTIPS[st.room][0]]:[],st.exam||st.cert?[]:["Ready? Tap “Check my answers”. Fewer checks mean more points!"]));
@@ -1004,6 +1093,7 @@ const R={};
 R.cert=()=>`${board()}<p>Fill in your name. The certificate shows your points, your stations and your exam texts with your self-check. <b>Download the PDF and upload it</b> where your teacher asks you to.</p>
 <div class="paper"><label for="cname">Your name</label><input id="cname" type="text" data-text="cname" autocomplete="name" value="${esc(V("cname",""))}"><label for="cclass" style="margin-top:12px">Class</label><input id="cclass" type="text" data-text="cclass" value="${esc(V("cclass",""))}" placeholder="e.g. 10a"></div>
 <div class="row"><button class="btn" type="button" data-act="mkcert">Create my certificate</button><button class="btn light" type="button" data-act="dlpdf" id="dlpdf" hidden>Download PDF</button></div>
+<div class="lcard"><h3>Tips sheets for every text type (PDF)</h3><p>Structure, useful phrases, do and don't – one page per text type, plus the top 10 tips.</p><div class="row"><button class="btn go" type="button" data-act="tipspdf" data-g="all">Download all tips sheets</button>${GT.map(g=>`<button class="btn light sm" type="button" data-act="tipspdf" data-g="${g.id}">${esc(g.t)}</button>`).join("")}</div></div>
 <div id="cres" class="result" role="status"></div><div id="ccode"></div><div id="cprev"></div>`;
 function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 function bestEst(){return Math.max(0,...work().filter(s=>s.exam&&S.done[s.id]).map(s=>(S.pts[s.id]||{}).est||0))}
@@ -1052,11 +1142,38 @@ function drawCert(){
     line("My own estimate: Task Achievement "+b.ta+" · Coherence & Cohesion "+b.cc+" · Grammar "+b.gr+" · Vocabulary "+b.vo+" · Impression "+b.iq+"  =  "+sh.total+" / 30","700 32px "+F,"#2a2118",46);
     line("Details counted per content point: "+sh.d.join(" / ")+"  ·  "+sh.w+" words","30px "+F,"#6b5d4d",44);cy+=10;
     line(V(s.id+"_text","").trim()||"(no text)","36px "+F,"#2a2118",54)});
+  h1("My top 10 tips and tricks");
+  TOP10.forEach((t,i)=>{line((i+1)+". "+t[0],"700 32px "+F,"#1f2b46",44);line(t[1],"29px "+F,"#2a2118",40,120);cy+=8});
+  line("More tips for every text type: download the Tips sheets (PDF) from the Library Card Desk.","700 28px "+F,"#6b5d4d",42);
   h1("Class code");
   line("Your teacher can use this code for the class ranking:","30px "+F,"#6b5d4d",44);
   const code=scoreCode();for(let i=0;i<code.length;i+=72)line(code.slice(i,i+72),"26px monospace","#2a2118",36);
   pages.forEach((p,i)=>{const t=p.getContext("2d");t.fillStyle="#9a8f7d";t.font="28px "+F;t.fillText("Capybarastudy · English 10 · The Writing Library · created on my device",90,H-70);t.textAlign="right";t.fillText("Page "+(i+1)+" / "+pages.length,W-90,H-70);t.textAlign="left"});
   return pages}
+const F0='"Helvetica Neue",Arial,sans-serif',D0='Georgia,"Times New Roman",serif';
+function pageCv(){const c=document.createElement("canvas");c.width=1654;c.height=2339;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,1654,2339);return[c,x]}
+function wrapT(x,t,max){return wrap(x,t,max)}
+function genrePage(g){
+  const [c,x]=pageCv(),W=1654,col=g.c;
+  x.fillStyle=col;x.fillRect(0,0,W,300);x.fillStyle="#ffd76a";x.fillRect(0,300,W,12);
+  x.fillStyle="#fff";x.font="700 30px "+F0;x.fillText("THE WRITING LIBRARY · TIPS SHEET",90,100);x.font="bold 90px "+D0;x.fillText(g.t,90,205);x.font="34px "+F0;x.fillStyle="#fff7da";x.fillText("Guided Writing · about 200 words · four content points",90,262);
+  let y=390;const box=(title,items,bx,bw,k,bullet)=>{x.fillStyle=k;x.fillRect(bx,y-48,bw,68);x.fillStyle="#fff";x.font="700 40px "+F0;x.fillText(title,bx+22,y-4);let yy=y+62;x.fillStyle="#2a2118";items.forEach(it=>{x.font="35px "+F0;const ls=wrapT(x,it,bw-70);ls.forEach((l,i)=>{if(i===0){x.fillStyle=k;x.fillText(bullet,bx+18,yy);x.fillStyle="#2a2118"}x.fillText(l,bx+56,yy);yy+=48});yy+=14});return yy};
+  const y1=box("Structure",g.struct,90,1474,col,"▸");y=y1+56;
+  const a=box("Useful phrases",g.ph,90,1474,col,"•");y=a+56;
+  const L=box("Do",g.do,90,720,"#2b8a57","✓"),R=box("Don't",g.dont,844,720,"#c0392b","✗");y=Math.max(L,R)+50;
+  x.fillStyle="#fff3c4";x.fillRect(90,y,1474,190);x.fillStyle=col;x.fillRect(90,y,14,190);x.fillStyle="#2a2118";x.font="700 32px "+F0;x.fillText("Pro tip",126,y+50);x.font="38px "+F0;wrapT(x,g.tip,1380).forEach((l,i)=>x.fillText(l,126,y+104+i*52));
+  y+=236;x.fillStyle="#6b5d4d";x.font="700 30px "+F0;x.fillText("Always: 4 paragraphs · topic sentence + 3 details · linkers · complex grammar · proofread (FIRST)",90,Math.min(y,2230));
+  x.fillStyle="#9a8f7d";x.font="26px "+F0;x.fillText("Capybarastudy · English 10 · The Writing Library",90,2290);
+  return c}
+function topPage(){
+  const [c,x]=pageCv(),W=1654;
+  x.fillStyle="#1f2b46";x.fillRect(0,0,W,300);x.fillStyle="#c9993f";x.fillRect(0,300,W,12);
+  x.fillStyle="#ffd76a";x.font="700 30px "+F0;x.fillText("THE WRITING LIBRARY",90,100);x.fillStyle="#fff";x.font="bold 88px "+D0;x.fillText("Top 10 tips and tricks",90,205);x.font="34px "+F0;x.fillStyle="#d8c58f";x.fillText("Guided Writing – what the examiners reward",90,262);
+  let y=400;TOP10.forEach((t,i)=>{x.fillStyle=CPC[i%4];x.beginPath();x.arc(130,y-10,36,0,7);x.fill();x.fillStyle="#fff";x.font="bold 40px "+F0;x.textAlign="center";x.fillText(i+1,130,y+4);x.textAlign="left";
+    x.fillStyle="#1f2b46";x.font="700 44px "+F0;x.fillText(t[0],200,y-4);x.fillStyle="#2a2118";x.font="36px "+F0;let yy=y+50;wrapT(x,t[1],1360).forEach(l=>{x.fillText(l,200,yy);yy+=50});y=yy+46});
+  x.fillStyle="#9a8f7d";x.font="26px "+F0;x.fillText("Capybarastudy · English 10 · The Writing Library",90,2290);return c}
+function dlBlob(b,name){const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download=name;document.body.appendChild(l);l.click();l.remove()}
+function tipsPdf(which){const gs=which&&which!=="all"?[GS(which)]:GT,pages=(which&&which!=="all"?[]:[topPage()]).concat(gs.map(genrePage));return buildPdf(pages)}
 function b64bytes(u){const b=atob(u.split(",")[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
 function buildPdf(pages){
   const enc=new TextEncoder(),parts=[],off=[];let len=0;
@@ -1139,6 +1256,7 @@ document.addEventListener("click",e=>{
   if(a==="copy"){const x=V(D.st+"_text","");(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>{t.textContent="Copied!"},()=>{$("#"+D.st+"_text").select();t.textContent="Select and copy"});return}
   if(a==="dltxt"){const b=new Blob([V(D.st+"_text","")],{type:"text/plain"});const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="my-text-"+D.st+".txt";document.body.appendChild(l);l.click();l.remove();return}
   if(a==="mkcert"){mkcert();return}
+  if(a==="tipspdf"){dlBlob(tipsPdf(D.g),"WritingLibrary_Tips"+(D.g&&D.g!=="all"?"_"+D.g:"")+".pdf");return}
   if(a==="copycode"){const b=$("#codebox");b.select();(navigator.clipboard?navigator.clipboard.writeText(b.value):Promise.reject()).then(()=>{$("#cres").textContent="Code copied."},()=>{$("#cres").textContent="Select the code and copy it."});return}
   if(a==="dlpdf"){if(!lastPdf)mkcert();const l=document.createElement("a");l.href=URL.createObjectURL(lastPdf);const n=(V("cname","").trim()||"certificate").replace(/[^\w\-äöüÄÖÜß]+/g,"_");l.download="WritingLibrary_"+n+".pdf";document.body.appendChild(l);l.click();l.remove();return}
 });
