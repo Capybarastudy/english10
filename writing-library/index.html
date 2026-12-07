@@ -181,15 +181,172 @@ footer.sm{margin-top:34px;font-size:13px;color:var(--muted);display:flex;gap:14p
 footer.sm button{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{background:#fff}.top,.back,.btn,.row{display:none}}
+
+/* ===== v2: hub, banners, guide, elaboration, drag and drop ===== */
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--rc,#c9993f) 16%,var(--bg)) 0,var(--bg) 420px) fixed}
+button.brand{background:none;border:0;color:#fff;cursor:pointer;padding:0;font:inherit;font-family:var(--f-display);font-size:21px;text-align:left;min-height:44px}
+.hubwrap{margin-bottom:18px}
+.hubtop{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hubtop h1{margin:0 0 8px}
+.hub{border-radius:18px;overflow:hidden;border:4px solid #c9993f;box-shadow:0 10px 30px rgba(31,43,70,.3);background:#3a2a1f}
+.hubsvg{display:block;width:100%;height:auto}
+.hs{cursor:pointer;outline:none}
+.hs .ho{transition:transform .25s,filter .25s}
+.hs:hover .ho,.hs:focus-visible .ho{transform:translateY(-6px);filter:brightness(1.18) drop-shadow(0 0 10px #ffd76a)}
+.hs:active .ho{transform:translateY(-2px)}
+.hs:focus-visible rect[fill="transparent"]{stroke:#ffd76a;stroke-width:4}
+.dust{animation:dust 10s ease-in-out infinite;opacity:0}
+@keyframes dust{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}60%{opacity:.8;transform:translate(14px,-40px)}100%{opacity:0;transform:translate(-10px,-90px)}}
+.beam{animation:beam 6s ease-in-out infinite}
+@keyframes beam{50%{opacity:.7}}
+.glow{animation:flick 3.2s infinite}
+.flick{animation:flick 2.6s infinite}
+@keyframes flick{0%,100%{opacity:1}12%{opacity:.78}18%{opacity:1}55%{opacity:.88}60%{opacity:1}80%{opacity:.82}}
+.curt{animation:sway 6s ease-in-out infinite}.curt2{animation:sway 6s ease-in-out infinite reverse}
+@keyframes sway{0%,100%{transform:skewX(0)}50%{transform:skewX(2.5deg)}}
+.spin{animation:spin 12s linear infinite;transform-box:fill-box}.spin.r{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tw{animation:tw 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes tw{50%{filter:brightness(1.4)}}
+.wav{animation:flick 2s infinite}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.rchip{min-height:44px;border:2px solid var(--c);background:#fffdf6;color:var(--c);font-weight:700;border-radius:22px;padding:6px 16px;font-size:15px}
+.rchip:active{background:var(--c);color:#fff}
+.banner{display:block;width:100%;height:auto;border-radius:14px;margin:6px 0 12px;border:3px solid var(--rc,#c9993f)}
+.guide{display:flex;gap:12px;align-items:flex-end;margin:12px 0}
+.gav{width:92px;flex:none}.gav svg{display:block;width:100%;height:auto}
+.bubble{position:relative;background:#fffdf6;border:3px solid var(--rc,#c9993f);border-radius:18px;padding:12px 16px;box-shadow:0 4px 12px rgba(0,0,0,.12);flex:1;max-width:620px}
+.bubble:before{content:"";position:absolute;left:-14px;bottom:26px;border:10px solid transparent;border-right-color:var(--rc,#c9993f);border-left:0}
+.bubble .bn{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.bubble p{margin:4px 0 10px;font-size:17px;max-width:none}
+.bb{display:flex;gap:8px;flex-wrap:wrap}
+.gchip{display:inline-flex;align-items:center;gap:8px;min-height:48px;background:#fffdf6;border:2px solid var(--rc,#c9993f);border-radius:26px;padding:2px 16px 2px 6px;font-weight:700;margin:8px 0}
+.gchip .gav{width:36px}
+.nod{animation:nod 5s ease-in-out infinite;transform-origin:55px 70px}
+@keyframes nod{50%{transform:rotate(2deg) translateY(1px)}}
+.blink{animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+/* elaboration */
+.dt{border-radius:6px;padding:1px 5px;font-weight:600}
+.dt sup{font-size:11px;font-weight:800;margin-left:2px}
+.d1{background:#d6e5fa;border-bottom:3px solid #2f5d9e}
+.d2{background:#fde3c3;border-bottom:3px dashed #d9822b}
+.d3{background:#cfeedd;border-bottom:3px dotted #2b8a57}
+.d0{background:#ebe5d3;border-bottom:3px solid #a39a82;font-weight:500}
+.dx{background:#f8d6d2;border-bottom:3px solid #c0392b;text-decoration:line-through;text-decoration-color:#c0392b80}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:14px}
+.elab .steps{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.elab .steps button{min-height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;font-weight:700;padding:6px 12px;font-size:15px}
+.elab .steps button[aria-pressed=true]{background:var(--bg2);color:#fff;border-color:var(--bg2)}
+.paperbox.big{font-size:19px;line-height:2}
+.elab[data-step="0"] .p1,.elab[data-step="0"] .p2,.elab[data-step="0"] .p3,.elab[data-step="1"] .p2,.elab[data-step="1"] .p3,.elab[data-step="2"] .p3{display:none}
+.vv{display:none;background:#fff;border-left:6px solid var(--brass);border-radius:8px;padding:8px 12px;margin-top:8px}.vv b{display:block}
+.elab[data-step="0"] .v0,.elab[data-step="1"] .v1,.elab[data-step="2"] .v2,.elab[data-step="3"] .v3{display:block}
+.q3{padding-left:20px}.q3 li{margin:4px 0}
+/* drag and drop */
+.chip,.ord{-webkit-user-select:none;user-select:none}
+.chip[data-drag]{touch-action:none;cursor:grab}
+.ord[data-drag]{cursor:grab}
+.ord .grip{touch-action:none;font-size:26px;line-height:1;color:var(--muted);padding:6px 8px 6px 2px;cursor:grab;flex:none;min-width:34px;text-align:center}
+.dragging{opacity:.35}
+.ghost{position:fixed;z-index:50;pointer-events:none;margin:0;box-shadow:0 12px 28px rgba(0,0,0,.35);transform:rotate(-1.5deg);background:#fff;opacity:.97}
+.ghost.chip{width:auto!important}
+.dropb{box-shadow:0 -5px 0 0 #2f5d9e}
+.dropa{box-shadow:0 5px 0 0 #2f5d9e}
+.bucket.over,.pool.over{background:#fff3c4;outline:3px dashed var(--brass)}
+body.dnd{cursor:grabbing}
+.dh{font-size:14px;color:var(--muted);margin:0 0 6px}
+@media(max-width:560px){.gav{width:70px}.bubble p{font-size:16px}}
 </style></head><body>
-<header class="top"><div class="top-in"><div class="brand"><span id="brandicon" class="bi"></span><span>The Writing Library</span></div><div class="prog"><span id="pt">0 / 0</span><div class="bar"><i id="pb"></i></div><span id="sp">0 pts</span></div></div></header>
+<header class="top"><div class="top-in"><button class="brand" type="button" data-act="home" aria-label="Back to the library"><span id="brandicon" class="bi"></span><span>The Writing Library</span></button><div class="prog"><span id="pt">0 / 0</span><div class="bar"><i id="pb"></i></div><span id="sp">0 pts</span></div></div></header>
 <main id="app"></main>
-<script>/* ===== content: rooms and stations (part 1) ===== */
+<script>/* ===== scenes, guide, tips ===== */
+const SV=(vb,inner,cls,lab)=>`<svg class="${cls||""}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${lab?`role="img" aria-label="${lab}"`:'aria-hidden="true"'}>${inner}</svg>`;
+function emblem(name,cx,cy,sc,col){return `<g transform="translate(${cx-12*sc} ${cy-12*sc}) scale(${sc})"><circle cx="12" cy="12" r="13" fill="${col}" stroke="#ffd76a" stroke-width=".8"/><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</g></g>`}
+function shelfSvg(w,h,seed,rows){const r=rng(seed),cols=["#c0392b","#2f5d9e","#d9822b","#1f8a8a","#6a3fa0","#4f8a4a","#c9993f","#8e5a3c","#e8dcc0"];let s=`<rect width="${w}" height="${h}" rx="6" fill="#4a3220"/>`;const rh=(h-12)/rows;
+  for(let k=0;k<rows;k++){const y=6+k*rh;s+=`<rect x="6" y="${y+rh-8}" width="${w-12}" height="6" fill="#6b4a2f"/>`;let x=10;while(x<w-22){const bw=8+Math.floor(r()*10),bh=rh*(.45+r()*.4);s+=`<rect x="${x}" y="${y+rh-8-bh}" width="${bw}" height="${bh}" rx="1.5" fill="${cols[Math.floor(r()*cols.length)]}"/>`;x+=bw+2}}return s}
+const HS=[
+{id:"app",x:40,y:48,w:170,h:236,t:"Application Room",o:"shelf",seed:3},
+{id:"rev",x:225,y:48,w:170,h:236,t:"Review Room",o:"shelf",seed:7},
+{id:"blog",x:505,y:48,w:170,h:236,t:"Blog Room",o:"shelf",seed:12},
+{id:"comp",x:690,y:48,w:170,h:236,t:"Complaints Desk",o:"shelf",seed:19},
+{id:"hall",x:30,y:360,w:120,h:135,t:"Entrance Hall",o:"door"},
+{id:"arch",x:165,y:380,w:140,h:115,t:"Past Papers",o:"crates"},
+{id:"work",x:320,y:395,w:150,h:100,t:"Workshop Floor",o:"bench"},
+{id:"cert",x:485,y:385,w:130,h:110,t:"Library Card Desk",o:"card"},
+{id:"exam",x:635,y:370,w:200,h:125,t:"Exam Hall",o:"desk"}];
+function hotObj(h,col){const w=h.w,H=h.h,em=ROOMS.find(r=>r.id===h.id).ic;
+  if(h.o==="shelf")return shelfSvg(w,H,h.seed,4)+`<rect x="0" y="${H/2-32}" width="${w}" height="64" fill="${col}" opacity=".92"/>`+emblem(em,w/2,H/2,2.1,col);
+  if(h.o==="door")return `<path d="M0 ${H}V50a${w/2} 50 0 0 1 ${w} 0V${H}z" fill="#6b4a2f" stroke="#c9993f" stroke-width="5"/><path d="M12 ${H-6}V54a${w/2-12} 42 0 0 1 ${w-24} 0V${H-6}z" fill="#8a6038"/><circle cx="${w-26}" cy="${H*.62}" r="6" fill="#ffd76a"/>`+emblem(em,w/2,H*.42,1.7,col);
+  if(h.o==="crates")return `<rect x="0" y="${H-48}" width="${w*.62}" height="48" rx="4" fill="#a98250"/><rect x="${w*.34}" y="${H-92}" width="${w*.62}" height="44" rx="4" fill="#8f6a3a"/><rect x="${w*.05}" y="${H-90}" width="${w*.5}" height="42" rx="4" fill="#b9935a"/><rect x="6" y="${H-34}" width="${w*.62-12}" height="18" fill="#fffdf6"/>`+emblem(em,w*.7,H*.34,1.5,col);
+  if(h.o==="bench")return `<rect x="0" y="${H*.45}" width="${w}" height="16" rx="4" fill="#8f6a3a"/><rect x="10" y="${H*.45+16}" width="12" height="${H*.55-16}" fill="#6b4a2f"/><rect x="${w-22}" y="${H*.45+16}" width="12" height="${H*.55-16}" fill="#6b4a2f"/>`+emblem(em,w*.3,H*.2,1.4,col)+`<g class="spin" style="transform-origin:${w*.72}px ${H*.2}px"><circle cx="${w*.72}" cy="${H*.2}" r="20" fill="none" stroke="#d8c58f" stroke-width="7" stroke-dasharray="7 5"/><circle cx="${w*.72}" cy="${H*.2}" r="7" fill="#d8c58f"/></g>`;
+  if(h.o==="card")return `<rect x="0" y="${H*.38}" width="${w}" height="${H*.62}" rx="5" fill="#8f6a3a"/><g fill="#6b4a2f"><rect x="8" y="${H*.46}" width="${w/3-10}" height="24" rx="3"/><rect x="${w/3+4}" y="${H*.46}" width="${w/3-10}" height="24" rx="3"/><rect x="${2*w/3}" y="${H*.46}" width="${w/3-8}" height="24" rx="3"/></g>`+emblem(em,w/2,H*.18,1.5,col);
+  return `<rect x="0" y="${H*.45}" width="${w}" height="14" rx="4" fill="#8f6a3a"/><rect x="14" y="${H*.45+14}" width="12" height="${H*.55-14}" fill="#6b4a2f"/><rect x="${w-26}" y="${H*.45+14}" width="12" height="${H*.55-14}" fill="#6b4a2f"/><rect x="${w*.2}" y="${H*.45-18}" width="${w*.42}" height="18" fill="#fffdf6" stroke="#d8c58f"/><path d="M${w*.8} ${H*.45}v-26h14" fill="none" stroke="#c9993f" stroke-width="4"/><path class="flick" d="M${w*.8+14} ${H*.45-26}l-12 14h24z" fill="#ffd76a"/>`+emblem(em,w*.5,H*.12,1.4,col)}
+function hubSvg(){
+  const r=rng(5);let s=`<defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a2f"/><stop offset="1" stop-color="#3b281b"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ffd76a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
+<rect width="900" height="560" fill="#3a2a1f"/><rect y="40" width="900" height="300" fill="#4a3526"/><g opacity=".25" stroke="#2a1d14" stroke-width="2">${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<path d="M${i*80+20} 40V340"/>`).join("")}</g><rect y="330" width="900" height="230" fill="url(#fl)"/><g stroke="#2a1d14" stroke-opacity=".5">${[360,395,435,480,530].map(y=>`<path d="M0 ${y}H900"/>`).join("")}</g>
+<path d="M395 330V160a55 55 0 0 1 110 0V330z" fill="#ffe3a0" stroke="#c9993f" stroke-width="7"/><path d="M450 105V330M395 200H505" stroke="#c9993f" stroke-width="4"/>
+<polygon class="beam" points="400,330 500,330 640,560 260,560" fill="url(#bm)"/>
+<g class="curt" style="transform-origin:395px 100px"><path d="M375 90q25 60 10 240h-35q-10-120 25-240z" fill="#8e2f3a"/></g><g class="curt2" style="transform-origin:505px 100px"><path d="M525 90q-25 60-10 240h35q10-120-25-240z" fill="#8e2f3a"/></g><rect x="360" y="82" width="180" height="10" rx="5" fill="#c9993f"/>
+<circle class="glow" cx="450" cy="30" r="46" fill="url(#gl)"/><path d="M450 0v26" stroke="#c9993f" stroke-width="3"/><path d="M432 44l18-18 18 18z" fill="#c9993f"/>`;
+  HS.forEach(h=>{const room=ROOMS.find(x=>x.id===h.id),sts=ST.filter(x=>x.room===h.id),d=sts.filter(x=>S.done[x.id]).length,n=sts.length,all=d===n,lab=h.t+(h.id==="cert"?"":": "+d+" of "+n+" stations finished");
+    s+=`<g class="hs" data-room="${h.id}" role="button" tabindex="0" aria-label="${lab}" transform="translate(${h.x} ${h.y})"><g class="ho">${hotObj(h,room.c)}</g><rect x="-6" y="${h.h+6}" width="${h.w+12}" height="30" rx="8" fill="${room.c}" stroke="#ffd76a" stroke-width="1.5"/><text x="${h.w/2}" y="${h.h+27}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">${h.t}</text>${h.id==="cert"?"":`<g transform="translate(${h.w-8} -2)"><circle r="17" fill="${all?"#2b8a57":"#fffdf6"}" stroke="#ffd76a" stroke-width="2.5"/><text y="5" text-anchor="middle" font-size="14" font-weight="800" fill="${all?"#fff":"#2a2118"}" font-family="system-ui,sans-serif">${all?"✓":d+"/"+n}</text></g>`}<rect width="${h.w}" height="${h.h+34}" fill="transparent"/></g>`});
+  for(let i=0;i<16;i++)s+=`<circle class="dust" cx="${420+r()*100}" cy="${200+r()*220}" r="${1.4+r()*1.8}" fill="#fff6c9" style="animation-delay:${(-r()*9).toFixed(1)}s;animation-duration:${(7+r()*7).toFixed(1)}s"/>`;
+  return SV("0 0 900 560",s,"hubsvg","The library: tap a shelf, door or desk to enter a room")}
+function roomBanner(id){
+  const R=ROOMS.find(x=>x.id===id),c=R.c;let p="";
+  const star=(x,y,sz,dl)=>`<path class="tw" style="animation-delay:${dl}s;transform-origin:${x}px ${y}px" transform="translate(${x-12*sz} ${y-12*sz}) scale(${sz})" d="M12 2l3 6.5 7 .9-5.2 4.8 1.4 7-6.2-3.5L5.8 21.2l1.4-7L2 9.4l7-.9z" fill="#ffd76a" stroke="#fff" stroke-width=".6"/>`;
+  if(id==="app")p=`<rect x="520" y="70" width="170" height="100" rx="6" fill="#fffdf6"/><path d="M520 74l85 55 85-55" fill="none" stroke="${c}" stroke-width="5"/><rect x="650" y="80" width="30" height="36" fill="#d9822b" stroke="#fffdf6" stroke-width="3"/><path d="M730 150l30-80 40 12-30 80z" fill="#c9993f"/><rect x="330" y="95" width="130" height="75" rx="6" fill="#4a3220"/><rect x="380" y="83" width="30" height="16" rx="4" fill="#8f6a3a"/>`;
+  else if(id==="rev")p=star(560,110,3,0)+star(640,110,3,.4)+star(720,110,3,.8)+star(800,110,3,1.2)+`<path d="M470 100q0-30 30-30h0q30 0 30 30t-30 30l-20 18v-22q-10-4-10-26z" fill="#fffdf6"/><circle cx="455" cy="95" r="4" fill="${c}"/>`;
+  else if(id==="blog")p=`<rect x="480" y="55" width="210" height="125" rx="8" fill="#2a2118"/><rect x="490" y="65" width="190" height="105" fill="#fffdf6"/><rect x="500" y="76" width="90" height="10" fill="${c}"/><rect x="500" y="96" width="170" height="6" fill="#cdbfa0"/><rect x="500" y="110" width="150" height="6" fill="#cdbfa0"/><rect x="500" y="124" width="160" height="6" fill="#cdbfa0"/><path d="M450 180h270l-20-12H470z" fill="#6b5d4d"/><circle cx="780" cy="105" r="46" fill="#2f7fa8"/><path d="M742 90q30 12 60-10M740 118q40 10 80-8M780 59v92" fill="none" stroke="#fff" stroke-width="3"/><path d="M380 160l30-70 16 6-24 70z" fill="#c9993f"/>`;
+  else if(id==="comp")p=`<path d="M470 90v50h32l60 32V58l-60 32z" fill="#fffdf6"/><g class="wav" fill="none" stroke="#ffd76a" stroke-width="5" stroke-linecap="round"><path d="M590 80q18 25 0 50"/><path d="M612 66q30 39 0 78"/></g><rect x="700" y="60" width="90" height="110" rx="8" fill="#fffdf6"/><rect x="725" y="52" width="40" height="16" rx="5" fill="#8f6a3a"/><path d="M714 95h62M714 115h62M714 135h40" stroke="${c}" stroke-width="5"/><circle cx="360" cy="150" r="24" fill="#c9993f"/><rect x="354" y="116" width="12" height="14" fill="#c9993f"/>`;
+  else if(id==="work")p=`<g class="spin" style="transform-origin:560px 112px"><circle cx="560" cy="112" r="42" fill="none" stroke="#d8c58f" stroke-width="14" stroke-dasharray="14 9"/><circle cx="560" cy="112" r="26" fill="#d8c58f"/><circle cx="560" cy="112" r="10" fill="${c}"/></g><g class="spin r" style="transform-origin:650px 150px"><circle cx="650" cy="150" r="30" fill="none" stroke="#fffdf6" stroke-width="12" stroke-dasharray="10 8"/><circle cx="650" cy="150" r="16" fill="#fffdf6"/></g><path d="M740 70l20 90 12-3-20-90z" fill="#e8b94d"/><rect x="800" y="60" width="26" height="110" fill="#fffdf6" stroke="#8f6a3a"/>`;
+  else if(id==="exam")p=`<rect x="470" y="70" width="140" height="100" fill="#fffdf6" transform="rotate(-4 540 120)"/><path d="M490 98h100M490 116h100M490 134h70" stroke="${c}" stroke-width="5" transform="rotate(-4 540 120)"/><circle cx="720" cy="110" r="48" fill="#fffdf6" stroke="#2a2118" stroke-width="6"/><g class="spin" style="transform-origin:720px 110px"><path d="M720 110V76" stroke="#2a2118" stroke-width="5"/></g><path d="M720 110l22 10" stroke="#c0392b" stroke-width="4"/><path class="flick" d="M830 150h30l-8-50h-14z" fill="#ffd76a"/>`;
+  else if(id==="arch")p=[0,1,2,3,4].map(i=>`<rect x="${440+i*74}" y="${120-(i%2)*30}" width="64" height="${50+(i%2)*30}" rx="4" fill="${i%2?"#a98250":"#8f6a3a"}"/><text x="${472+i*74}" y="${158-(i%2)*10}" text-anchor="middle" font-size="16" font-weight="700" fill="#fffdf6" font-family="system-ui,sans-serif">${2020+i}</text>`).join("")+`<path d="M400 40v130M440 40v130M400 70h40M400 110h40" stroke="#d8c58f" stroke-width="5"/>`;
+  else if(id==="hall")p=`<path d="M560 170V70a50 50 0 0 1 100 0v100z" fill="#6b4a2f" stroke="#c9993f" stroke-width="5"/><circle cx="640" cy="120" r="6" fill="#ffd76a"/><g transform="translate(720 110)"><circle r="24" fill="none" stroke="#ffd76a" stroke-width="7"/><path d="M24 0h70M70 0v22M54 0v16" stroke="#ffd76a" stroke-width="7"/></g><rect x="420" y="60" width="90" height="46" rx="6" fill="#fffdf6"/><path d="M432 78h66M432 92h44" stroke="${c}" stroke-width="5"/>`;
+  else p=`<rect x="520" y="70" width="190" height="110" rx="8" fill="#fffdf6"/><rect x="535" y="85" width="50" height="60" fill="${c}"/><path d="M600 95h95M600 115h95M600 135h60" stroke="#6b5d4d" stroke-width="5"/>`;
+  const sh=[0,1,2,3,4,5].map(i=>`<g transform="translate(${i*150-20} 18)" opacity=".55">${shelfSvg(130,140,i+hsh(id)%50,3)}</g>`).join("");
+  return SV("0 0 900 190",`<defs><linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#1f2b46"/></linearGradient></defs><rect width="900" height="190" fill="url(#bg${id})"/>${sh}<rect width="900" height="190" fill="${c}" opacity=".35"/>${p}<rect y="176" width="900" height="14" fill="#2a1d14" opacity=".55"/>`,"banner",R.t+" – room picture")}
+function guideSvg(){return SV("0 0 110 140",`<ellipse cx="55" cy="136" rx="36" ry="4" fill="#000" opacity=".12"/><path d="M18 140q0-52 37-52t37 52z" fill="#2f7a74"/><path d="M42 90l13 20 13-20z" fill="#fffdf6"/><circle cx="55" cy="118" r="2.4" fill="#e8dcc0"/><circle cx="55" cy="130" r="2.4" fill="#e8dcc0"/><g class="nod"><circle cx="55" cy="26" r="17" fill="#d8d8e0"/><circle cx="55" cy="14" r="9" fill="#d8d8e0"/><ellipse cx="55" cy="54" rx="22" ry="26" fill="#f3cfb0"/><path d="M33 46q0-22 22-22t22 22q-10-14-22-14t-22 14z" fill="#d8d8e0"/><g fill="none" stroke="#6b4a2f" stroke-width="2"><circle cx="46" cy="53" r="7.5"/><circle cx="64" cy="53" r="7.5"/><path d="M53.500 53h3"/></g><g class="blink" style="transform-origin:55px 53px"><circle cx="46" cy="53" r="2.2" fill="#2a2118"/><circle cx="64" cy="53" r="2.2" fill="#2a2118"/></g><path d="M47 66q8 7 16 0" fill="none" stroke="#a5503a" stroke-width="2.4" stroke-linecap="round"/><circle cx="40" cy="62" r="4" fill="#e9a58f" opacity=".5"/><circle cx="70" cy="62" r="4" fill="#e9a58f" opacity=".5"/></g><path d="M20 118q-8-12 0-26l8 6q-4 10 0 18z" fill="#2f7a74"/><rect x="12" y="104" width="26" height="9" rx="2" fill="#c0392b" transform="rotate(-12 25 108)"/>`,"gsv","Ms Page, the librarian")}
+const ROOMTIPS={
+home:["Welcome to the Writing Library! I'm Ms Page. Tap a shelf, a door or a desk to enter a room.","Start at the Entrance Hall. It explains what the examiners look for.","You can come back here any time: tap the library name at the top."],
+hall:["The Entrance Hall comes first. Read each card carefully before you start the tasks.","Remember: every content point is a ladder. More relevant details mean a higher band."],
+app:["A letter of application is formal and polite: Dear Sir or Madam … Yours faithfully.","Work through the three stations in order: genre, plan, upgrade."],
+rev:["A review talks to other customers. Be honest and give reasons.","Finish with advice for the reader: If you are thinking about …, I would advise you to …"],
+blog:["A blog is personal and lively. Greet your readers and sign off with See you soon!","Mind your tenses: past for what happened, going to for plans."],
+comp:["A complaint must be firm but polite. Facts first, feelings second, then say what you want.","Dear Sir or Madam goes with Yours faithfully."],
+work:["Here you practise the tools: linking words, grammar and vocabulary. They raise three of your four bands.","Try at least one complex structure in every text."],
+exam:["This is the real thing: choose one task, plan, write about 200 words and mark your own text.","Leave an empty line between paragraphs, so the scanner and the examiner can see them."],
+arch:["Real tasks from the final exams 2020–2024. Great for training under exam conditions.","These are bonus stations: they give points, but they are not part of the progress bar."],
+cert:["Almost there! Type your name and make your certificate."]};
+const ST_TIPS={cpl:["Tap the four steps in the coloured example. Watch how each new detail gets its own colour.","A detail is new information that answers the content point. Repeating the same idea does not count."],scale:["Notice the word-count rule: short texts cap three of the four bands."],format:["The FIRST tip is on page 18 of your Student's Book. Keep the book open!"],x1:["Read both tasks before you choose. You can switch tasks, but your text stays."],x2:["Use the scanner after your first draft, then improve your text."]};
+let G={key:null,i:0,open:true,tips:[]};
+function setGuide(key,tips){G={key,i:0,open:true,tips}}
+function guideHtml(){const g=G;if(!g.tips.length)return "";
+  if(!g.open)return `<button class="gchip" type="button" data-act="gshow" aria-label="Ask Ms Page for a tip"><span class="gav">${guideSvg()}</span>Ask Ms Page</button>`;
+  const last=g.i>=g.tips.length-1;
+  return `<div class="guide"><div class="gav">${guideSvg()}</div><div class="bubble" role="status"><div class="bn">Ms Page · tip ${g.i+1} of ${g.tips.length}</div><p>${esc(g.tips[g.i])}</p><div class="bb">${last?`<button class="btn sm" type="button" data-act="ghide">Got it</button>`:`<button class="btn sm" type="button" data-act="gnext">Next tip ›</button><button class="btn light sm" type="button" data-act="ghide">Hide</button>`}</div></div></div>`}
+function renderGuide(){const e=$("#guide");if(e)e.innerHTML=guideHtml()}
+
+/* ===== content: rooms and stations (part 1) ===== */
 const L=(t,h)=>`<div class="lcard"><h3>${t}</h3>${h}</div>`;
 const TIP=h=>`<div class="tip"><b>Tip</b><span>${h}</span></div>`;
 const EX=(ok,t,n)=>`<div class="exm ${ok?"good":"bad"}"><i>${ok?"✓":"✗"}</i><div>${t}${n?`<small>${n}</small>`:""}</div></div>`;
 const PR=(intro,type,cps,extra)=>`<div class="prompt"><h4>Task</h4><p>${intro}</p><p>Write ${type}. Include the following aspects:</p><ul>${cps.map(c=>`<li>${c}</li>`).join("")}</ul><p class="wr">${extra||""}Write about 200 words.</p></div>`;
 const LADDER=`<div class="ladder"><div class="l0"><b>mentioned</b>0 details</div><div class="l1"><b>included</b>1 detail</div><div class="l2"><b>elaborated</b>2 details</div><div class="l3"><b>fully elaborated</b>3 details</div></div>`;
+const D1=(t)=>`<span class="dt d1">${t}<sup>1</sup></span>`,D2=(t)=>`<span class="dt d2">${t}<sup>2</sup></span>`,D3=(t)=>`<span class="dt d3">${t}<sup>3</sup></span>`;
+const LEG=`<div class="legend"><span class="dt d1">detail 1</span><span class="dt d2">detail 2</span><span class="dt d3">detail 3</span><span class="dt d0">topic sentence (a mention)</span></div>`;
+const ELAB=()=>L("Step by step: from a sentence to a fully elaborated content point",`<p>Content point: <b>personal qualities</b> (letter of application). Tap the four steps and watch the details appear.</p>${LEG}
+<div class="elab" data-step="0"><div class="steps" role="group" aria-label="Elaboration steps"><button type="button" data-elab="0" aria-pressed="true">1 · mentioned</button><button type="button" data-elab="1" aria-pressed="false">2 · included</button><button type="button" data-elab="2" aria-pressed="false">3 · elaborated</button><button type="button" data-elab="3" aria-pressed="false">4 · fully elaborated</button></div>
+<div class="paperbox big"><span class="dt d0">Let me tell you about my personal qualities.</span> <span class="p1">${D1("I am a very patient person.")}</span> <span class="p2">${D2("I can speak English and some French.")}</span> <span class="p3">${D3("In addition, I have been the captain of our school football team for two years.")}</span></div>
+<div class="verdict"><div class="vv v0"><b>0 details → mentioned</b>You only repeat the task. The examiner finds nothing new. <i>Points: none.</i></div><div class="vv v1"><b>1 detail → included</b>One piece of relevant information: your character. <i>Better, but not enough.</i></div><div class="vv v2"><b>2 details → elaborated</b>A second, different detail: your languages. <i>One more for the top!</i></div><div class="vv v3"><b>3 details → fully elaborated</b>A third, different detail: your experience. <i>This is what Band 7 needs for at least three of the four content points.</i></div></div></div>`)
++L("What counts as a detail? Ask three questions",`<ol class="q3"><li><b>New?</b> Does it say something I have not said yet?</li><li><b>Relevant?</b> Does it answer exactly this content point?</li><li><b>Separate?</b> Is it a different idea, not the same idea in other words?</li></ol>
+<p>Three “yes” answers = one detail.</p>
+<div class="exm bad"><i>✗</i><div>I am friendly, patient, funny and reliable.<small>One detail only: a list of adjectives is still one idea (character).</small></div></div>
+<div class="exm good"><i>✓</i><div>${D1("I am patient and reliable")}, ${D2("I speak English and French")} and ${D3("I have coached younger children for two years")}.<small>Three different ideas: character, languages, experience.</small></div></div>`)
++L("Same idea in other words = still one detail",`<div class="exm bad"><i>✗</i><div>${D1("I am a very patient person.")} <span class="dt dx">I never lose my patience with others.</span><small>The second sentence repeats detail 1. It adds nothing new.</small></div></div>
+<div class="exm bad"><i>✗</i><div>${D1("I am patient.")} <span class="dt dx">My favourite food is pizza.</span><small>Irrelevant: it does not answer the content point.</small></div></div>`)
++L("Try the colours in a second example",`<p>Content point: <b>what went wrong</b> (online review). Spot the three details.</p><div class="paperbox big"><span class="dt d0">Unfortunately, the evening was a big disappointment.</span> ${D1("The room was freezing.")} ${D2("Most of the clues were impossible to read.")} ${D3("We waited forty minutes before the game even started.")}</div>`+TIP("No topic sentence? Not a problem for Task Achievement, but it costs you in Coherence &amp; Cohesion. Aim for <b>three details per content point</b>."));
 const SCOREBAR=`<div class="scorebar"><div style="flex:7;background:#2f5d9e"><b>7</b>Task Achievement</div><div style="flex:7;background:#1f8a8a"><b>7</b>Coherence &amp; Cohesion</div><div style="flex:7;background:#4f8a4a"><b>7</b>Grammar</div><div style="flex:7;background:#d9822b"><b>7</b>Vocabulary</div><div style="flex:3;background:#6a3fa0"><b>2</b>Impression</div></div>`;
 
 const ROOMS=[
@@ -220,8 +377,7 @@ tasks:[{k:"mc",t:"Quick check",i:"Choose the correct answer.",items:[
 ST.push({id:"cpl",room:"hall",t:"Content points: the ladder",s:"Mentioned – included – elaborated – fully elaborated",T:420,
 goal:"I can count the details in a content point and say how well it is elaborated.",
 info:L("Every content point is a ladder",LADDER+`<ul><li><b>Mentioned:</b> you only repeat the task (<i>Let me tell you about my qualities.</i>). That earns nothing.</li><li><b>Included:</b> one relevant detail.</li><li><b>Elaborated:</b> two relevant details.</li><li><b>Fully elaborated:</b> three relevant details.</li></ul>`)
-+L("Three rules",`<ul><li>A <b>list counts as ONE detail</b>: <i>I am friendly, patient and funny.</i></li><li><b>Irrelevant</b> sentences do not count.</li><li>The <b>same idea twice</b> counts once.</li></ul>`)
-+L("A fully elaborated content point",`<div class="paperbox"><p><b>CP: personal qualities</b></p><p><mark>Let me tell you about my personal qualities.</mark> I am a very patient person. I can speak English and some French. In addition, I have been the captain of our school football team for two years.</p><p><small>topic sentence (a mention) + 3 different details = fully elaborated</small></p></div>`)+TIP("No topic sentence? That is not punished in Task Achievement, but it costs you in Coherence &amp; Cohesion. Band 7 needs <b>all four</b> CPs elaborated and <b>at least three</b> fully elaborated: aim for three details per CP."),
++L("Three rules",`<ul><li>A <b>list counts as ONE detail</b>.</li><li><b>Irrelevant</b> sentences do not count.</li><li>The <b>same idea twice</b> counts once.</li></ul>`)+ELAB(),
 tasks:[{k:"mc",fix:1,t:"Count the details",i:"Content point: personal qualities (application to be a volunteer). How well is it elaborated?",items:[
 {q:"“Let me tell you about my personal qualities.”",o:["mentioned","included","elaborated","fully elaborated"],a:[0],f:"It only repeats the task. There is no detail yet."},
 {q:"“Let me tell you about my personal qualities. I am a very patient person.”",o:["mentioned","included","elaborated","fully elaborated"],a:[1],f:"One detail: patient."},
@@ -555,7 +711,7 @@ function perm(n,seed,notId){const r=rng(hsh(seed));let p,tries=0;do{p=[...Array(
 
 /* ---------- prepare tasks (shuffle options, keep answers) ---------- */
 ST.push({id:"cert",room:"cert",cert:1,t:"My library card",s:"Create your PDF certificate and class code",T:0,goal:"I can save my results as a PDF."});
-ROOMS.push({id:"cert",t:"Library Card Desk",s:"Your certificate",c:"#a8801f",ic:"key"});
+ROOMS.push({id:"cert",t:"Library Card Desk",s:"Your certificate",c:"#a8801f",ic:"star"});
 ST.forEach(st=>(st.tasks||[]).forEach((t,ti)=>{
   t.key=st.id+"_"+ti;
   if(t.k==="mc")t.items.forEach((it,i)=>{const n=it.o.length,p=t.fix?[...Array(n).keys()]:perm(n,t.key+i);it.opts=p.map(j=>it.o[j]);it.ans=new Set((it.a||[0]).map(j=>p.indexOf(j)))});
@@ -615,11 +771,11 @@ function taskHtml(t,ti){
   return h+`</section>`}
 function sortInner(t){
   const k=t.key,p=V(k,{}),sel=V(k+".sel",null);
-  const chip=i=>`<button type="button" class="chip${sel===i?" sel":""}" data-chip="${k}|${i}">${esc(t.c[i][0])}</button>`;
+  const chip=i=>`<button type="button" class="chip${sel===i?" sel":""}" data-chip="${k}|${i}" data-drag="chip" data-dk="${k}" data-di="${i}">${esc(t.c[i][0])}</button>`;
   return `<div class="pool" data-pool="${k}">${t.ord.filter(i=>p[i]===undefined).map(chip).join("")}</div><div class="buckets">${t.b.map(b=>`<div class="bucket" data-bucket="${k}|${b[0]}"><div class="bh">${esc(b[1])}</div><div class="inb">${t.ord.filter(i=>p[i]===b[0]).map(chip).join("")}</div></div>`).join("")}</div>`}
 function orderInner(t){
   const k=t.key,o=V(k,t.p0);
-  return `<div class="olist">`+o.map((idx,pos)=>`<div class="ord" data-pos="${pos}"><span class="n">${pos+1}</span><div class="otx">${esc(t.items[idx])}</div><button class="mv" type="button" data-mv="${k}|${pos}|-1" aria-label="Move up">▲</button><button class="mv" type="button" data-mv="${k}|${pos}|1" aria-label="Move down">▼</button></div>`).join("")+`</div>`}
+  return `<div class="olist"><p class="dh">Drag a line by its grip ⠿, or use the arrows ▲ ▼.</p>`+o.map((idx,pos)=>`<div class="ord" data-pos="${pos}" data-drag="ord" data-dk="${k}" data-di="${pos}"><span class="grip" aria-hidden="true">⠿</span><span class="n">${pos+1}</span><div class="otx">${esc(t.items[idx])}</div><button class="mv" type="button" data-mv="${k}|${pos}|-1" aria-label="Move up">▲</button><button class="mv" type="button" data-mv="${k}|${pos}|1" aria-label="Move down">▼</button></div>`).join("")+`</div>`}
 function redrawTask(k){
   const [sid,ti]=k.split("_"),st=ST.find(s=>s.id===sid),t=st.tasks[+ti],root=$(`#st .task[data-t="${ti}"]`);if(!root)return;
   const h=t.k==="sort"?sortInner(t):orderInner(t);
@@ -639,28 +795,33 @@ function checkTask(t,ti){
 function checkStation(st){let ok=0,total=0;st.tasks.forEach((t,ti)=>{const r=checkTask(t,ti);ok+=r.ok;total+=r.total});return{ok,total}}
 
 /* ---------- views ---------- */
+function stopsHtml(sts){return `<ul class="stops">${sts.map(s=>{const n=core().indexOf(s)+1,dn2=S.done[s.id],p=S.pts[s.id];
+      return `<li class="stop${dn2?" done":""}"><span class="num" aria-hidden="true">${s.cert?"★":dn2?"✓":s.bonus?"+":n}</span><button class="card" type="button" data-go="${s.id}"><span class="tt"><span class="t">${esc(s.t)}</span><span class="s">${esc(s.s)}</span><span class="m">${s.cert?"Certificate and class code":dn2?"Finished":s.exam?"≈ 40 min · write a full text":"≈ "+Math.round(s.T/60)+" min"}</span></span><span class="sd">${dn2&&p?`<span class="stars">${starStr(p.stars||1)}</span><br>${ptsOf(p)} pts`:""}</span></button></li>`}).join("")}</ul>`}
+function setTheme(c){document.body.style.setProperty("--rc",c||"#c9993f")}
 function home(){
-  curSt=null;
-  $("#app").innerHTML=`<section class="hero"><div class="tx"><div class="eyebrow">Year 10 · Guided Writing</div><h1>The Writing Library</h1><p>Walk through the rooms, learn what examiners look for and train four exam text types. Collect points, move up the ranks and write two full exam papers in the Exam Hall.</p></div>${heroSvg()}</section>
+  curSt=null;setTheme();setGuide("home",ROOMTIPS.home);
+  $("#app").innerHTML=`<section class="hubwrap"><div class="hubtop"><div><div class="eyebrow">Year 10 · Guided Writing</div><h1>The Writing Library</h1></div></div><div id="guide">${guideHtml()}</div><div class="hub">${hubSvg()}</div>
+<div class="chips" role="list">${ROOMS.map(r=>`<button class="rchip" role="listitem" type="button" style="--c:${r.c}" data-act="${r.id==="cert"?"go":"room"}" data-r="${r.id}">${esc(r.t)}</button>`).join("")}</div></section>
 <div class="how"><div><b>1 · Read</b>Every station starts with an info card.</div><div><b>2 · Practise</b>Sort, order and choose.</div><div><b>3 · Check</b>Fewer checks mean more points.</div><div><b>4 · Write</b>Two exam papers with a self-check.</div><div><b>5 · Save</b>Make your certificate.</div></div>
 ${board()}
-<p><b>Suggested route:</b> Entrance Hall first, then the four genre rooms (in any order), the Workshop Floor and the Exam Hall. Keep your Student's Book open.</p>`
-  +ROOMS.map(r=>{const sts=ST.filter(s=>s.room===r.id),dn=sts.filter(s=>S.done[s.id]).length;
-    return `<section class="room" style="--c:${r.c}"><div class="rhead">${icon(r.ic)}<div><h2>${esc(r.t)}</h2><small>${esc(r.s)}</small></div>${r.id==="cert"?"":`<span class="cnt">${dn} / ${sts.length}</span>`}</div><ul class="stops">${sts.map(s=>{const n=core().indexOf(s)+1,dn2=S.done[s.id],p=S.pts[s.id];
-      return `<li class="stop${dn2?" done":""}"><span class="num" aria-hidden="true">${s.cert?"★":dn2?"✓":n}</span><button class="card" type="button" data-go="${s.id}"><span class="tt"><span class="t">${esc(s.t)}</span><span class="s">${esc(s.s)}</span><span class="m">${s.cert?"Certificate and class code":dn2?"Finished":s.exam?"≈ 40 min · write a full text":"≈ "+Math.round(s.T/60)+" min"}</span></span><span class="sd">${dn2&&p?`<span class="stars">${starStr(p.stars||1)}</span><br>${ptsOf(p)} pts`:""}</span></button></li>`}).join("")}</ul></section>`}).join("")
-  +`<footer class="sm"><span>Your progress is saved on this device only. No data is sent anywhere.</span><button type="button" data-act="reset">Delete all progress</button></footer>`;
+<p><b>Suggested route:</b> Entrance Hall first, then the four genre rooms (in any order), the Workshop Floor and the Exam Hall. Keep your Student's Book open.</p>
+<footer class="sm"><span>Your progress is saved on this device only. No data is sent anywhere.</span><button type="button" data-act="reset">Delete all progress</button></footer>`;
   updHead();window.scrollTo(0,0)}
+function roomView(id){
+  const r=ROOMS.find(x=>x.id===id),sts=ST.filter(s=>s.room===id),dn=sts.filter(s=>S.done[s.id]).length;curSt=null;setTheme(r.c);setGuide("r_"+id,ROOMTIPS[id]||[]);
+  $("#app").innerHTML=`<button class="back" type="button" data-act="home">← Back to the library</button>${roomBanner(id)}<div class="eyebrow" style="--c:${r.c}">${esc(r.s)}<span class="tm">${dn} / ${sts.length} finished</span></div><h2>${esc(r.t)}</h2><div id="guide">${guideHtml()}</div><section class="room" style="--c:${r.c}">${stopsHtml(sts)}</section>`;
+  window.scrollTo(0,0)}
 function open(id){
-  const st=ST.find(s=>s.id===id),room=roomOf(st.room),n=core().indexOf(st)+1;curSt=id;
+  const st=ST.find(s=>s.id===id),room=roomOf(st.room),n=core().indexOf(st)+1;curSt=id;setTheme(room.c);setGuide(id,[ "Your goal here: "+st.goal].concat(ST_TIPS[id]||[],ROOMTIPS[st.room]?[ROOMTIPS[st.room][0]]:[],st.exam||st.cert?[]:["Ready? Tap “Check my answers”. Fewer checks mean more points!"]));
   let body;
   if(st.cert)body=R.cert();else if(st.exam)body=examHtml(st);
   else body=st.info+st.tasks.map(taskHtml).join("")+`<div class="row"><button class="btn" type="button" data-act="check" data-st="${id}">Check my answers</button></div><div id="res" class="result" role="status"></div>`;
-  $("#app").innerHTML=`<button class="back" type="button" data-act="home">← Back to the library</button><div class="eyebrow" style="--c:${room.c}">${esc(room.t)}${st.cert?"":st.bonus?" · Bonus":" · Station "+n+" of "+core().length}${st.cert?"":`<span class="tm" id="tm">⏱ ${fmtT(S.time[id]||0)}</span>`}</div><h2>${esc(st.t)}</h2><div class="goal">${esc(st.goal)}</div><div id="st" style="--c:${room.c}">${body}</div>`;
+  $("#app").innerHTML=`<button class="back" type="button" data-act="room" data-r="${st.room}">← Back to ${esc(room.t)}</button>${st.cert?"":roomBanner(st.room)}<div class="eyebrow" style="--c:${room.c}">${esc(room.t)}${st.cert?"":st.bonus?" · Bonus":" · Station "+n+" of "+core().length}${st.cert?"":`<span class="tm" id="tm">⏱ ${fmtT(S.time[id]||0)}</span>`}</div><h2>${esc(st.t)}</h2><div class="goal">${esc(st.goal)}</div><div id="guide">${guideHtml()}</div><div id="st" style="--c:${room.c}">${body}</div>`;
   if(st.exam)examInit(id);
   if(S.done[id]&&!st.cert&&!st.exam)showDone(st);
   window.scrollTo(0,0)}
 function nextStation(id){const w=core();const i=w.findIndex(s=>s.id===id);for(let d=1;d<=w.length;d++){const s=w[(i+d)%w.length];if(!S.done[s.id])return s.id}return null}
-function nextButtons(id){const nx=nextStation(id);return `<div class="row">${nx?`<button class="btn go" type="button" data-go="${nx}">Next station →</button>`:`<button class="btn go" type="button" data-go="cert">All done – make my certificate →</button>`}<button class="btn light" type="button" data-act="home">Back to the library</button></div>`}
+function nextButtons(id){const nx=nextStation(id);return `<div class="row">${nx?`<button class="btn go" type="button" data-go="${nx}">Next station →</button>`:`<button class="btn go" type="button" data-go="cert">All done – make my certificate →</button>`}<button class="btn light" type="button" data-act="room" data-r="${ST.find(x=>x.id===id).room}">Back to the room</button></div>`}
 function showDone(st){const r=$("#res");if(!r)return;const p=S.pts[st.id];r.className="result good";r.innerHTML=`✓ Station finished. ${p?`<span class="stars">${starStr(p.stars||1)}</span> ${ptsOf(p)} points`:""}`+nextButtons(st.id)}
 function finish(ok,msg,extra){const r=$("#res");r.className="result "+(ok?"good":"bad");r.innerHTML=msg+(extra||"");if(ok)r.scrollIntoView({block:"center",behavior:"smooth"})}
 
@@ -858,7 +1019,37 @@ function mkcert(){
   const r=$("#cres");r.className="result good";r.textContent="Your certificate is ready. Download the PDF and upload it."}
 
 /* ---------- events ---------- */
+let drag=null,ghost=null,suppress=false;
+function dndClear(){$$(".dropb,.dropa,.over").forEach(x=>x.classList.remove("dropb","dropa","over"));if(ghost){ghost.remove();ghost=null}if(drag&&drag.el)drag.el.classList.remove("dragging");document.body.classList.remove("dnd")}
+function dndTarget(x,y){if(ghost)ghost.style.display="none";const t=document.elementFromPoint(x,y);if(ghost)ghost.style.display="";return t}
+document.addEventListener("pointerdown",e=>{
+  const el=e.target.closest("[data-drag]");if(!el||(e.pointerType==="mouse"&&e.button!==0)||e.target.closest(".mv"))return;
+  if(el.dataset.drag==="ord"&&e.pointerType!=="mouse"&&!e.target.closest(".grip"))return;
+  drag={el,kind:el.dataset.drag,k:el.dataset.dk,i:+el.dataset.di,x:e.clientX,y:e.clientY,on:false,tgt:null}});
+document.addEventListener("pointermove",e=>{
+  if(!drag)return;
+  if(!drag.on){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;drag.on=true;const r=drag.el.getBoundingClientRect();drag.dx=drag.x-r.left;drag.dy=drag.y-r.top;ghost=drag.el.cloneNode(true);ghost.classList.add("ghost");ghost.style.width=r.width+"px";document.body.appendChild(ghost);drag.el.classList.add("dragging");document.body.classList.add("dnd")}
+  e.preventDefault();ghost.style.left=(e.clientX-drag.dx)+"px";ghost.style.top=(e.clientY-drag.dy)+"px";
+  if(e.clientY<90)window.scrollBy(0,-14);else if(e.clientY>innerHeight-90)window.scrollBy(0,14);
+  $$(".dropb,.dropa,.over").forEach(x=>x.classList.remove("dropb","dropa","over"));drag.tgt=null;
+  const t=dndTarget(e.clientX,e.clientY);if(!t)return;
+  if(drag.kind==="ord"){const row=t.closest(".ord");if(row&&row.dataset.dk===drag.k){const r=row.getBoundingClientRect(),before=e.clientY<r.top+r.height/2;row.classList.add(before?"dropb":"dropa");drag.tgt={pos:+row.dataset.pos,before}}}
+  else{const b=t.closest("[data-bucket],[data-pool]");if(b){const key=(b.dataset.bucket||b.dataset.pool).split("|");if(key[0]===drag.k){b.classList.add("over");drag.tgt={b:b.dataset.bucket?key[1]:null}}}}
+},{passive:false});
+function dndEnd(drop){
+  const d=drag;drag=null;if(!d)return;
+  if(d.on){suppress=true;setTimeout(()=>{suppress=false},60);
+    if(drop&&d.tgt){const k=d.k;
+      if(d.kind==="ord"){const sid=k.split("_")[0],ti=+k.split("_")[1],tk=ST.find(x=>x.id===sid).tasks[ti],o=V(k,tk.p0).slice(),item=o.splice(d.i,1)[0];let idx=d.tgt.before?d.tgt.pos:d.tgt.pos+1;if(d.i<idx)idx--;o.splice(idx,0,item);S.v[k]=o;save();dndClear();redrawTask(k);return}
+      const p=V(k,{});if(d.tgt.b)p[d.i]=d.tgt.b;else delete p[d.i];S.v[k]=p;S.v[k+".sel"]=null;save();dndClear();redrawTask(k);return}}
+  dndClear()}
+document.addEventListener("pointerup",()=>{const had=drag&&drag.on;dndEnd(true)});
+document.addEventListener("pointercancel",()=>{dndEnd(false)});
+document.addEventListener("click",e=>{if(suppress){e.stopPropagation();e.preventDefault();suppress=false}},true);
+document.addEventListener("keydown",e=>{const h=e.target.closest&&e.target.closest(".hs");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();h.dataset.room==="cert"?open("cert"):roomView(h.dataset.room)}});
 document.addEventListener("click",e=>{
+  const hs=e.target.closest(".hs");if(hs){hs.dataset.room==="cert"?open("cert"):roomView(hs.dataset.room);return}
+  const eb=e.target.closest("[data-elab]");if(eb){const box=eb.closest(".elab");box.dataset.step=eb.dataset.elab;$$("[data-elab]",box).forEach(b=>b.setAttribute("aria-pressed",b===eb));return}
   const chip=e.target.closest(".chip");
   if(chip&&chip.dataset.chip){const[k,i]=chip.dataset.chip.split("|"),p=V(k,{}),sel=V(k+".sel",null);
     if(p[i]!==undefined){delete p[i];S.v[k]=p;S.v[k+".sel"]=+i}else S.v[k+".sel"]=sel===+i?null:+i;save();redrawTask(k);return}
@@ -872,6 +1063,11 @@ document.addEventListener("click",e=>{
   if(D.task){const[id,l]=D.task.split("|");if(V(id+"_task")&&V(id+"_task")!==l&&V(id+"_text","").trim()&&!confirm("Switch the task? Your text stays, but the task and the checks will change."))return;setV(id+"_task",l);$("#st").innerHTML=examHtml(ST.find(s=>s.id===id));examInit(id);return}
   const a=D.act;if(!a)return;
   if(a==="home")return home();
+  if(a==="room")return roomView(D.r);
+  if(a==="go")return open(D.r);
+  if(a==="gnext"){G.i++;return renderGuide()}
+  if(a==="ghide"){G.open=false;return renderGuide()}
+  if(a==="gshow"){G.open=true;G.i=0;return renderGuide()}
   if(a==="reset"){if(confirm("Delete all progress and all texts on this device?")){S={done:{},v:{},stat:{},time:{},pts:{}};save();home()}return}
   if(a==="check"){const st=ST.find(s=>s.id===D.st);if(S.done[st.id]){const r=checkStation(st);showDone(st);return}
     const r=checkStation(st),z=(S.stat[st.id]=S.stat[st.id]||{checks:0});z.checks++;
