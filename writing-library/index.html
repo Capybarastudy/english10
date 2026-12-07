@@ -493,6 +493,49 @@ iq:{2:"Right genre, format and style. The text fulfils its purpose completely.",
 Object.keys(PAPERS).forEach((id,n)=>ST.push({id,room:"exam",exam:1,t:PAPERS[id].title,s:PAPERS[id].s,T:2400,
 goal:"I can plan, write and check a full Guided Writing text of about 200 words."}));
 
+/* ===== past papers archive (real tasks from the Abschlussprüfung 2020-2024) ===== */
+Object.assign(GENRE_INFO,{
+email:{label:"E-mail / message",features:"Greeting (Hi / Dear …) · say why you write · one paragraph per CP · friendly closing (Best wishes / Bye for now)",
+help:["Hi …, thanks for …","I am writing to tell you about …","To begin with, …","What is more, …","The main problem was …, but …","If you like, we could …","I'm looking forward to …","Let me know what you think.","Best wishes / Bye for now,"]},
+formal:{label:"Formal letter / e-mail",features:"Dear Sir or Madam / Dear Mr … · I am writing to … · one paragraph per CP · I look forward to hearing from you · Yours faithfully / sincerely",
+help:["I am writing to suggest / inform you …","I would like to put forward …","There are several reasons why …","In my opinion, …","I would be grateful if you could …","I am convinced that …","I look forward to hearing from you.","Yours faithfully / sincerely,"]},
+article:{label:"Article",features:"Catchy title · opening that grabs the reader · one paragraph per CP · facts, examples and your opinion · closing sentence that addresses the reader",
+help:["Have you ever wondered …?","It all started when …","As a result, …","So far, we have …","For instance, …","In my view, …","What can you do? First of all, …","Let's all do our bit!"]}});
+const P3=(id,y,term,A,B)=>{PAPERS[id]={title:y+" · "+term,s:"Real Abschlussprüfung tasks – Task A: "+GENRE_INFO[A.genre].label+" · Task B: "+GENRE_INFO[B.genre].label,A,B,bonus:1}};
+const FB="Find a suitable beginning and ending. ";
+P3("a20h","2020","Main exam",
+{genre:"review",type:"an <b>online review</b>",intro:"You have bought an electronic device that does not work the way it should.",cps:["the product and your reasons for buying it","problem(s) you had with the device","how you tried to solve the problem(s)","your advice to the reader"],extra:FB},
+{genre:"email",type:"an <b>e-mail</b>",intro:"You are starting a network of young inventors in your hometown. Write an e-mail to invite the first participants.",cps:["why networking is a great idea","the first network meeting: organisational details","the first network meeting: topics","how the network could be promoted in the future"],extra:FB});
+P3("a20n","2020","Re-sit exam",
+{genre:"article",type:"an <b>article</b>",intro:"At school, you did the project “Let's make our school greener” focusing on energy and waste. You write an article for the English corner of your school's homepage.",cps:["why the school launched the project","what workshop or activity you took part in","what results you got","what everybody could do for the environment in their private lives"],extra:FB},
+{genre:"blog",cont:1,type:"a <b>blog entry</b>",intro:"You have taken part in a “Seven-Day Digital Detox Challenge”. Now you are writing a blog entry about your experience. Your blog starts like this: “Hello everybody! Do you know what ‘Digital Detox’ means? It means simply removing all digital and smartphone devices from your life for a while, spending a screen-free time. …” Continue the blog entry.",cps:["describe your digital habits","what positive effects the detox challenge had on your life","what problems you faced","your advice to people who want to do such a challenge"],extra:"You need not copy the beginning, find a suitable ending. "});
+P3("a21h","2021","Main exam",
+{genre:"formal",type:"a <b>letter</b> to your headmaster",intro:"You want to start a democracy club at your school. In the club, students can talk about and practise their democratic ideas.",cps:["why young people should be politically active","what project(s) could be interesting at your school","how the club should be organized","how you plan on getting members"],extra:FB},
+{genre:"formal",type:"an <b>e-mail</b> to the radio channel",intro:"A radio channel wants to award a prize to extraordinary women and to portray them in a special programme. Everyone can suggest a person they admire. Be careful: do not use a woman who is mentioned elsewhere in the exam.",cps:["why your candidate is extraordinary","how you became interested in this person","what prize this person deserves","why it is important to have a role model"],extra:FB});
+P3("a21n","2021","Re-sit exam",
+{genre:"email",type:"an <b>e-mail</b> to your English-speaking friend",intro:"You are taking part in an online language course offered by an international language school. During your six-week weekend course, you write an e-mail to your English-speaking friend.",cps:["how the online sessions are organized","one problem and how it was solved","the contact with your fellow students","why you think such a language course is useful"],extra:FB},
+{genre:"application",type:"a <b>letter of application</b>",intro:"You are applying to an international programme in Australia where young people can help in an animal rescue centre.",cps:["why you would like to work with animals","what your expectations are","why you think you are qualified","what you want to know about job conditions"],extra:FB});
+P3("a22h","2022","Main exam",
+{genre:"application",type:"a <b>letter of application</b>",intro:"The Youth Conservation Corps (YCC) is an exciting summer youth programme that offers team-based, paid work experience in US national parks: fire prevention, computer-based monitoring, protecting species, visitor education and many more. You can stay with a family or in a hotel room close to the park. You have decided to apply.",cps:["your reason(s) for applying for the program","what kind of project you are interested in and why","your skills and work experience so far","reasons for your choice of accommodation"],extra:FB},
+{genre:"blog",cont:1,type:"a <b>blog entry</b>",intro:"You and your best friend are backpacking in the USA and you started a blog for your friends and family at home. Write about your latest three-day hiking tour in a national park. Your blog starts like this: “Hey guys, here's a little catch-up about what happened to us lately. Let's start at the beginning…”",cps:["explain why you went on the hiking tour","describe where you stayed overnight","write about a thrilling moment","give advice to future travelers"],extra:"You need not copy the beginning of the story. Find a suitable ending. "});
+P3("a22n","2022","Re-sit exam",
+{genre:"email",cont:2,type:"a <b>message</b> to your project group",intro:"Your school's drama club and film group want to cooperate on an online project: a short science fiction film. Your message starts like this: “Dear project group, Here are my ideas. The mission I am thinking of consists of five people. They are getting prepared for their journey to Planet XYZ …” It ends: “I hope you'll find my ideas useful. You can always reach me in class 10 SR. See you soon!”",cps:["preparation for the mission","form of life found on the planet","a dangerous moment","return to Earth"],extra:"You need not copy the beginning and the ending. "},
+{genre:"email",type:"an <b>e-mail</b> to Patti",intro:"NASA challenges students to design robots for a mission on the Moon. The winner can decide what project on Earth NASA will fund for one year. Your American friend Patti would like to take part in this design contest. She has asked you to join her team.",cps:["say why you would like to take part","present some ideas for a robot","write about possible difficulties","explain what project on Earth you would like to support"],extra:FB});
+P3("a23h","2023","Main exam",
+{genre:"application",type:"a <b>letter of application</b>",intro:"A concert hall in your town is looking for a new member for the lighting team. You fancy an apprenticeship in this field.",cps:["your reason(s) why this is your dream job","your general work experience so far","qualities you have that may be useful for this job","details of the apprenticeship you would like to know more about"],extra:""},
+{genre:"article",type:"an <b>article</b> for the group's website",intro:"You are part of a project group in your town that focuses on saving energy.",cps:["explain how the group was founded","describe what your group has achieved so far","suggest what your town can do to save energy","write how readers can support your group"],extra:""});
+P3("a23n","2023","Re-sit exam",
+{genre:"complaint",type:"a <b>letter of complaint</b>",intro:"You and your friends went on a trip after the final exams. The youth hostel you stayed in, however, did not meet your expectations.",cps:["the purpose of your stay","what you disliked about the hostel","how the staff reacted","what the hostel management should do now"],extra:""},
+{genre:"email",type:"an <b>e-mail</b> to your future roommates",intro:"You are interested in renting a room in a shared flat.",cps:["say why you are looking for a new home","ask about financial details","describe your personality","explain how living together could work"],extra:""});
+P3("a24h","2024","Main exam",
+{genre:"application",type:"a <b>letter of application</b>",intro:"A Welsh town is looking for a twin town in Germany. You present your city or (nearby) town.",cps:["advantages of town twinning in general","historical features of your city, town or area","local cultural events that might be interesting","your plan(s) to bring people of the two places together"],extra:""},
+{genre:"blog",type:"a <b>blog entry</b>",intro:"Recently, the Heart of Wales Line Trail was officially opened. It allows people to hike along one of the most beautiful railway lines in Britain. During your two weeks' holiday, you are walking the trail. Now you are sharing your experiences.",cps:["your reasons for doing this trail","preparations you made for this trip","impressions of your first day in Wales","your plans for the coming days of walking"],extra:""});
+P3("a24n","2024","Re-sit exam",
+{genre:"application",type:"a <b>letter of application</b> for an internship in a library",intro:"You want to gain some work experience after your exams.",cps:["why you are interested in books","skills you have that might be useful for this job","what you hope to learn during the internship","working conditions you want to know more about"],extra:""},
+{genre:"blog",type:"a <b>blog article</b>",intro:"You write a blog about knowledge and traditions that are passed on from generation to generation.",cps:["kinds of knowledge from older generations that are worth saving","what you would like to ask someone from an older generation","the internet as a chance to keep traditions alive","what older generations can learn from the young"],extra:""});
+ROOMS.push({id:"arch",t:"Past Papers Archive",s:"Real Guided Writing tasks 2020–2024 (bonus)",c:"#7a5a2e",ic:"book"});
+["a20h","a20n","a21h","a21n","a22h","a22n","a23h","a23n","a24h","a24n"].forEach(id=>ST.push({id,room:"arch",exam:1,bonus:1,t:PAPERS[id].title,s:PAPERS[id].s,T:2400,goal:"I can write a real exam task under exam conditions and check my own text."}));
+
 /* ===== engine ===== */
 "use strict";
 const KEY="cs-english10-writing-library-v1";
@@ -520,7 +563,7 @@ ST.forEach(st=>(st.tasks||[]).forEach((t,ti)=>{
   if(t.k==="sort")t.ord=perm(t.c.length,t.key+"c");
   if(t.k==="order")t.p0=perm(t.items.length,t.key+"o",true);
 }));
-const work=()=>ST.filter(s=>!s.cert);
+const work=()=>ST.filter(s=>!s.cert),core=()=>work().filter(s=>!s.bonus);
 const roomOf=id=>ROOMS.find(r=>r.id===id);
 
 /* ---------- icons and hero ---------- */
@@ -540,10 +583,10 @@ function heroSvg(){
 
 /* ---------- points, ranks ---------- */
 const RANKS=[[0,"Visitor","🔑"],[900,"Library member","📇"],[1800,"Bookworm","📖"],[2800,"Researcher","🔍"],[3800,"Author","✒️"],[4800,"Bestselling author","🏆"]];
-const MAXP=work().filter(s=>!s.exam).length*250+work().filter(s=>s.exam).length*500;
+const MAXP=core().filter(s=>!s.exam).length*250+core().filter(s=>s.exam).length*500;
 const ptsOf=p=>p?(p.base||0)+(p.speed||0)+(p.bonus||0):0;
 const totalPts=()=>work().reduce((a,s)=>a+(S.done[s.id]?ptsOf(S.pts[s.id]):0),0);
-const doneCount=()=>work().filter(s=>S.done[s.id]).length;
+const doneCount=()=>core().filter(s=>S.done[s.id]).length;
 const totalTime=()=>work().reduce((a,s)=>a+(S.time[s.id]||0),0);
 const starTotal=()=>work().reduce((a,s)=>a+((S.pts[s.id]||{}).stars||0),0);
 const rankIdx=p=>{let r=0;RANKS.forEach((x,i)=>{if(p>=x[0])r=i});return r};
@@ -555,8 +598,8 @@ function award(st){
   S.pts[st.id]=p;S.done[st.id]=1;save();
   return `<br><b>+${ptsOf(p)} points</b> <span class="stars">${starStr(p.stars)}</span><small>Accuracy ${p.base} (${c} check${c>1?"s":""}) · speed bonus ${p.speed} (${fmtT(tm)})</small>`}
 function board(){const p=totalPts(),ri=rankIdx(p),r=RANKS[ri],nx=RANKS[ri+1],pct=nx?Math.round((p-r[0])/(nx[0]-r[0])*100):100;
-  return `<div class="board"><div class="rk" aria-hidden="true">${r[2]}</div><div class="bd"><div class="rn">${r[1]} · ${p} points</div><div class="nb" role="img" aria-label="Progress to the next rank"><i style="width:${pct}%"></i></div><div class="pts">${nx?(nx[0]-p)+" points to the next rank: "+nx[1]:"Top rank reached – well done!"} · ${doneCount()} of ${work().length} stations finished</div></div></div>`}
-function updHead(){const n=doneCount(),N=work().length;$("#pt").textContent=n+" / "+N;$("#sp").textContent=totalPts()+" pts";$("#pb").style.width=Math.round(n/N*100)+"%"}
+  return `<div class="board"><div class="rk" aria-hidden="true">${r[2]}</div><div class="bd"><div class="rn">${r[1]} · ${p} points</div><div class="nb" role="img" aria-label="Progress to the next rank"><i style="width:${pct}%"></i></div><div class="pts">${nx?(nx[0]-p)+" points to the next rank: "+nx[1]:"Top rank reached – well done!"} · ${doneCount()} of ${core().length} stations finished</div></div></div>`}
+function updHead(){const n=doneCount(),N=core().length;$("#pt").textContent=n+" / "+N;$("#sp").textContent=totalPts()+" pts";$("#pb").style.width=Math.round(n/N*100)+"%"}
 
 /* ---------- time on task ---------- */
 let curSt=null;
@@ -603,20 +646,20 @@ function home(){
 ${board()}
 <p><b>Suggested route:</b> Entrance Hall first, then the four genre rooms (in any order), the Workshop Floor and the Exam Hall. Keep your Student's Book open.</p>`
   +ROOMS.map(r=>{const sts=ST.filter(s=>s.room===r.id),dn=sts.filter(s=>S.done[s.id]).length;
-    return `<section class="room" style="--c:${r.c}"><div class="rhead">${icon(r.ic)}<div><h2>${esc(r.t)}</h2><small>${esc(r.s)}</small></div>${r.id==="cert"?"":`<span class="cnt">${dn} / ${sts.length}</span>`}</div><ul class="stops">${sts.map(s=>{const n=work().indexOf(s)+1,dn2=S.done[s.id],p=S.pts[s.id];
+    return `<section class="room" style="--c:${r.c}"><div class="rhead">${icon(r.ic)}<div><h2>${esc(r.t)}</h2><small>${esc(r.s)}</small></div>${r.id==="cert"?"":`<span class="cnt">${dn} / ${sts.length}</span>`}</div><ul class="stops">${sts.map(s=>{const n=core().indexOf(s)+1,dn2=S.done[s.id],p=S.pts[s.id];
       return `<li class="stop${dn2?" done":""}"><span class="num" aria-hidden="true">${s.cert?"★":dn2?"✓":n}</span><button class="card" type="button" data-go="${s.id}"><span class="tt"><span class="t">${esc(s.t)}</span><span class="s">${esc(s.s)}</span><span class="m">${s.cert?"Certificate and class code":dn2?"Finished":s.exam?"≈ 40 min · write a full text":"≈ "+Math.round(s.T/60)+" min"}</span></span><span class="sd">${dn2&&p?`<span class="stars">${starStr(p.stars||1)}</span><br>${ptsOf(p)} pts`:""}</span></button></li>`}).join("")}</ul></section>`}).join("")
   +`<footer class="sm"><span>Your progress is saved on this device only. No data is sent anywhere.</span><button type="button" data-act="reset">Delete all progress</button></footer>`;
   updHead();window.scrollTo(0,0)}
 function open(id){
-  const st=ST.find(s=>s.id===id),room=roomOf(st.room),n=work().indexOf(st)+1;curSt=id;
+  const st=ST.find(s=>s.id===id),room=roomOf(st.room),n=core().indexOf(st)+1;curSt=id;
   let body;
   if(st.cert)body=R.cert();else if(st.exam)body=examHtml(st);
   else body=st.info+st.tasks.map(taskHtml).join("")+`<div class="row"><button class="btn" type="button" data-act="check" data-st="${id}">Check my answers</button></div><div id="res" class="result" role="status"></div>`;
-  $("#app").innerHTML=`<button class="back" type="button" data-act="home">← Back to the library</button><div class="eyebrow" style="--c:${room.c}">${esc(room.t)}${st.cert?"":" · Station "+n+" of "+work().length}${st.cert?"":`<span class="tm" id="tm">⏱ ${fmtT(S.time[id]||0)}</span>`}</div><h2>${esc(st.t)}</h2><div class="goal">${esc(st.goal)}</div><div id="st" style="--c:${room.c}">${body}</div>`;
+  $("#app").innerHTML=`<button class="back" type="button" data-act="home">← Back to the library</button><div class="eyebrow" style="--c:${room.c}">${esc(room.t)}${st.cert?"":st.bonus?" · Bonus":" · Station "+n+" of "+core().length}${st.cert?"":`<span class="tm" id="tm">⏱ ${fmtT(S.time[id]||0)}</span>`}</div><h2>${esc(st.t)}</h2><div class="goal">${esc(st.goal)}</div><div id="st" style="--c:${room.c}">${body}</div>`;
   if(st.exam)examInit(id);
   if(S.done[id]&&!st.cert&&!st.exam)showDone(st);
   window.scrollTo(0,0)}
-function nextStation(id){const w=work();const i=w.findIndex(s=>s.id===id);for(let d=1;d<=w.length;d++){const s=w[(i+d)%w.length];if(!S.done[s.id])return s.id}return null}
+function nextStation(id){const w=core();const i=w.findIndex(s=>s.id===id);for(let d=1;d<=w.length;d++){const s=w[(i+d)%w.length];if(!S.done[s.id])return s.id}return null}
 function nextButtons(id){const nx=nextStation(id);return `<div class="row">${nx?`<button class="btn go" type="button" data-go="${nx}">Next station →</button>`:`<button class="btn go" type="button" data-go="cert">All done – make my certificate →</button>`}<button class="btn light" type="button" data-act="home">Back to the library</button></div>`}
 function showDone(st){const r=$("#res");if(!r)return;const p=S.pts[st.id];r.className="result good";r.innerHTML=`✓ Station finished. ${p?`<span class="stars">${starStr(p.stars||1)}</span> ${ptsOf(p)} points`:""}`+nextButtons(st.id)}
 function finish(ok,msg,extra){const r=$("#res");r.className="result "+(ok?"good":"bad");r.innerHTML=msg+(extra||"");if(ok)r.scrollIntoView({block:"center",behavior:"smooth"})}
@@ -664,10 +707,12 @@ const STRUCT=[
 ["comparative / superlative",/\b(\w{3,}er than|more \w+ than|less \w+ than|the (most|least|best|worst) \w+|the \w{3,}est\b)/i]];
 const WEAK=/\b(nice|good|great|thing|things|very|really|bad|big|lot of|lots of)\b/gi;
 function sentences(t){return t.split(/(?<=[.!?])\s+/).filter(s=>wordsOf(s).length>0)}
-function genreCheck(g,text){
+function genreCheck(g,text,T){T=T||{};const c=T.cont||0;
   const t=text.trim(),lines=t.split(/\n/).map(x=>x.trim()).filter(Boolean),first=lines[0]||"";
-  if(g==="application"||g==="complaint"){const a=/^(subject:.*\n)?\s*dear\b/i.test(t)||/^dear\b/i.test(first),b=/yours\s+(faithfully|sincerely)/i.test(t);return{ok:a&&b,d:(a?"✓":"✗")+" greeting (Dear …)   "+(b?"✓":"✗")+" Yours faithfully / sincerely"}}
-  if(g==="blog"){const a=/\b(hi|hello|hey|welcome|dear readers|good morning|good evening)\b/i.test(t.slice(0,160)),b=/(see you|stay tuned|comment|until next time|speak soon|bye|more soon|write soon|talk soon|take care|catch you|next post|next time)/i.test(t.slice(-260));return{ok:a&&b,d:(a?"✓":"✗")+" greeting to the readers (Hi everyone …)   "+(b?"✓":"✗")+" sign-off (See you soon! / comments)"}}
+  if(g==="application"||g==="complaint"||g==="formal"){const a=c>0||/^(subject:.*\n)?\s*dear\b/i.test(t)||/^dear\b/i.test(first),b=c>1||/yours\s+(faithfully|sincerely)/i.test(t);return{ok:a&&b,d:(a?"✓":"✗")+" greeting (Dear …)   "+(b?"✓":"✗")+" Yours faithfully / sincerely"}}
+  if(g==="blog"){const a=c>0||/\b(hi|hello|hey|welcome|dear readers|good morning|good evening)\b/i.test(t.slice(0,160)),b=/(see you|stay tuned|comment|until next time|speak soon|bye|more soon|write soon|talk soon|take care|catch you|next post|next time)/i.test(t.slice(-260));return{ok:a&&b,d:(a?"✓":"✗")+" greeting to the readers (Hi everyone …)   "+(b?"✓":"✗")+" sign-off (See you soon! / comments)"}}
+  if(g==="email"){const a=c>0||/^(subject:.*\n)?\s*(hi|hello|hey|dear|good morning)\b/i.test(t),b=c>1||/(best wishes|bye|see you|regards|cheers|love|yours|take care|speak soon|looking forward|write soon|all the best)/i.test(t.slice(-200));return{ok:a&&b,d:(a?"✓":"✗")+" greeting (Hi … / Dear …)   "+(b?"✓":"✗")+" friendly closing (Best wishes / See you soon)"}}
+  if(g==="article"){const title=first&&wordsOf(first).length<=12&&!/[.]$/.test(first)&&lines.length>1,end=/\b(let's|let us|together|everyone|everybody|we can|you can|join|support|our)\b/i.test(t.slice(-300));return{ok:title&&end,d:(title?"✓":"✗")+" title line   "+(end?"✓":"✗")+" closing that addresses the reader"}}
   const title=first&&wordsOf(first).length<=12&&!/[.]$/.test(first)&&lines.length>1,adv=/(advise|recommend|suggest|my tip|if you (are|'re|want|plan|need))/i.test(t);
   return{ok:title&&adv,d:(title?"✓":"✗")+" title line   "+(adv?"✓":"✗")+" advice / recommendation to the reader"}}
 function lifted(text,T){
@@ -679,7 +724,7 @@ function analyse(id){
   const T=paperTask(id),text=V(id+"_text",""),w=wordsOf(text).length,sh=sheetState(id),L1=[];
   if(!T)return{list:[],n:0};
   const blocks=text.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),body=blocks.filter(b=>wordsOf(b).length>=8).length;
-  const lk=linkers(text),st=STRUCT.filter(s=>s[1].test(text)).map(s=>s[0]),weak=(text.match(WEAK)||[]).length,sents=sentences(text).filter(s=>wordsOf(s).length>=15).length,gc=genreCheck(T.genre,text),lf=lifted(text,T);
+  const lk=linkers(text),st=STRUCT.filter(s=>s[1].test(text)).map(s=>s[0]),weak=(text.match(WEAK)||[]).length,sents=sentences(text).filter(s=>wordsOf(s).length>=15).length,gc=genreCheck(T.genre,text,T),lf=lifted(text,T);
   const add=(ok,t,d)=>L1.push({ok,t,d});
   add(w>=180,"Length: about 200 words",w+" words"+(w<150?" – below 150 words caps Coherence, Grammar and Vocabulary":""));
   add(body>=4,"Four paragraphs (one per content point)",body+" paragraph"+(body===1?"":"s")+" found – leave an empty line between paragraphs");
@@ -696,7 +741,7 @@ function scanHtml(id){const a=analyse(id);return `<ul class="scan">`+a.list.map(
 function optSel(id,key,opts,ph){return `<select data-sel="${id}_${key}" aria-label="${esc(ph)}"><option value="">Choose …</option>${opts.map(o=>`<option value="${o[0]}"${String(V(id+"_"+key,""))===String(o[0])?" selected":""}>${esc(o[1])}</option>`).join("")}</select>`}
 function examHtml(st){
   const id=st.id,P=PAPERS[id],sel=V(id+"_task",null);
-  let h=`<div class="lcard"><h3>How this works</h3><p>This is a real exam situation. Read <b>both</b> tasks, choose <b>one</b>, plan, write about 200 words and check your text like an examiner. You may finish with at least 150 words. Points for this paper: <b>300</b> for finishing + <b>20 for every goal</b> the scanner finds (max. 500).</p></div>
+  let h=`<div class="lcard"><h3>How this works</h3><p>This is a real exam situation. Read <b>both</b> tasks, choose <b>one</b>, plan, write about 200 words and check your text like an examiner. You may finish with at least 150 words. Points for this paper: <b>${st.bonus?200:300}</b> for finishing + <b>${st.bonus?15:20} for every goal</b> the scanner finds (max. ${st.bonus?350:500}).</p></div>
 <div class="choose">${["A","B"].map(l=>{const T=P[l];return `<button type="button" class="opt" aria-pressed="${sel===l}" data-task="${id}|${l}"><b>Task ${l} · ${esc(GENRE_INFO[T.genre].label)}</b>${esc(T.intro)}</button>`}).join("")}</div>`;
   if(!sel)return h+`<p class="inst" style="margin-top:10px">Tap a task to choose it.</p>`;
   const T=P[sel],G=GENRE_INFO[T.genre];
@@ -729,7 +774,7 @@ function finishExam(id){
   if(!V(id+"_proof"))return bad("Tick the box: read your text again and check it.");
   const a=analyse(id),z=(S.stat[id]=S.stat[id]||{checks:0});z.checks++;
   let extra=`<small>Scanner goals met: ${a.n} of 10</small>`;
-  if(!S.done[id]){const p={base:300,speed:0,bonus:20*a.n,stars:a.n>=9?3:a.n>=6?2:1,words:w,est:sh.total};S.pts[id]=p;S.done[id]=1;save();extra=`<br><b>+${ptsOf(p)} points</b> <span class="stars">${starStr(p.stars)}</span><small>300 for finishing + ${20*a.n} for ${a.n} scanner goals</small>`}
+  if(!S.done[id]){const gp=st.bonus?15:20,p={base:st.bonus?200:300,speed:0,bonus:gp*a.n,stars:a.n>=9?3:a.n>=6?2:1,words:w,est:sh.total};S.pts[id]=p;S.done[id]=1;save();extra=`<br><b>+${ptsOf(p)} points</b> <span class="stars">${starStr(p.stars)}</span><small>${p.base} for finishing + ${gp*a.n} for ${a.n} scanner goals</small>`}
   finish(true,"✓ Paper finished. Your own estimate: "+sh.total+" / 30.",extra+nextButtons(id));updHead()}
 
 /* ---------- certificate ---------- */
@@ -760,7 +805,7 @@ function drawCert(){
   x.fillStyle="#2a2118";x.font="700 30px "+F;x.fillText("NAME",90,430);x.fillText("CLASS",900,430);x.fillText("DATE",1310,430);
   x.font="54px "+F;x.fillText(name.slice(0,26),90,495);x.fillText(cl.slice(0,8)||"–",900,495);x.font="44px "+F;x.fillText(ds,1310,492);
   x.fillStyle="#e0d3b8";x.fillRect(90,515,1474,3);
-  const n=doneCount(),tot=work().length,pts=totalPts(),ri=rankIdx(pts);
+  const n=doneCount(),tot=core().length,pts=totalPts(),ri=rankIdx(pts);
   x.fillStyle="#2a2118";x.font="700 40px "+F;x.fillText("Stations finished: "+n+" of "+tot,90,610);
   x.fillStyle="#efe6cf";x.fillRect(90,635,1474,34);x.fillStyle="#c9993f";x.fillRect(90,635,1474*n/tot,34);
   const box=(bx,bw,label,val)=>{x.fillStyle="#f4ecd9";x.fillRect(bx,710,bw,130);x.fillStyle="#6b5d4d";x.font="700 26px "+F;x.fillText(label,bx+24,752);x.fillStyle="#1f2b46";x.font="700 54px "+F;x.fillText(val,bx+24,818)};
@@ -848,7 +893,7 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("input",e=>{
   const t=e.target;
-  if(t.dataset&&t.dataset.text){setV(t.dataset.text,t.value);const m=t.dataset.text.match(/^(x\d)_text$/);if(m){updWc(m[1]);updScore(m[1])}}
+  if(t.dataset&&t.dataset.text){setV(t.dataset.text,t.value);const m=t.dataset.text.match(/^(\w+)_text$/);if(m&&PAPERS[m[1]]){updWc(m[1]);updScore(m[1])}}
 });
 
 /* ---------- start ---------- */

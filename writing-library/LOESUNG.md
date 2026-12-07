@@ -4,7 +4,7 @@ Lernpfad zum **Guided Writing** (Teil III der Abschlussprüfung, Realschule Baye
 
 ## Überblick
 
-- 7 Räume, 18 Übungsstationen + 2 Prüfungsbögen (Exam Paper 1 und 2) + Zertifikat. Gesamtdauer ca. 4–6 Stunden.
+- 8 Räume, 18 Übungsstationen + 2 selbst erstellte Prüfungsbögen (Exam Paper 1 und 2) + Zertifikat. Zusätzlich das **Past Papers Archive** (Bonus, zählt nicht zum Fortschrittsbalken): die 20 echten Guided-Writing-Aufgaben der Abschlussprüfungen 2020–2024 (Haupt- und Nachtermin), je mit Task-Wahl, Scanner und Self-Check; Punkte 200 + 15 je Scanner-Ziel (max. 350). Gesamtdauer ca. 4–6 Stunden.
 - Alles auf Englisch (Schülerseite), Texte werden in der Seite geschrieben und bleiben auf dem Gerät (localStorage).
 - Punkte: Übungsstationen 200/150/100/50 je nach Anzahl der Prüfungen („Check“) + bis zu 50 Tempo-Bonus; max. 250. Prüfungsbögen: 300 fürs Beenden + 20 je erreichtem Scanner-Ziel (max. 500). Rang-Stufen: Visitor, Library member (900), Bookworm (1800), Researcher (2800), Author (3800), Bestselling author (4800).
 - Kein „Show answers“. Die Reihenfolge der Antwortoptionen wird pro Aufgabe fest gemischt.
@@ -355,6 +355,166 @@ Lösung: (1) **To begin with**, (2) **Furthermore**, (3) **Although**, (4) **How
 - what went wrong
 - what you did about it on the day
 - what you expect the company to do now
+
+#### 2020 · Main exam
+
+**Task A (an <b>online review</b>):** You have bought an electronic device that does not work the way it should.
+
+- the product and your reasons for buying it
+- problem(s) you had with the device
+- how you tried to solve the problem(s)
+- your advice to the reader
+
+**Task B (an <b>e-mail</b>):** You are starting a network of young inventors in your hometown. Write an e-mail to invite the first participants.
+
+- why networking is a great idea
+- the first network meeting: organisational details
+- the first network meeting: topics
+- how the network could be promoted in the future
+
+#### 2020 · Re-sit exam
+
+**Task A (an <b>article</b>):** At school, you did the project “Let's make our school greener” focusing on energy and waste. You write an article for the English corner of your school's homepage.
+
+- why the school launched the project
+- what workshop or activity you took part in
+- what results you got
+- what everybody could do for the environment in their private lives
+
+**Task B (a <b>blog entry</b>):** You have taken part in a “Seven-Day Digital Detox Challenge”. Now you are writing a blog entry about your experience. Your blog starts like this: “Hello everybody! Do you know what ‘Digital Detox’ means? It means simply removing all digital and smartphone devices from your life for a while, spending a screen-free time. …” Continue the blog entry.
+
+- describe your digital habits
+- what positive effects the detox challenge had on your life
+- what problems you faced
+- your advice to people who want to do such a challenge
+
+#### 2021 · Main exam
+
+**Task A (a <b>letter</b> to your headmaster):** You want to start a democracy club at your school. In the club, students can talk about and practise their democratic ideas.
+
+- why young people should be politically active
+- what project(s) could be interesting at your school
+- how the club should be organized
+- how you plan on getting members
+
+**Task B (an <b>e-mail</b> to the radio channel):** A radio channel wants to award a prize to extraordinary women and to portray them in a special programme. Everyone can suggest a person they admire. Be careful: do not use a woman who is mentioned elsewhere in the exam.
+
+- why your candidate is extraordinary
+- how you became interested in this person
+- what prize this person deserves
+- why it is important to have a role model
+
+#### 2021 · Re-sit exam
+
+**Task A (an <b>e-mail</b> to your English-speaking friend):** You are taking part in an online language course offered by an international language school. During your six-week weekend course, you write an e-mail to your English-speaking friend.
+
+- how the online sessions are organized
+- one problem and how it was solved
+- the contact with your fellow students
+- why you think such a language course is useful
+
+**Task B (a <b>letter of application</b>):** You are applying to an international programme in Australia where young people can help in an animal rescue centre.
+
+- why you would like to work with animals
+- what your expectations are
+- why you think you are qualified
+- what you want to know about job conditions
+
+#### 2022 · Main exam
+
+**Task A (a <b>letter of application</b>):** The Youth Conservation Corps (YCC) is an exciting summer youth programme that offers team-based, paid work experience in US national parks: fire prevention, computer-based monitoring, protecting species, visitor education and many more. You can stay with a family or in a hotel room close to the park. You have decided to apply.
+
+- your reason(s) for applying for the program
+- what kind of project you are interested in and why
+- your skills and work experience so far
+- reasons for your choice of accommodation
+
+**Task B (a <b>blog entry</b>):** You and your best friend are backpacking in the USA and you started a blog for your friends and family at home. Write about your latest three-day hiking tour in a national park. Your blog starts like this: “Hey guys, here's a little catch-up about what happened to us lately. Let's start at the beginning…”
+
+- explain why you went on the hiking tour
+- describe where you stayed overnight
+- write about a thrilling moment
+- give advice to future travelers
+
+#### 2022 · Re-sit exam
+
+**Task A (a <b>message</b> to your project group):** Your school's drama club and film group want to cooperate on an online project: a short science fiction film. Your message starts like this: “Dear project group, Here are my ideas. The mission I am thinking of consists of five people. They are getting prepared for their journey to Planet XYZ …” It ends: “I hope you'll find my ideas useful. You can always reach me in class 10 SR. See you soon!”
+
+- preparation for the mission
+- form of life found on the planet
+- a dangerous moment
+- return to Earth
+
+**Task B (an <b>e-mail</b> to Patti):** NASA challenges students to design robots for a mission on the Moon. The winner can decide what project on Earth NASA will fund for one year. Your American friend Patti would like to take part in this design contest. She has asked you to join her team.
+
+- say why you would like to take part
+- present some ideas for a robot
+- write about possible difficulties
+- explain what project on Earth you would like to support
+
+#### 2023 · Main exam
+
+**Task A (a <b>letter of application</b>):** A concert hall in your town is looking for a new member for the lighting team. You fancy an apprenticeship in this field.
+
+- your reason(s) why this is your dream job
+- your general work experience so far
+- qualities you have that may be useful for this job
+- details of the apprenticeship you would like to know more about
+
+**Task B (an <b>article</b> for the group's website):** You are part of a project group in your town that focuses on saving energy.
+
+- explain how the group was founded
+- describe what your group has achieved so far
+- suggest what your town can do to save energy
+- write how readers can support your group
+
+#### 2023 · Re-sit exam
+
+**Task A (a <b>letter of complaint</b>):** You and your friends went on a trip after the final exams. The youth hostel you stayed in, however, did not meet your expectations.
+
+- the purpose of your stay
+- what you disliked about the hostel
+- how the staff reacted
+- what the hostel management should do now
+
+**Task B (an <b>e-mail</b> to your future roommates):** You are interested in renting a room in a shared flat.
+
+- say why you are looking for a new home
+- ask about financial details
+- describe your personality
+- explain how living together could work
+
+#### 2024 · Main exam
+
+**Task A (a <b>letter of application</b>):** A Welsh town is looking for a twin town in Germany. You present your city or (nearby) town.
+
+- advantages of town twinning in general
+- historical features of your city, town or area
+- local cultural events that might be interesting
+- your plan(s) to bring people of the two places together
+
+**Task B (a <b>blog entry</b>):** Recently, the Heart of Wales Line Trail was officially opened. It allows people to hike along one of the most beautiful railway lines in Britain. During your two weeks' holiday, you are walking the trail. Now you are sharing your experiences.
+
+- your reasons for doing this trail
+- preparations you made for this trip
+- impressions of your first day in Wales
+- your plans for the coming days of walking
+
+#### 2024 · Re-sit exam
+
+**Task A (a <b>letter of application</b> for an internship in a library):** You want to gain some work experience after your exams.
+
+- why you are interested in books
+- skills you have that might be useful for this job
+- what you hope to learn during the internship
+- working conditions you want to know more about
+
+**Task B (a <b>blog article</b>):** You write a blog about knowledge and traditions that are passed on from generation to generation.
+
+- kinds of knowledge from older generations that are worth saving
+- what you would like to ask someone from an older generation
+- the internet as a chance to keep traditions alive
+- what older generations can learn from the young
 
 ## Einsatzvorschlag
 
