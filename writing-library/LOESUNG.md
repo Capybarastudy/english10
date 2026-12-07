@@ -530,8 +530,13 @@ Lösung: (1) **To begin with**, (2) **Furthermore**, (3) **Although**, (4) **How
 - Antworten stehen lesbar im Quelltext (nicht verschlüsselt). Bei Bedarf können sie später verschleiert werden.
 - Fortschritt wird nur im Browser gespeichert; „Delete all progress“ am Seitenende setzt zurück.
 
-## Neu in Version 3
+## Neu in Version 4: eigenes Layout pro Raum
 
-- **Ms Page** ist jetzt ein detailliertes, schattiertes Porträt (Brille mit Kette, Haarknoten, Cardigan, Buch, winkende Hand). Beim Erscheinen eines Tipps bewegt sie den Mund und blinzelt.
-- **Zertifikat** enthält jetzt zusätzlich die „Top 10 tips and tricks“ für das Guided Writing.
-- **Tips sheets (PDF):** Top-10-Seite plus je eine Seite pro Textsorte (Application, Review, Blog, Complaint, E-mail, Article) mit Struktur, Phrasen, Do/Don't und Pro-Tipp. Download im Library Card Desk (alle oder einzeln) und in den vier Genre-Räumen (nur diese Textsorte). Die PDFs bestehen pro Seite aus einem Bild, ohne eingebettete Schriften.
+- **Entrance Hall:** Marmorhalle mit Säulen, Kronleuchter und rotem Teppich; die Stationen sind Messing-Schilder auf dem Teppich.
+- **Application Room:** Pinnwand aus Kork mit angepinnten Stellenanzeigen („WANTED“).
+- **Review Room:** Sieht aus wie eine Bewertungsseite (Browserleiste, Menü, Sterne-Hero, Rezensionsliste mit „Read review“). Auch die Stationsseiten stecken im Browserfenster.
+- **Blog Room:** Internet-Blog „Words & Wanderlust“ mit Kopfzeile, Beiträgen mit Datum, Autorenbox (Ms Page) und Tags. Die Stationsseiten sind Blogbeiträge.
+- **Complaints Desk:** Schreibtisch mit Monitor und Mail-Programm (Stationen = E-Mails im Posteingang), Tastatur, Tasse, Lampe. Die drei **Schubladen** enthalten Tipps (Phrasen, Ton, Checkliste). Stationsseiten sind ein „New message“-Fenster.
+- **Workshop Floor:** Werkzeugwand (Lochplatte) mit Werkzeugen an Haken.
+- **Exam Hall:** Klassenzimmer mit Tafel („Silence, please!“), Wanduhr und Prüfungstischen.
+- **Past Papers Archive:** Aktenschrank mit beschrifteten Schubladen pro Jahr und Termin.
