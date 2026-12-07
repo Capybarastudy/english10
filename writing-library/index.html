@@ -257,6 +257,40 @@ button.brand{background:none;border:0;color:#fff;cursor:pointer;padding:0;font:i
 body.dnd{cursor:grabbing}
 .dh{font-size:14px;color:var(--muted);margin:0 0 6px}
 @media(max-width:560px){.gav{width:70px}.bubble p{font-size:16px}}
+/* ===== v3 visuals ===== */
+.viz{margin:14px 0;padding:14px 16px;background:#fffdf6;border:2px solid var(--line);border-radius:14px}
+.viz figcaption{font-weight:800;color:var(--bg2);margin-bottom:8px}
+.viz .vc{font-size:14px;color:var(--muted);margin:8px 0 0}
+.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.fs{flex:1 1 120px;background:var(--fc);color:#fff;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.fs b{font-size:22px}.fs span{font-weight:800}.fs small{font-size:13px;opacity:.92}
+.fa{align-self:center;font-size:26px;color:var(--muted);font-style:normal}
+.dwrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.don{width:170px;flex:none}
+.dleg{list-style:none;margin:0;padding:0;flex:1;min-width:200px}.dleg li{border-left:10px solid var(--k);padding:5px 10px;margin:5px 0;background:#fff;border-radius:6px;display:flex;justify-content:space-between}
+.stair{width:100%;height:auto;max-width:560px}
+.gauge{display:flex;border-radius:12px;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.gb{width:var(--w);background:var(--k);color:#fff;padding:10px 6px;text-align:center;font-size:13px}.gb b{display:block;font-size:16px}
+.mock{border:2px solid #cfc5ae;border-radius:10px;background:#fff;max-width:560px;overflow:hidden}
+.mbar{background:#e9e1cc;padding:6px 10px;display:flex;align-items:center;gap:5px;font-size:13px;color:#6b5d4d}.mbar i{width:10px;height:10px;border-radius:50%;background:#c9bda0}.mbar span{margin-left:8px;font-weight:700}
+.mbody{padding:12px 14px}
+.mock.letter .mbody{background:#fffef8}
+.mock .mg{margin:4px 0;font-weight:700;max-width:none}.mock .mo{margin:6px 0;padding:3px 8px;background:#fff3c4;border-radius:6px;font-size:15px;max-width:none}
+.mb{border-left:8px solid var(--bc);background:color-mix(in srgb,var(--bc) 9%,#fff);border-radius:6px;padding:6px 10px;margin:7px 0}
+.mb b{display:block;color:var(--bc);font-size:14px}.mb span{display:block;height:6px;background:#ddd4bf;border-radius:3px;margin-top:5px}.mb span.s{width:60%}
+.mh{font-size:14px;border-bottom:1px solid #e0d8c4;padding:3px 0}.mh span{color:var(--muted);margin-right:6px}
+.rt{display:flex;gap:10px;align-items:center;margin-bottom:6px}.stars.big{font-size:22px}
+.bh2{font-family:var(--f-display);font-size:20px;color:var(--bg2);margin-bottom:4px}
+.hp{margin-top:8px;display:inline-block;border:1px solid #cfc5ae;border-radius:16px;padding:3px 12px;font-size:14px;color:var(--muted)}
+.para{display:flex;flex-direction:column;gap:6px;max-width:560px}
+.pt{background:#fff3c4;border-left:8px solid var(--brass);border-radius:6px;padding:7px 12px}.pt b,.pd b{display:block}
+.pd{background:color-mix(in srgb,var(--k) 12%,#fff);border-left:8px solid var(--k);border-radius:6px;padding:7px 12px;margin-left:24px}.pd b{color:var(--k)}
+.pl{font-size:14px;color:var(--muted);margin-left:24px}
+.up{display:flex;flex-direction:column;align-items:flex-start;gap:2px;max-width:600px}.up i{font-style:normal;font-size:22px;color:var(--brass-d);margin-left:18px}
+.up div{border-radius:10px;padding:8px 14px;font-weight:600}.u1{background:#f8d6d2}.u2{background:#fde3c3}.u3{background:#cfeedd}
+.up.pp{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px}.up.pp i{margin:0}
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sg{background:var(--k);color:#fff;border-radius:6px 22px 22px 6px;padding:10px 16px;border:3px solid #fff;box-shadow:0 0 0 2px var(--k);position:relative}.sg b{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:13px}.sg span{font-size:14px}
+.tl{width:100%;height:auto;max-width:600px}
 </style></head><body>
 <header class="top"><div class="top-in"><button class="brand" type="button" data-act="home" aria-label="Back to the library"><span id="brandicon" class="bi"></span><span>The Writing Library</span></button><div class="prog"><span id="pt">0 / 0</span><div class="bar"><i id="pb"></i></div><span id="sp">0 pts</span></div></div></header>
 <main id="app"></main>
@@ -692,6 +726,33 @@ P3("a24n","2024","Re-sit exam",
 ROOMS.push({id:"arch",t:"Past Papers Archive",s:"Real Guided Writing tasks 2020–2024 (bonus)",c:"#7a5a2e",ic:"book"});
 ["a20h","a20n","a21h","a21n","a22h","a22n","a23h","a23n","a24h","a24n"].forEach(id=>ST.push({id,room:"arch",exam:1,bonus:1,t:PAPERS[id].title,s:PAPERS[id].s,T:2400,goal:"I can write a real exam task under exam conditions and check my own text."}));
 
+/* ===== extra visualisations (shown on top of the info cards) ===== */
+const CPC=["#2f5d9e","#d9822b","#2b8a57","#6a3fa0"];
+const VZ=(t,h,cap)=>`<figure class="viz"><figcaption>${t}</figcaption>${h}${cap?`<p class="vc">${cap}</p>`:""}</figure>`;
+const FLOW=(a)=>`<div class="flow">${a.map((x,i)=>`<div class="fs" style="--fc:${CPC[i%4]}"><b>${i+1}</b><span>${x[0]}</span><small>${x[1]}</small></div>`).join('<i class="fa">›</i>')}</div>`;
+function donut(parts,size){const R=60,C=2*Math.PI*R;let off=0,s=`<svg viewBox="0 0 200 200" class="don" role="img" aria-label="Points: Task Achievement 7, Coherence 7, Grammar 7, Vocabulary 7, Impression 2">`;const col=["#2f5d9e","#1f8a8a","#4f8a4a","#d9822b","#6a3fa0"];
+  parts.forEach((p,i)=>{const L=C*p[1]/30;s+=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${col[i]}" stroke-width="34" stroke-dasharray="${L} ${C-L}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"/>`;off+=L});
+  return s+`<text x="100" y="98" text-anchor="middle" font-size="34" font-weight="800" fill="#1f2b46" font-family="Georgia,serif">30</text><text x="100" y="120" text-anchor="middle" font-size="14" fill="#6b5d4d" font-family="system-ui,sans-serif">points</text></svg>`}
+const docMock=(cls,title,body)=>`<div class="mock ${cls}"><div class="mbar"><i></i><i></i><i></i><span>${title}</span></div><div class="mbody">${body}</div></div>`;
+const blk=(i,lab,w)=>`<div class="mb" style="--bc:${CPC[i]};${w?`width:${w}`:""}"><b>${lab}</b><span></span><span></span><span class="s"></span></div>`;
+const PARA=`<div class="para"><div class="pt"><b>Topic sentence</b>introduces the content point</div><div class="pd" style="--k:#2f5d9e"><b>Detail 1</b>first idea</div><div class="pd" style="--k:#d9822b"><b>Detail 2</b>second, different idea</div><div class="pd" style="--k:#2b8a57"><b>Detail 3</b>third, different idea</div><div class="pl">linking words between the details</div></div>`;
+const VIZ={
+format:VZ("Your 40 minutes at a glance",FLOW([["Read","both tasks, then choose one"],["Plan","FIRST: 4 content points"],["Write","about 200 words, 4 paragraphs"],["Test","logic, grammar, spelling"]]))+VZ("Where the 30 points come from",`<div class="dwrap">${donut([["ta",7],["cc",7],["gr",7],["vo",7],["iq",2]])}<ul class="dleg"><li style="--k:#2f5d9e">Task Achievement <b>7</b></li><li style="--k:#1f8a8a">Coherence &amp; Cohesion <b>7</b></li><li style="--k:#4f8a4a">Grammar <b>7</b></li><li style="--k:#d9822b">Vocabulary <b>7</b></li><li style="--k:#6a3fa0">Impression <b>2</b></li></ul></div>`),
+scale:VZ("Short texts cap your bands",`<div class="gauge"><div class="gb" style="--w:25%;--k:#c0392b"><b>up to 50</b>max band 1</div><div class="gb" style="--w:25%;--k:#d9822b"><b>51–100</b>max band 3</div><div class="gb" style="--w:25%;--k:#c9993f"><b>101–150</b>max band 5</div><div class="gb" style="--w:25%;--k:#2b8a57"><b>150+</b>band 7 possible</div></div>`,"Applies to Coherence &amp; Cohesion, Grammar and Vocabulary. Aim for 200 words."),
+app1:VZ("A letter of application, colour-coded",docMock("letter","Letter","<p class='mg'>Dear Sir or Madam,</p><p class='mo'>I am writing to apply for …</p>"+["reasons for applying","personal qualities and skills","questions","your idea / plan"].map((t,i)=>blk(i,"¶ "+(i+1)+" · "+t)).join("")+"<p class='mo'>I look forward to hearing from you.</p><p class='mg'>Yours faithfully, Full name</p>"),"One colour = one content point = one paragraph."),
+rev1:VZ("An online review, colour-coded",docMock("review","shop.example.com · Reviews",`<div class="rt"><span class="stars big">★★☆☆☆</span> <b>Great idea, poor battery</b></div><p class="mo">I recently bought … because …</p>`+["what you bought and why","what went wrong","what you did","advice to the reader"].map((t,i)=>blk(i,"¶ "+(i+1)+" · "+t)).join("")+`<div class="hp">👍 Helpful?</div>`),"A review talks to other customers: no Dear Sir or Madam."),
+blog1:VZ("A blog entry, colour-coded",docMock("blog","myblog.example.com",`<div class="bh2">Day 1: Hello, Edinburgh!</div><p class="mo">Hi everyone,</p>`+["why I did it","preparations","first day","next plans"].map((t,i)=>blk(i,"¶ "+(i+1)+" · "+t)).join("")+`<p class="mo">Let me know in the comments … See you soon!</p><div class="hp">💬 3 comments</div>`),"Personal and lively – greet your readers and sign off with a smile."),
+comp1:VZ("An e-mail of complaint, colour-coded",docMock("mail","New message",`<div class="mh"><span>To:</span> customer.service@company.com</div><div class="mh"><span>Subject:</span> Complaint about order no. 4711</div><p class="mg">Dear Sir or Madam,</p>`+["what I ordered and when","what is wrong","what I did already","what I expect now"].map((t,i)=>blk(i,"¶ "+(i+1)+" · "+t)).join("")+`<p class="mg">Yours faithfully, Full name</p>`),"Firm but polite: facts first, then what you expect."),
+app2:VZ("Every paragraph has the same shape",PARA),rev2:VZ("Every paragraph has the same shape",PARA),blog2:VZ("Every paragraph has the same shape",PARA),comp2:VZ("Every paragraph has the same shape",PARA),
+app3:VZ("From plain to polished",`<div class="up"><div class="u1">Send me infos.</div><i>↓</i><div class="u2">Could you send me further information?</div><i>↓</i><div class="u3">I would be grateful if you could send me further information about the programme.</div></div>`,"More polite, more precise, more complex."),
+rev3:VZ("Climb the word ladder",`<div class="up"><div class="u1">nice</div><i>↓</i><div class="u2">helpful</div><i>↓</i><div class="u3">well worth the money</div></div>`,"Replace weak words (nice, good, bad, thing) with precise chunks."),
+link:VZ("Linking words as road signs",`<div class="signs">${[["sequence","to begin with · afterwards · finally","#2f5d9e"],["addition","moreover · in addition · besides","#2b8a57"],["contrast","however · although · whereas","#c0392b"],["reason / result","since · therefore · as a result","#d9822b"],["example","for instance · such as","#6a3fa0"],["conclusion","all in all · to sum up","#1f8a8a"]].map(x=>`<div class="sg" style="--k:${x[2]}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>`,"Choose the sign that fits where your text is going."),
+gram:VZ("Tenses on a timeline",`<svg viewBox="0 0 560 150" class="tl" role="img" aria-label="Timeline: past perfect, past simple, present perfect, now, future"><path d="M20 70h520" stroke="#6b5d4d" stroke-width="5"/><path d="M530 58l16 12-16 12" fill="none" stroke="#6b5d4d" stroke-width="5"/><g font-family="system-ui,sans-serif" text-anchor="middle" font-size="13" font-weight="700"><circle cx="80" cy="70" r="11" fill="#6a3fa0"/><text x="80" y="40" fill="#6a3fa0">past perfect</text><text x="80" y="108" font-weight="500" fill="#6b5d4d">I had packed …</text><circle cx="190" cy="70" r="11" fill="#2f5d9e"/><text x="190" y="40" fill="#2f5d9e">past simple</text><text x="190" y="108" font-weight="500" fill="#6b5d4d">I arrived …</text><path d="M240 70h130" stroke="#2b8a57" stroke-width="12" stroke-linecap="round" opacity=".6"/><text x="305" y="40" fill="#2b8a57">present perfect</text><text x="305" y="108" font-weight="500" fill="#6b5d4d">I have been here since …</text><circle cx="400" cy="70" r="14" fill="#c0392b"/><text x="400" y="40" fill="#c0392b">now</text><circle cx="490" cy="70" r="11" fill="#d9822b"/><text x="490" y="40" fill="#d9822b">going to / will</text><text x="490" y="108" font-weight="500" fill="#6b5d4d">we will visit …</text></g></svg>`),
+voc:VZ("Paraphrase = same meaning, new words",`<div class="up pp"><div class="u1">reasons for applying</div><i>≈</i><div class="u3">why I would like to join the programme</div></div>`,"Words copied from the task do not count towards your range."),
+x1:VZ("Plan your time",`<div class="gauge tm"><div class="gb" style="--w:15%;--k:#6a3fa0"><b>5 min</b>plan</div><div class="gb" style="--w:65%;--k:#2b8a57"><b>25 min</b>write</div><div class="gb" style="--w:20%;--k:#d9822b"><b>8 min</b>test</div></div>`,"A realistic split for a 200-word text. Your teacher may change it."),
+};
+VIZ.x2=VIZ.x1;
+
 /* ===== engine ===== */
 "use strict";
 const KEY="cs-english10-writing-library-v1";
@@ -814,8 +875,8 @@ function roomView(id){
 function open(id){
   const st=ST.find(s=>s.id===id),room=roomOf(st.room),n=core().indexOf(st)+1;curSt=id;setTheme(room.c);setGuide(id,[ "Your goal here: "+st.goal].concat(ST_TIPS[id]||[],ROOMTIPS[st.room]?[ROOMTIPS[st.room][0]]:[],st.exam||st.cert?[]:["Ready? Tap “Check my answers”. Fewer checks mean more points!"]));
   let body;
-  if(st.cert)body=R.cert();else if(st.exam)body=examHtml(st);
-  else body=st.info+st.tasks.map(taskHtml).join("")+`<div class="row"><button class="btn" type="button" data-act="check" data-st="${id}">Check my answers</button></div><div id="res" class="result" role="status"></div>`;
+  if(st.cert)body=R.cert();else if(st.exam)body=(VIZ[id]||"")+examHtml(st);
+  else body=(VIZ[id]||"")+st.info+st.tasks.map(taskHtml).join("")+`<div class="row"><button class="btn" type="button" data-act="check" data-st="${id}">Check my answers</button></div><div id="res" class="result" role="status"></div>`;
   $("#app").innerHTML=`<button class="back" type="button" data-act="room" data-r="${st.room}">← Back to ${esc(room.t)}</button>${st.cert?"":roomBanner(st.room)}<div class="eyebrow" style="--c:${room.c}">${esc(room.t)}${st.cert?"":st.bonus?" · Bonus":" · Station "+n+" of "+core().length}${st.cert?"":`<span class="tm" id="tm">⏱ ${fmtT(S.time[id]||0)}</span>`}</div><h2>${esc(st.t)}</h2><div class="goal">${esc(st.goal)}</div><div id="guide">${guideHtml()}</div><div id="st" style="--c:${room.c}">${body}</div>`;
   if(st.exam)examInit(id);
   if(S.done[id]&&!st.cert&&!st.exam)showDone(st);
@@ -1060,7 +1121,7 @@ document.addEventListener("click",e=>{
   if(D.go){open(D.go);return}
   if(D.mc){const[k,i,j]=D.mc.split("|");setV(k+"."+i,+j);$$(`[data-mc^="${k}|${i}|"]`).forEach(b=>b.setAttribute("aria-pressed",b===t));return}
   if(D.mv){const[k,pos,dl]=D.mv.split("|"),sid=k.split("_")[0],ti=+k.split("_")[1],tk=ST.find(s=>s.id===sid).tasks[ti],o=(V(k,tk.p0)).slice(),a=+pos,b=a+ +dl;if(b<0||b>=o.length)return;[o[a],o[b]]=[o[b],o[a]];setV(k,o);redrawTask(k);return}
-  if(D.task){const[id,l]=D.task.split("|");if(V(id+"_task")&&V(id+"_task")!==l&&V(id+"_text","").trim()&&!confirm("Switch the task? Your text stays, but the task and the checks will change."))return;setV(id+"_task",l);$("#st").innerHTML=examHtml(ST.find(s=>s.id===id));examInit(id);return}
+  if(D.task){const[id,l]=D.task.split("|");if(V(id+"_task")&&V(id+"_task")!==l&&V(id+"_text","").trim()&&!confirm("Switch the task? Your text stays, but the task and the checks will change."))return;setV(id+"_task",l);$("#st").innerHTML=(VIZ[id]||"")+examHtml(ST.find(s=>s.id===id));examInit(id);return}
   const a=D.act;if(!a)return;
   if(a==="home")return home();
   if(a==="room")return roomView(D.r);
