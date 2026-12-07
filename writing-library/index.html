@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Writing Library – Guided Writing, Year 10</title>
+<style>:root{--bg:#f4ecd9;--bg2:#1f2b46;--wood:#3d2a1d;--ink:#2a2118;--muted:#6b5d4d;--line:#e0d3b8;--paper:#fffdf6;--brass:#c9993f;--brass-d:#8f6a1f;--ok:#2b8a57;--ok-soft:#dcf1e4;--bad:#c0392b;--bad-soft:#fbe0dc;--sun:#ffd76a;--key-soft:#fff2c9;--c:#2f5d9e;
+--f-display:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;--f-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#efe3c7 0,#f6efdd 40%,#f4ecd9 100%) fixed var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg2)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--brass-d);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(34px,6vw,54px);letter-spacing:.005em}
+h2{font-family:var(--f-display);font-size:clamp(25px,4.2vw,34px);color:var(--bg2);margin:4px 0 8px}
+h3{font-size:18px;color:var(--bg2);margin:18px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg2);color:#fff;border-bottom:4px solid var(--brass)}
+.top-in{max-width:960px;margin:0 auto;padding:7px max(16px,env(safe-area-inset-right,0px)) 7px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
+.brand{font-family:var(--f-display);font-size:21px;line-height:1.05;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand small{display:block;font-family:var(--f-body);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#d8c58f;margin-top:3px}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;color:#e8dcc0}
+.bar{width:100px;height:10px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),var(--sun));transition:width .5s}
+main{max-width:960px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px))}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-d);font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tm{font-weight:700;letter-spacing:.04em;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:12px;padding:1px 9px;text-transform:none;font-size:13px}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:22px;color:#fff;background:linear-gradient(135deg,#16203a 0,#1f2b46 45%,#4a3222 100%);box-shadow:0 10px 30px rgba(31,43,70,.3);margin:0 0 20px;display:grid;grid-template-columns:1.05fr 1fr;align-items:stretch}
+.hero .tx{padding:26px 8px 26px 28px;position:relative;z-index:1}
+.hero .eyebrow{color:var(--sun)}
+.hero h1{margin:8px 0 10px}
+.hero p{color:#e5dcc4;margin:0 0 14px}
+.hero svg.lib{display:block;width:100%;height:100%;min-height:230px}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.hero .tx{padding:22px 20px 6px}.hero svg.lib{min-height:0;height:auto}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 22px}
+.how div{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.how b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass-d)}
+.board{display:flex;gap:16px;align-items:center;background:var(--paper);border:3px solid var(--brass);border-radius:16px;padding:14px 18px;margin:0 0 22px;box-shadow:0 4px 14px rgba(61,42,29,.12)}
+.board .rk{font-size:38px;width:62px;height:62px;border-radius:50%;background:var(--key-soft);display:grid;place-items:center;flex:none}
+.board .bd{flex:1;min-width:0}
+.board .rn{font-family:var(--f-display);font-size:22px;color:var(--bg2)}
+.board .nb{height:12px;border-radius:7px;background:#eadfc4;overflow:hidden;margin:6px 0 4px}
+.board .nb i{display:block;height:100%;background:linear-gradient(90deg,var(--brass),#e8b94d);transition:width .5s}
+.board .pts{font-size:14px;color:var(--muted)}
+/* rooms */
+.room{margin:0 0 22px;border-radius:20px;background:var(--paper);border:2px solid var(--line);box-shadow:0 4px 14px rgba(61,42,29,.08);overflow:hidden}
+.rhead{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--c);color:#fff}
+.rhead svg{width:46px;height:46px;flex:none;background:rgba(255,255,255,.18);border-radius:12px;padding:7px}
+.rhead h2{color:#fff;margin:0;font-size:clamp(22px,3.6vw,28px)}
+.rhead small{display:block;opacity:.9;font-size:14px}
+.rhead .cnt{margin-left:auto;font-size:14px;font-weight:700;background:rgba(0,0,0,.2);border-radius:20px;padding:3px 12px;white-space:nowrap}
+.stops{list-style:none;margin:0;padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.stop{display:flex;gap:12px;align-items:stretch}
+.num{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:21px;background:#fff;color:var(--c);border:3px solid var(--c);align-self:center}
+.stop.done .num{background:var(--c);color:#fff}
+.card{flex:1;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;transition:transform .12s,border-color .12s;min-height:60px}
+.card:hover,.card:focus-visible{transform:translateY(-1px);border-color:var(--c)}
+.card .tt{flex:1;min-width:0}
+.card .t{display:block;font-weight:700;font-size:18px;line-height:1.2;color:var(--bg2)}
+.card .s{display:block;font-size:14px;color:var(--muted)}
+.card .m{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-d);font-weight:700;margin-top:2px}
+.stop.done .card .m{color:var(--ok)}
+.card .sd{text-align:right;flex:none;font-size:14px;font-weight:700;color:var(--muted)}
+.stars{color:#e0a100;letter-spacing:1px;font-size:17px}
+.goal{display:inline-block;background:var(--key-soft);border-left:6px solid var(--sun);border-radius:6px;padding:8px 14px;margin:2px 0 14px;font-weight:700}
+.back{background:none;border:0;color:var(--brass-d);padding:6px 0;font-size:15px;text-decoration:underline}
+/* learning cards */
+.lcard{background:var(--paper);border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:12px 16px;margin:12px 0}
+.lcard h3{margin:2px 0 6px}
+.lcard ul,.lcard ol{margin:6px 0;padding-left:22px}
+.lcard li{margin:3px 0}
+.tip{display:flex;gap:10px;background:var(--key-soft);border-left:6px solid var(--sun);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:16px}
+.tip b{flex:none;color:var(--brass-d);text-transform:uppercase;font-size:12px;letter-spacing:.1em;padding-top:3px}
+.exm{display:flex;gap:10px;border-radius:10px;padding:8px 12px;margin:7px 0;align-items:flex-start}
+.exm i{font-style:normal;font-weight:900;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;font-size:15px}
+.exm.good{background:var(--ok-soft)}.exm.good i{background:var(--ok)}
+.exm.bad{background:var(--bad-soft)}.exm.bad i{background:var(--bad)}
+.exm small{display:block;color:var(--muted);margin-top:2px;font-size:14px}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px;background:#fff;border-radius:10px;overflow:hidden}
+.tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{background:var(--bg2);color:#fff;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.tbl td:first-child{font-weight:700;white-space:nowrap}
+.scorebar{display:flex;gap:4px;margin:10px 0 4px;height:54px}
+.scorebar div{border-radius:8px;color:#fff;font-weight:700;font-size:13px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;line-height:1.15;padding:2px}
+.scorebar b{font-size:20px;font-family:var(--f-display)}
+.ladder{display:flex;align-items:flex-end;gap:8px;margin:12px 0}
+.ladder div{flex:1;border-radius:10px 10px 4px 4px;padding:8px;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;font-size:14px;line-height:1.2}
+.ladder b{font-size:15px;display:block}
+.l0{height:70px;background:#9d9484}.l1{height:98px;background:#5b8fd6}.l2{height:126px;background:#2f6fb5}.l3{height:154px;background:var(--ok)}
+.paperbox{background:#fff;border:2px dashed #cdbb94;border-radius:12px;padding:12px 16px;margin:10px 0}
+.paperbox p{margin:0 0 6px}
+.paperbox .ln{margin:2px 0}
+mark{background:#ffe48a;padding:0 3px;border-radius:3px}
+/* tasks */
+.task{margin:22px 0 0;padding-top:4px}
+.task>h3{display:flex;gap:10px;align-items:center;margin:0 0 4px}
+.task>h3 i{font-style:normal;background:var(--c);color:#fff;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:15px;flex:none}
+.inst{color:var(--muted);font-size:15px;margin:0 0 10px}
+.item{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;margin:9px 0}
+.item.ok{border-color:var(--ok);background:var(--ok-soft)}.item.bad{border-color:var(--bad);background:var(--bad-soft)}
+.item .q{margin:0 0 8px}.item .q b{color:var(--c);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;text-align:left;font-weight:600;transition:transform .08s}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.fb{font-size:15px;margin-top:6px;min-height:0}
+.fb.good{color:#1c6b40}.fb.bad{color:#9c2a1f}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#efe6cf;border-radius:12px;min-height:56px;margin:0 0 10px}
+.pool:empty::after{content:"All cards are placed – check your answers.";color:var(--muted);font-size:14px;padding:6px}
+.chip{min-height:44px;padding:8px 12px;border-radius:10px;border:2px solid #cdbb94;background:#fff;text-align:left;font-size:16px;line-height:1.3}
+.chip.sel{border-color:var(--c);box-shadow:0 0 0 3px var(--sun)}
+.chip.ok{background:var(--ok-soft);border-color:var(--ok)}.chip.bad{background:var(--bad-soft);border-color:var(--bad)}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.bucket{border:3px dashed var(--c);border-radius:14px;padding:8px;background:rgba(255,255,255,.7);min-height:84px;cursor:pointer}
+.bucket.hot{background:var(--key-soft)}
+.bucket .bh{font-weight:700;color:var(--c);margin:0 0 6px;font-size:15px}
+.bucket .inb{display:flex;flex-direction:column;gap:6px}
+.ord{display:flex;gap:8px;align-items:stretch;margin:7px 0}
+.ord .n{width:34px;border-radius:8px;background:var(--c);color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
+.ord .otx{flex:1;background:#fff;border:2px solid #cdbb94;border-radius:10px;padding:8px 12px;font-size:16px}
+.ord.ok .otx{background:var(--ok-soft);border-color:var(--ok)}.ord.bad .otx{background:var(--bad-soft);border-color:var(--bad)}
+.ord .mv{width:46px;min-height:44px;border-radius:10px;border:2px solid #cdbb94;background:#fff;font-size:18px;flex:none}
+.cloze{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;line-height:2.4}
+.cloze select{font-size:16px;min-height:38px;border:2px solid var(--c);border-radius:8px;padding:2px 6px;background:#fffdf6;max-width:100%}
+.cloze select.ok{background:var(--ok-soft);border-color:var(--ok)}.cloze select.bad{background:var(--bad-soft);border-color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px;align-items:center}
+.btn{min-height:46px;padding:10px 22px;border-radius:999px;border:2px solid var(--bg2);background:var(--bg2);color:#fff;font-weight:700;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(31,43,70,.3)}
+.btn.light{background:#fff;color:var(--bg2)}
+.btn.go{background:var(--ok);border-color:var(--ok)}
+.btn.sm{min-height:38px;padding:6px 14px;font-size:14px}
+.result{margin:12px 0;font-weight:700;min-height:1.4em}
+.result.good{color:var(--ok)}.result.bad{color:var(--bad)}
+.result small{display:block;font-weight:400;color:var(--muted)}
+/* exam */
+.prompt{background:#fff;border:2px solid #b9b3a4;border-radius:6px;padding:14px 18px;margin:10px 0;box-shadow:3px 3px 0 #d8d1c0}
+.prompt h4{margin:0 0 6px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:#cfcabd;display:inline-block;padding:2px 10px}
+.prompt ul{margin:6px 0;padding-left:24px}
+.prompt .wr{font-weight:700;margin:8px 0 0}
+.choose{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:640px){.choose{grid-template-columns:1fr}}
+.choose .opt{display:block;width:100%;text-align:left;padding:12px 14px;font-weight:400}
+.choose .opt b{display:block;margin-bottom:2px;font-size:18px}
+.choose .opt[aria-pressed=true]{background:var(--c);color:#fff}
+.plan{display:grid;grid-template-columns:1fr;gap:8px}
+.plan label{font-weight:700;font-size:15px;display:block;margin-bottom:2px}
+textarea{width:100%;border:2px solid #cdbb94;border-radius:10px;padding:10px 12px;background:#fffdf6;font-size:17px;line-height:1.5;resize:vertical}
+textarea.big{min-height:380px}
+textarea.sm{min-height:62px}
+.wc{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:6px 0;font-size:15px;color:var(--muted)}
+.wc b{color:var(--ink)}
+.wc .warn{color:var(--bad);font-weight:700}
+.wc .okc{color:var(--ok);font-weight:700}
+details.help{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0}
+details.help summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+details.help ul{margin:6px 0;padding-left:22px}
+.scan{list-style:none;margin:8px 0;padding:0}
+.scan li{display:flex;gap:10px;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}
+.scan li i{font-style:normal;font-weight:900;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none;background:var(--bad)}
+.scan li.y{border-color:var(--ok);background:var(--ok-soft)}.scan li.y i{background:var(--ok)}
+.scan small{display:block;color:var(--muted);font-size:14px}
+.sheet{background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 16px 14px;margin:10px 0}
+.sheet .r{display:grid;grid-template-columns:minmax(120px,1fr) minmax(160px,1.3fr);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.sheet .r:last-child{border-bottom:0}
+.sheet select{min-height:42px;border:2px solid #cdbb94;border-radius:8px;padding:4px 8px;background:#fffdf6;width:100%}
+.sheet .r b{display:block}
+.sheet .r small{color:var(--muted);display:block;font-size:13px;line-height:1.3}
+@media (max-width:620px){.sheet .r{grid-template-columns:1fr}}
+.total{display:flex;gap:14px;align-items:center;background:var(--bg2);color:#fff;border-radius:14px;padding:12px 18px;margin:10px 0}
+.total b{font-family:var(--f-display);font-size:38px;line-height:1;color:var(--sun)}
+.total small{display:block;color:#d8cfb6;font-size:14px}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;min-height:44px}
+.checks input{width:26px;height:26px;flex:none;accent-color:var(--bg2)}
+input[type=text]{width:100%;min-height:46px;border:2px solid #cdbb94;border-radius:10px;padding:8px 12px;background:#fffdf6;font-size:17px}
+.paper{background:#fff;border:2px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.paper label{display:block;font-weight:700;margin-bottom:6px}
+.next{margin-top:14px}
+footer.sm{margin-top:34px;font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+footer.sm button{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}.top,.back,.btn,.row{display:none}}
+</style></head><body>
+<header class="top"><div class="top-in"><div class="brand"><span id="brandicon" class="bi"></span><span>The Writing Library</span></div><div class="prog"><span id="pt">0 / 0</span><div class="bar"><i id="pb"></i></div><span id="sp">0 pts</span></div></div></header>
+<main id="app"></main>
+<script>/* ===== content: rooms and stations (part 1) ===== */
+const L=(t,h)=>`<div class="lcard"><h3>${t}</h3>${h}</div>`;
+const TIP=h=>`<div class="tip"><b>Tip</b><span>${h}</span></div>`;
+const EX=(ok,t,n)=>`<div class="exm ${ok?"good":"bad"}"><i>${ok?"✓":"✗"}</i><div>${t}${n?`<small>${n}</small>`:""}</div></div>`;
+const PR=(intro,type,cps,extra)=>`<div class="prompt"><h4>Task</h4><p>${intro}</p><p>Write ${type}. Include the following aspects:</p><ul>${cps.map(c=>`<li>${c}</li>`).join("")}</ul><p class="wr">${extra||""}Write about 200 words.</p></div>`;
+const LADDER=`<div class="ladder"><div class="l0"><b>mentioned</b>0 details</div><div class="l1"><b>included</b>1 detail</div><div class="l2"><b>elaborated</b>2 details</div><div class="l3"><b>fully elaborated</b>3 details</div></div>`;
+const SCOREBAR=`<div class="scorebar"><div style="flex:7;background:#2f5d9e"><b>7</b>Task Achievement</div><div style="flex:7;background:#1f8a8a"><b>7</b>Coherence &amp; Cohesion</div><div style="flex:7;background:#4f8a4a"><b>7</b>Grammar</div><div style="flex:7;background:#d9822b"><b>7</b>Vocabulary</div><div style="flex:3;background:#6a3fa0"><b>2</b>Impression</div></div>`;
+
+const ROOMS=[
+{id:"hall",t:"Entrance Hall",s:"How the exam works · content points · rating scale",c:"#a8801f",ic:"key"},
+{id:"app",t:"Application Room",s:"Letter of application",c:"#2f5d9e",ic:"envelope"},
+{id:"rev",t:"Review Room",s:"Online review",c:"#c9741a",ic:"star"},
+{id:"blog",t:"Blog Room",s:"Blog entry",c:"#1f8a8a",ic:"pen"},
+{id:"comp",t:"Complaints Desk",s:"Formal e-mail of complaint",c:"#b8483a",ic:"mega"},
+{id:"work",t:"Workshop Floor",s:"Linking · grammar · vocabulary",c:"#4f8a4a",ic:"gear"},
+{id:"exam",t:"Exam Hall",s:"Two full exam papers with self-check",c:"#6a3fa0",ic:"exam"}];
+
+const ST=[];
+
+/* ---------------- ENTRANCE HALL ---------------- */
+ST.push({id:"format",room:"hall",t:"The exam in a nutshell",s:"Format, points and the FIRST check",T:300,
+goal:"I can explain how Guided Writing works and what I have to plan.",
+info:L("What happens in Part III?",`<ul><li>You read <b>two tasks</b> (Task A and Task B) and choose <b>one</b>.</li><li>Each task names a <b>text type</b>, for example letter of application, online review, blog entry or e-mail of complaint.</li><li>Four <b>content points</b> (CPs) tell you what to write about. One paragraph per CP works very well.</li><li>Write <b>about 200 words</b>. You may write more: everything relevant is assessed.</li><li>If the task says <i>You need not write any addresses</i>, leave them out.</li></ul>`)
++L("30 points in five areas",SCOREBAR+`<p>The first four areas have <b>bands from 0 to 7</b>. Impression of General Quality has 0 to 2. Your teacher uses a <b>Feedback Sheet</b> with exactly these areas.</p>`)
++L("FIRST – your plan before you write (Student's Book, p. 18)",`<table class="tbl"><tr><td>F · Format</td><td>Which text type is it? Which greeting and ending does it need?</td></tr><tr><td>I · Information</td><td>Have I covered all four content points?</td></tr><tr><td>R · Range</td><td>Do I use different words, tenses and structures?</td></tr><tr><td>S · Style</td><td>Is my style formal or informal – and does it fit the reader?</td></tr><tr><td>T · Test</td><td>Have I checked logic, grammar and spelling?</td></tr></table>`),
+tasks:[{k:"mc",t:"Quick check",i:"Choose the correct answer.",items:[
+{q:"How many tasks do you write in Guided Writing?",o:["One – I choose Task A or Task B","Both Task A and Task B","Two short tasks of 100 words each","The teacher chooses one for me"],f:"You read both tasks and choose one."},
+{q:"How many content points does a task have?",o:["Four","Two","Three","Six"],f:"Four content points – each one deserves its own paragraph."},
+{q:"You wrote 260 words, but the task said ‘about 200 words’. What happens?",o:["Nothing bad: everything relevant is assessed","Points are deducted for every extra word","Only the first 200 words are marked","You get 0 for Impression of General Quality"],f:"Longer texts are allowed."},
+{q:"The task says: ‘You need not write any addresses.’ What do you do?",o:["Leave the addresses out","Write my own address in the top right corner","Write the address of the company","Ask my neighbour for an address"],f:"Follow the task: no addresses."},
+{q:"What is the maximum score in Guided Writing?",o:["30 points","7 points","20 points","50 points"],f:"4 × 7 + 2 = 30 points."},
+{q:"What does the T in FIRST remind you to do?",o:["Test your text: check logic, grammar and spelling","Think of a title","Translate every difficult word","Time yourself"],f:"T = Test your answer."}]}]});
+
+ST.push({id:"cpl",room:"hall",t:"Content points: the ladder",s:"Mentioned – included – elaborated – fully elaborated",T:420,
+goal:"I can count the details in a content point and say how well it is elaborated.",
+info:L("Every content point is a ladder",LADDER+`<ul><li><b>Mentioned:</b> you only repeat the task (<i>Let me tell you about my qualities.</i>). That earns nothing.</li><li><b>Included:</b> one relevant detail.</li><li><b>Elaborated:</b> two relevant details.</li><li><b>Fully elaborated:</b> three relevant details.</li></ul>`)
++L("Three rules",`<ul><li>A <b>list counts as ONE detail</b>: <i>I am friendly, patient and funny.</i></li><li><b>Irrelevant</b> sentences do not count.</li><li>The <b>same idea twice</b> counts once.</li></ul>`)
++L("A fully elaborated content point",`<div class="paperbox"><p><b>CP: personal qualities</b></p><p><mark>Let me tell you about my personal qualities.</mark> I am a very patient person. I can speak English and some French. In addition, I have been the captain of our school football team for two years.</p><p><small>topic sentence (a mention) + 3 different details = fully elaborated</small></p></div>`)+TIP("No topic sentence? That is not punished in Task Achievement, but it costs you in Coherence &amp; Cohesion. Band 7 needs <b>all four</b> CPs elaborated and <b>at least three</b> fully elaborated: aim for three details per CP."),
+tasks:[{k:"mc",fix:1,t:"Count the details",i:"Content point: personal qualities (application to be a volunteer). How well is it elaborated?",items:[
+{q:"“Let me tell you about my personal qualities.”",o:["mentioned","included","elaborated","fully elaborated"],a:[0],f:"It only repeats the task. There is no detail yet."},
+{q:"“Let me tell you about my personal qualities. I am a very patient person.”",o:["mentioned","included","elaborated","fully elaborated"],a:[1],f:"One detail: patient."},
+{q:"“Let me tell you about my personal qualities. I am a patient person. I can also speak English and some French.”",o:["mentioned","included","elaborated","fully elaborated"],a:[2],f:"Two details: patient + languages."},
+{q:"“Let me tell you about my personal qualities. I am a patient person. I can speak English and some French. In addition, I have been the captain of our school football team for two years.”",o:["mentioned","included","elaborated","fully elaborated"],a:[3],f:"Three details: patient, languages, team captain."},
+{q:"“Let me tell you about my personal qualities. I am friendly, patient, funny and reliable.”",o:["mentioned","included","elaborated","fully elaborated"],a:[1],f:"A list counts as one detail."},
+{q:"“Let me tell you about my personal qualities. I am very patient. My favourite food is pizza, and I love pink socks.”",o:["mentioned","included","elaborated","fully elaborated"],a:[1],f:"Only ‘patient’ is relevant. The rest is irrelevant."}]},
+{k:"sort",t:"Detail, filler or irrelevant?",i:"Content point: reasons for applying (exchange visit to Canada). Tap a card, then tap the box where it belongs.",
+b:[["d","Counts as a detail"],["f","Only a mention / filler"],["x","Irrelevant"]],
+c:[["I have never been to Canada, so I would love to see it with my own eyes.","d"],["I would like to improve my English by speaking with native speakers every day.","d"],["It is a great chance to make friends with people from another country.","d"],["There are several reasons why I am applying.","f"],["Now I will explain my reasons.","f"],["That is my first reason.","f"],["My bike is blue and my cat is called Mo.","x"],["Last Saturday I watched a football match on TV.","x"]]}]});
+
+ST.push({id:"scale",room:"hall",t:"The rating scale decoded",s:"Five areas, five questions – and the word-count rules",T:420,
+goal:"I know what the examiner looks at in each area and what happens to short texts.",
+info:L("Five areas, five questions",`<table class="tbl"><tr><th>Area</th><th>Max</th><th>The examiner asks …</th></tr><tr><td>Task Achievement</td><td>7</td><td>Are all four content points there? How well are they elaborated? Is everything relevant?</td></tr><tr><td>Coherence &amp; Cohesion</td><td>7</td><td>Is the text well organised (paragraphs, topic sentences)? Are ideas linked with basic and complex linking?</td></tr><tr><td>Grammar</td><td>7</td><td><b>Range:</b> simple and complex structures. <b>Accuracy:</b> how many errors?</td></tr><tr><td>Vocabulary</td><td>7</td><td><b>Range:</b> variety, paraphrasing, no repetition. <b>Accuracy:</b> right word, spelling.</td></tr><tr><td>Impression of General Quality</td><td>2</td><td>Right genre, format and style? Does the text fulfil its purpose?</td></tr></table>`)
++L("Good to know",`<ul><li><b>Short texts:</b> up to 150 words → Coherence, Grammar and Vocabulary can reach <b>band 5 at most</b>. Up to 100 words → <b>band 3</b>. Up to 50 words → <b>band 1</b>.</li><li><b>Long texts</b> are fine. All relevant language is assessed.</li><li><b>Short forms</b> (I'm, don't) are tolerated at this level – full forms just sound more formal.</li><li><b>Copied phrases</b> from the task do not count towards your vocabulary range.</li><li><b>Spelling</b> is only punished if mistakes are frequent or make the text hard to understand.</li></ul>`),
+tasks:[{k:"sort",t:"Which area is it?",i:"Tap a question card, then tap the area it belongs to.",
+b:[["ta","Task Achievement"],["cc","Coherence & Cohesion"],["gr","Grammar"],["vo","Vocabulary"],["iq","Impression of General Quality"]],
+c:[["Have I elaborated every content point?","ta"],["Is every detail relevant to the task?","ta"],["Do my paragraphs start with a topic sentence?","cc"],["Do I link ideas with words like however or in addition?","cc"],["Do I use if-clauses, relative clauses or the present perfect?","gr"],["Are my verb forms and word order correct?","gr"],["Do I avoid repeating nice and good?","vo"],["Are my words and my spelling correct?","vo"],["Do I use a suitable greeting and ending?","iq"],["Does my style fit the reader (formal or informal)?","iq"]]},
+{k:"mc",t:"Rules and numbers",i:"Choose the correct answer.",items:[
+{q:"You write 120 words. What is the highest band you can get in Grammar?",o:["Band 5","Band 7","Band 3","Band 1"],f:"Up to 150 words: maximum band 5 in Coherence, Grammar and Vocabulary."},
+{q:"You write 90 words. What is the highest band you can get in Vocabulary?",o:["Band 3","Band 5","Band 7","Band 1"],f:"Up to 100 words: maximum band 3."},
+{q:"What about short forms such as I'm or don't in a formal letter?",o:["They are tolerated at this level, but full forms look more professional","They always lose a point","They are forbidden in every text","They count as spelling mistakes"],f:"Short forms are tolerated."},
+{q:"You copy a long phrase from the task into your text. What happens to it?",o:["It does not count towards your vocabulary range","It counts double","It is marked as a spelling mistake","Nothing – it counts like any other phrase"],f:"Copied (lifted) phrases are left out when the range is assessed."},
+{q:"Which of these is NOT assessed under Task Achievement?",o:["Spelling mistakes","Relevant details","How well each content point is elaborated","Irrelevant information"],f:"Spelling belongs to Vocabulary."}]}]});
+
+/* ---------------- APPLICATION ROOM ---------------- */
+ST.push({id:"app1",room:"app",t:"Letter of application: the genre",s:"Layout, register and the right greeting",T:360,
+goal:"I know how a letter of application is built and which style fits.",
+info:L("The genre in one picture",`<div class="paperbox"><p class="ln"><b>Dear Sir or Madam,</b> <small>greeting</small></p><p class="ln"><mark>I am writing to apply for …</mark> <small>opening: what you apply for</small></p><p class="ln">¶ reasons for applying · ¶ personal qualities and skills · ¶ questions · ¶ your idea or plan <small>one paragraph per content point</small></p><p class="ln"><mark>I look forward to hearing from you.</mark> <small>closing sentence</small></p><p class="ln"><b>Yours faithfully,</b> + full name</p></div>`)
++L("Register: polite and formal",EX(true,"I would be grateful if you could send me further information.")+EX(false,"Send me some infos asap!","too informal")+EX(true,"I am very keen on working with children.")+EX(false,"I really wanna go!","too informal")+TIP("<i>Dear Sir or Madam</i> → <i>Yours faithfully</i>. <i>Dear Ms Taylor</i> → <i>Yours sincerely</i>. In the exam you need no addresses.")),
+tasks:[{k:"order",t:"Build the letter",i:"The task lists the content points in this order: reasons – personal qualities – questions – your idea. Put the lines in the right order.",
+items:["Dear Sir or Madam,","I am writing to apply for your summer volunteer programme in Cornwall.","To begin with, I would like to explain why I am interested in the programme.","As for my personal qualities, I am a reliable and open-minded person.","Before I come, I would also like to ask a few questions about the programme.","If I am accepted, I would love to show my partner the castle in my home town.","I look forward to hearing from you.","Yours faithfully, Anna Weber"]},
+{k:"sort",t:"Formal or too informal?",i:"Which phrases fit a letter of application?",b:[["ok","Fits a letter of application"],["no","Too informal"]],
+c:[["I would be grateful if you could send me further information.","ok"],["I look forward to hearing from you.","ok"],["Yours faithfully,","ok"],["I am writing to apply for the exchange programme.","ok"],["Hi guys, what's up?","no"],["I really wanna go to Canada!","no"],["Write back soon, cheers!","no"],["Send me some infos asap.","no"]]}]});
+
+ST.push({id:"app2",room:"app",t:"Plan it: from task to content points",s:"Sort the details – and find the topic sentences",T:480,
+goal:"I can turn a task into four paragraphs, each with a topic sentence and three details.",
+info:L("From task to plan",`<p>Underline the <b>four content points</b>. For each one, plan a <b>topic sentence</b> and <b>three details</b>. Then check: does every detail really answer this content point?</p>`+PR("A youth organisation in Wales is looking for German volunteers for a two-week summer camp for children. You would like to apply.","a <b>letter of application</b>",["reasons for applying","personal qualities and skills","questions about the camp","an activity you could organise for the children and why"],"You need not write any addresses. ")),
+tasks:[{k:"sort",t:"Which paragraph does the detail belong to?",i:"Tap a card, then tap the content point. Two cards are irrelevant.",
+b:[["c1","CP 1 · reasons for applying"],["c2","CP 2 · personal qualities and skills"],["c3","CP 3 · questions about the camp"],["c4","CP 4 · an activity and why"],["x","Irrelevant"]],
+c:[["I want to spend my summer doing something useful for other people.","c1"],["I would like to improve my spoken English by talking to English speakers every day.","c1"],["I have never been to Wales and would love to get to know the country.","c1"],
+["I am patient and rarely lose my temper.","c2"],["I have two years' experience as a football coach for under-tens.","c2"],["I speak English and a little French.","c2"],
+["I would like to know where the volunteers will stay.","c3"],["Could you tell me how many children will be in each group?","c3"],["I would also like to find out whether we have free time at the weekend.","c3"],
+["I could organise a treasure hunt in the forest.","c4"],["Searching for clues together teaches children to work as a team.","c4"],["I would hide clues in English so that the children learn new words while they play.","c4"],
+["My dad drives a red car.","x"],["I had pasta for lunch yesterday.","x"]]},
+{k:"mc",t:"Topic sentences",i:"Which topic sentence introduces the content point best?",items:[
+{q:"CP 1 · reasons for applying",o:["There are three reasons why I would like to join your camp.","Reasons are important in life.","I will now write about reasons for applying.","Applying is a good thing."],f:"A good topic sentence introduces the content point and promises details."},
+{q:"CP 2 · personal qualities and skills",o:["I believe I have the right qualities and skills for this job.","My qualities are good and my skills are good, too.","Now I will tell you my qualities.","Skills are very important for a volunteer."],f:"It leads straight into the details."},
+{q:"CP 3 · questions about the camp",o:["Before I come, I would like to ask a few questions about the camp.","I have questions.","Questions about the camp are what I want to write now.","The camp is interesting."],f:"It sounds polite and introduces the questions."},
+{q:"CP 4 · an activity and why",o:["If I am accepted, I could organise an exciting activity for the children.","Children like activities.","My activity is a treasure hunt, and that is all.","Let us talk about activities."],f:"The if-clause also adds a complex structure."}]}]});
+
+ST.push({id:"app3",room:"app",t:"Upgrade it",s:"Elaborate, paraphrase and sound polite",T:480,
+goal:"I can improve sentences so that they are elaborated, polite and linked.",
+info:L("Four upgrades",`<ul><li><b>Elaborate:</b> three separate details, not one long list.</li><li><b>Paraphrase</b> the task wording – do not copy it.</li><li><b>Sound polite:</b> <i>I would like to … · I would be grateful if … · I look forward to …</i></li><li><b>Link</b> your ideas: <i>Moreover, … Although …, … Therefore, …</i></li></ul>`)
++EX(false,"My personal qualities and skills are the following: I am good.","copied from the task, one weak detail")+EX(true,"I believe I am well suited to this job, because I am organised and have experience with children.","paraphrased, with two details"),
+tasks:[{k:"mc",t:"Choose the best version",i:"Choose the correct answer.",items:[
+{q:"Which version of CP 2 (personal qualities) is fully elaborated?",o:["I am a reliable person, because I have never missed a training session. I am also good at explaining things, which helps when I coach younger children. Furthermore, I speak English and French.","I am reliable, friendly, patient and funny.","I am a good person and I have good qualities.","My qualities are very good, and I think they are good for the job."],f:"Three separate details. A list of adjectives is only one detail."},
+{q:"Which sentence sounds right in a letter of application?",o:["I would be very grateful if you could send me further information.","Send me some infos asap.","I want infos, please.","Please give infos!"],f:"Polite and formal."},
+{q:"The task says: ‘personal qualities and skills’. Which sentence paraphrases it instead of copying it?",o:["I believe I am well suited to this job because I am organised and good with children.","My personal qualities and skills are the following.","Personal qualities and skills: organised.","Here are my personal qualities and skills."],f:"Use your own words for a better vocabulary range."},
+{q:"___ I have never worked abroad, I learn new things very quickly.",o:["Although","Because","So","Then"],f:"Although shows contrast."},
+{q:"Which ending matches ‘Dear Sir or Madam’?",o:["Yours faithfully,","Yours sincerely,","Best wishes,","Bye for now,"],f:"Dear Sir or Madam → Yours faithfully."}]},
+{k:"cloze",t:"Complete the letter",i:"Choose the best word or phrase for each gap.",
+x:`Dear Sir or Madam,<br>I am writing {0} apply for the summer camp in Wales. {1} I have always enjoyed working with children, I think I would be a good volunteer. {2}, I speak English fluently {3} I spent two summers in Ireland. I {4} be very grateful if you {5} send me more information about the programme. I look forward to {6} from you.<br>Yours faithfully,`,
+g:[{o:["to","for","at"]},{o:["Since","Unless","Although"]},{o:["In addition","However","Therefore"]},{o:["because","but","so"]},{o:["would","will","can"]},{o:["could","must","did"]},{o:["hearing","hear","to hear"]}]}]});
+
+/* ---------------- REVIEW ROOM ---------------- */
+ST.push({id:"rev1",room:"rev",t:"Online review: the genre",s:"Title, opening, experience, advice",T:360,
+goal:"I know how an online review is built and which style fits.",
+info:L("The genre in one picture",`<div class="paperbox"><p class="ln"><b>Title</b> – short and catchy, e.g. <i>Great idea, poor battery</i></p><p class="ln"><mark>I recently bought … because …</mark> <small>what, when and why</small></p><p class="ln">¶ problems · ¶ what you did · ¶ the result</p><p class="ln"><mark>If you are thinking about buying it, I would advise you to …</mark> <small>advice to the reader</small></p></div>`)
++L("Style",`<ul><li>You write for <b>other customers</b> on a website – talk to them (<i>you</i>).</li><li>Personal, lively and honest; give your <b>opinion with reasons</b>.</li><li>No <i>Dear Sir or Madam</i> and no <i>Yours faithfully</i>.</li></ul>`+EX(true,"The battery only lasted two hours, which was very disappointing.")+EX(false,"I am writing to inform you that the battery is not satisfactory.","sounds like a letter, not a review")),
+tasks:[{k:"mc",t:"Spot the genre features",i:"Choose the correct answer.",items:[
+{q:"Which sentence is the best beginning of an online review?",o:["I recently bought the SoundBand X2 headphones because I needed something for the bus.","Dear Sir or Madam, I am writing to apply for a job.","Hello, today I will tell you about the history of headphones.","Once upon a time there were headphones."],f:"It says what, when and why."},
+{q:"Which title fits an online review best?",o:["Great sound, terrible battery – my honest review","Review","A text about headphones","Dear customers"],f:"A good title is short and tells the reader what to expect."},
+{q:"Who is your reader?",o:["Other customers who think about buying the product","The teacher who marks the text","The manager of the company","Only my best friend"],f:"You advise other customers."},
+{q:"Which ending fits an online review?",o:["If you are thinking about buying them, I would advise you to try them in a shop first.","Yours faithfully, Max Miller","I hope to hear from you soon.","The end."],f:"A review ends with advice or a recommendation."}]},
+{k:"order",t:"Put the review in order",i:"Put the sentences in the right order.",
+items:["I recently booked a ticket for the escape room ‘The Lost Library’, because my friends had told me how exciting it was.","Unfortunately, the evening turned out to be a big disappointment.","To begin with, the room was freezing and most of the clues were impossible to read.","I told a member of staff about the problems, but he only gave me a blanket.","In the end, we left without solving a single puzzle.","So, if you are planning to go there, I would advise you to ask about the clues before you book."]}]});
+
+ST.push({id:"rev2",room:"rev",t:"Plan it: from task to content points",s:"Sort the details – and find the topic sentences",T:480,
+goal:"I can plan a review with four paragraphs: topic sentence plus three details each.",
+info:L("The task",PR("You took part in an activity that did not meet your expectations (for example a day trip, a workshop or a visit to an adventure park).","an <b>online review</b>",["what you did and why you chose it","what went wrong","what you did about the problem","your advice to the reader"])),
+tasks:[{k:"sort",t:"Which paragraph does the detail belong to?",i:"Tap a card, then tap the content point. Two cards are irrelevant.",
+b:[["c1","CP 1 · what you did and why"],["c2","CP 2 · what went wrong"],["c3","CP 3 · what you did about it"],["c4","CP 4 · advice to the reader"],["x","Irrelevant"]],
+c:[["I booked a day at the ‘Treetop Trail’ adventure park because the website promised ten different climbing routes.","c1"],["My cousin had recommended it, so my expectations were high.","c1"],["It was my birthday, and I wanted to try something exciting with my friends.","c1"],
+["Only three of the ten routes were open on the day.","c2"],["We had to wait almost two hours for the safety briefing.","c2"],["The equipment was old, and one harness did not fit properly.","c2"],
+["I complained to the manager at the ticket desk.","c3"],["He offered us a voucher, but it could only be used in winter.","c3"],["I wrote to customer service the next day and asked for a refund.","c3"],
+["Check on the website which routes are open before you buy a ticket.","c4"],["Arrive early, because the queues get much longer after eleven o'clock.","c4"],["Take your own gloves, as the borrowed ones are far too big.","c4"],
+["My brother's favourite colour is orange.","x"],["I love the new song by my favourite band.","x"]]},
+{k:"mc",t:"Topic sentences",i:"Which topic sentence introduces the content point best?",items:[
+{q:"CP 1 · what you did and why",o:["Last month I booked a day at the Treetop Trail adventure park because it looked like great fun online.","Adventure parks exist in many countries.","I am going to write about what I did.","The Treetop Trail is a park."],f:"It names the activity and gives a first reason."},
+{q:"CP 2 · what went wrong",o:["Unfortunately, I ran into several problems during the day.","Problems are bad.","I will now write about what went wrong.","There were problems."],f:"Unfortunately introduces the problems and promises details."},
+{q:"CP 3 · what you did about the problem",o:["I tried to sort out the problem straight away.","I did something.","Now I tell you what I did.","Doing things is important."],f:"It leads into the actions you took."},
+{q:"CP 4 · advice to the reader",o:["If you are planning to go there, here is my advice.","Advice is nice.","My advice is below.","I now give advice."],f:"It speaks to the reader and adds an if-clause."}]}]});
+
+ST.push({id:"rev3",room:"rev",t:"Upgrade it",s:"Precise words, advice sentences, linking",T:420,
+goal:"I can replace weak words and write advice with complex structures.",
+info:L("Make your words work",`<ul><li>Replace <b>nice, good, bad, thing</b> with precise words: <i>helpful, delicious, disappointing, device</i>.</li><li>Use <b>chunks</b>: <i>to be worth the money · to run out of battery · to fall short of my expectations</i>.</li><li>Give advice with <b>if-clauses</b>: <i>If you are thinking about buying it, …</i></li></ul>`),
+tasks:[{k:"mc",t:"Which word fits best?",i:"Choose the most precise word.",items:[
+{q:"The battery only lasted two hours, which was very ___ for the price.",o:["disappointing","nice","good","thing"],f:"A precise, negative adjective."},
+{q:"The staff were really ___ and answered all my questions patiently.",o:["helpful","thing","bad","empty"],f:"helpful describes useful staff."},
+{q:"I was ___ when I opened the box and found a broken screen.",o:["shocked","delighted","relaxed","thrilled"],f:"A broken screen is a bad surprise."},
+{q:"The phone is ___ and fits easily into my pocket.",o:["compact","enormous","heavy","complicated"],f:"compact = small and practical."},
+{q:"The instructions were so ___ that I could not set up the device.",o:["confusing","helpful","clear","easy"],f:"Only confusing explains the problem."}]},
+{k:"mc",t:"Advice and linking",i:"Choose the correct answer.",items:[
+{q:"Which sentence gives advice in a complex structure?",o:["If you are thinking about buying it, I would advise you to test it in a shop first.","Buy it.","Don't buy.","It is bad."],f:"An if-clause plus would advise you to …"},
+{q:"I tried to solve the problem. ___, nothing worked.",o:["However,","Because","For example,","In addition,"],f:"However shows contrast."},
+{q:"Which sentence contains a relative clause?",o:["The staff member who helped me was very friendly.","The staff were friendly.","I was helped by the staff.","The staff helped me."],f:"who helped me is a relative clause."}]}]});
+
+/* ---------------- BLOG ROOM ---------------- */
+ST.push({id:"blog1",room:"blog",t:"Blog entry: the genre",s:"Title, greeting, story, sign-off",T:360,
+goal:"I know how a blog entry is built and which tone fits.",
+info:L("The genre in one picture",`<div class="paperbox"><p class="ln"><b>Title</b> – e.g. <i>Day 1: Hello, Edinburgh!</i></p><p class="ln"><mark>Hi everyone,</mark> <small>greet your readers</small></p><p class="ln">¶ why you did it · ¶ how you prepared · ¶ what happened and how you felt · ¶ what comes next</p><p class="ln"><mark>Let me know in the comments … See you soon!</mark> <small>sign-off to the readers</small></p></div>`)
++L("Language",`<ul><li><b>Tenses:</b> past for what happened, present perfect for news (<i>I have just arrived</i>), <b>future</b> for plans (<i>we are going to …</i>).</li><li><b>Feelings:</b> <i>I was nervous / thrilled / exhausted.</i></li><li>Personal and lively – but still correct English.</li></ul>`),
+tasks:[{k:"sort",t:"Does it fit a blog entry?",i:"Tap a card, then tap the box.",b:[["ok","Fits a blog entry"],["no","Does not fit a blog entry"]],
+c:[["Hi everyone, I'm finally here!","ok"],["I can't wait to see what tomorrow brings – stay tuned!","ok"],["Day 1: Packing was a nightmare, but I made it.","ok"],["Let me know in the comments if you have been there too.","ok"],["Yours faithfully, Max Miller","no"],["I am writing to complain about the service.","no"],["Dear Sir or Madam,","no"],["The following report describes the results of the survey.","no"]]},
+{k:"order",t:"Put the blog entry in order",i:"The task lists the content points like this: reasons – preparations – first day – plans.",
+items:["Hi everyone! After a very long bus ride, I have finally arrived in Edinburgh.","I decided to do this summer course because I wanted to improve my English and meet people from all over the world.","Before I left, I spent weeks packing and reading about the city's history.","My first day was exciting, but also a bit overwhelming.","Tomorrow we are going to climb Arthur's Seat, and I am really looking forward to it!","Let me know in the comments if you have been there. See you soon!"]}]});
+
+ST.push({id:"blog2",room:"blog",t:"Plan it: from task to content points",s:"Sort the details – and find the topic sentences",T:480,
+goal:"I can plan a blog entry with four paragraphs.",
+info:L("The task",PR("You are spending a week at an international eco-camp in Scotland. Now you are sharing your experiences.","a <b>blog entry</b>",["your reasons for choosing the camp","preparations you made for the trip","your impressions of the first day","your plans for the rest of the week"])),
+tasks:[{k:"sort",t:"Which paragraph does the detail belong to?",i:"Tap a card, then tap the content point. Two cards are irrelevant.",
+b:[["c1","CP 1 · reasons for choosing the camp"],["c2","CP 2 · preparations"],["c3","CP 3 · impressions of the first day"],["c4","CP 4 · plans for the week"],["x","Irrelevant"]],
+c:[["I wanted to do something good for the environment during the holidays.","c1"],["I hoped to make international friends, because people from many countries come to the camp.","c1"],["I had never been to Scotland and always dreamed of seeing the Highlands.","c1"],
+["I bought waterproof boots, because it rains a lot in Scotland.","c2"],["I read the camp's website and made a list of everything I needed to pack.","c2"],["I practised talking about environmental topics in English with my sister.","c2"],
+["The view of the lake from my tent was breathtaking.","c3"],["At dinner I met a girl from Canada, and we immediately started chatting about our hobbies.","c3"],["The first day was tiring, because we planted trees for six hours.","c3"],
+["On Wednesday we are going to clean the beach, and I am sure it will be hard work.","c4"],["I am going to try kayaking on Thursday, although I am a bit nervous.","c4"],["At the weekend we are planning a campfire party with music.","c4"],
+["My phone has a cracked screen.","x"],["My neighbour has two dogs.","x"]]},
+{k:"mc",t:"Topic sentences",i:"Which topic sentence introduces the content point best?",items:[
+{q:"CP 1 · reasons for choosing the camp",o:["There were three reasons why I chose this eco-camp.","Eco-camps are in Scotland.","I want to talk about the reasons.","Reasons are always important."],f:"It introduces the reasons and promises three details."},
+{q:"CP 2 · preparations",o:["Before I left, I spent weeks getting everything ready.","Preparing is something.","Now I will write what I prepared.","Everything was ready."],f:"Before I left sets up the time and the topic."},
+{q:"CP 3 · impressions of the first day",o:["My first day was exciting, but also a bit exhausting.","The first day was a day.","I will describe the first day now.","Days are long."],f:"It gives your overall feeling and invites details."},
+{q:"CP 4 · plans for the week",o:["I am really looking forward to the rest of the week, because we have lots of plans.","The week is long.","Plans: see below.","I will make plans."],f:"It leads into the plans with a feeling and a reason."}]}]});
+
+ST.push({id:"blog3",room:"blog",t:"Upgrade it",s:"Tenses that tell the story – and vivid words",T:420,
+goal:"I can use past, present perfect and future correctly in a blog entry.",
+info:L("Tenses tell the story",`<table class="tbl"><tr><td>Past simple</td><td>what happened: <i>I arrived yesterday.</i></td></tr><tr><td>Present perfect</td><td>news with a link to now: <i>I have been here since Monday.</i></td></tr><tr><td>going to / present progressive</td><td>plans: <i>We are going to visit the castle.</i></td></tr></table>`),
+tasks:[{k:"cloze",t:"Complete the blog entry",i:"Choose the correct verb form for each gap.",
+x:`Hi everyone! I {0} in Edinburgh since yesterday afternoon, and I already love it. Before I left, I {1} a long list of things to pack. The first day {2} exhausting, but I {3} a lot of new friends. Tomorrow we {4} the castle, and I {5} wait!`,
+g:[{o:["have been","was","am being"]},{o:["wrote","have written","was written"]},{o:["was","has been","is"]},{o:["made","will make","make"]},{o:["are going to visit","visited","have visited"]},{o:["can't","couldn't","didn't"]}]},
+{k:"mc",t:"Vivid and complex",i:"Choose the correct answer.",items:[
+{q:"Which sentence is more vivid and personal?",o:["The view from my tent was breathtaking – I could see the whole lake in the morning mist.","The view was good.","I saw a lake.","There was a nice view."],f:"Concrete details and strong words."},
+{q:"Which ending suits a blog entry?",o:["Let me know in the comments if you have ever been to Scotland. See you soon!","Yours faithfully, Max","I look forward to hearing from you.","Thank you for your attention."],f:"A blog talks to its readers."},
+{q:"Which sentence is the most complex (it contains a subordinate clause)?",o:["If the weather is fine tomorrow, we are going to climb the hill.","Tomorrow we are going to climb the hill.","We will climb the hill.","I want to climb the hill."],f:"The if-clause is a subordinate clause."}]}]});
+
+/* ---------------- COMPLAINTS DESK ---------------- */
+ST.push({id:"comp1",room:"comp",t:"E-mail of complaint: the genre",s:"Structure, tone and the right greeting",T:360,
+goal:"I know how a formal complaint is built and which tone fits.",
+info:L("How a complaint e-mail is built (Student's Book, Unit 3, pp. 78–79)",`<ol><li><b>Introduction:</b> say why you write – <i>I am writing to complain about …</i></li><li><b>Details:</b> what did you order, when, and what went wrong?</li><li><b>What you did and how you feel:</b> <i>I phoned your customer service … As you can imagine, I am extremely disappointed with …</i></li><li><b>What you want:</b> <i>I am asking for … · I would appreciate it if you could get back to me …</i></li></ol>`)
++L("Tone: firm but polite",EX(true,"I am extremely disappointed with your service.")+EX(false,"Your company is useless!","rude – this weakens your case")+TIP("<i>Dear Sir or Madam</i> → <i>Yours faithfully</i>. Useful words from the book: refund, apology, delay, look into, get back to me, supervisor, confirmation, within.")),
+tasks:[{k:"order",t:"Build the e-mail",i:"The content points are: what you ordered – what is wrong – what you did – what you want. Put the parts in the right order.",
+items:["Dear Sir or Madam,","I am writing to complain about the trainers that I ordered from your website on 3rd November.","The parcel arrived two weeks late, and when I opened it, I found a pair in the wrong size.","I phoned your customer service twice, but nobody called me back. As you can imagine, I am extremely disappointed with your service.","I would therefore like to ask for a full refund and an apology. I would appreciate it if you could get back to me within seven days.","Yours faithfully, Lena Weber"]},
+{k:"sort",t:"Polite or too aggressive?",i:"Which sentences would you really send to a company?",b:[["ok","Polite and formal"],["no","Too aggressive or informal"]],
+c:[["I would appreciate it if you could look into this matter.","ok"],["I am asking for a full refund.","ok"],["I am afraid the product does not match its description.","ok"],["Please let me know what you intend to do.","ok"],["Your company is useless!","no"],["Give me my money back NOW!","no"],["Hey, what's up with my order?","no"],["I will tell everybody that you are criminals.","no"]]}]});
+
+ST.push({id:"comp2",room:"comp",t:"Plan it: from task to content points",s:"Sort the details – and find the topic sentences",T:480,
+goal:"I can plan a complaint with four paragraphs.",
+info:L("The task",PR("You ordered a pair of wireless headphones online. They arrived late, and one side does not work.","an <b>e-mail of complaint</b> to the company",["what you ordered and when","what is wrong","what you have already done about it","what you expect the company to do"],"You need not write any addresses. ")),
+tasks:[{k:"sort",t:"Which paragraph does the detail belong to?",i:"Tap a card, then tap the content point. Two cards are irrelevant.",
+b:[["c1","CP 1 · what you ordered and when"],["c2","CP 2 · what is wrong"],["c3","CP 3 · what you did"],["c4","CP 4 · what you expect"],["x","Irrelevant"]],
+c:[["I ordered a pair of wireless headphones from your website on 12th November.","c1"],["Your confirmation e-mail promised delivery within three working days.","c1"],["I paid extra for express delivery, because I needed the headphones for a school trip.","c1"],
+["The parcel arrived eight days late.","c2"],["The left earphone does not work at all.","c2"],["The box was damaged, and the instructions were missing.","c2"],
+["I phoned your customer service on Monday, but I was on hold for forty minutes.","c3"],["I sent two e-mails to the address on your website and received no reply.","c3"],["I spoke to a supervisor, who promised to call me back, but nobody did.","c3"],
+["I would like to receive a full refund.","c4"],["I expect an apology for the delay and the poor service.","c4"],["I would appreciate it if you could look into this matter and get back to me within a week.","c4"],
+["My favourite band is playing in Munich next year.","x"],["My mother likes red headphones.","x"]]},
+{k:"mc",t:"Topic sentences",i:"Which topic sentence introduces the content point best?",items:[
+{q:"CP 1 · what you ordered and when",o:["I am writing to complain about a pair of headphones that I ordered from your website.","I have headphones.","Headphones are a nice thing.","I will write about my order."],f:"It states the purpose of the e-mail and the product."},
+{q:"CP 2 · what is wrong",o:["Unfortunately, there are several problems with my order.","The problems are bad.","I will write the problems now.","Problems exist."],f:"Unfortunately introduces the problems."},
+{q:"CP 3 · what you did",o:["I have already tried to solve the problem myself.","I did a lot.","Doing things is important.","Now I tell you what I did."],f:"The present perfect shows a link to now."},
+{q:"CP 4 · what you expect",o:["I would therefore like to ask you to solve this problem quickly.","I want things.","What I want is below.","Now I write what I expect."],f:"Polite, formal and clear."}]}]});
+
+ST.push({id:"comp3",room:"comp",t:"Upgrade it",s:"Formal phrases and complaint vocabulary",T:420,
+goal:"I can use formal phrases and the vocabulary of complaints correctly.",
+info:L("Words for a complaint",`<table class="tbl"><tr><td>Opening</td><td>I am writing to complain about …</td></tr><tr><td>Feelings</td><td>As you can imagine, I am extremely disappointed with …</td></tr><tr><td>Request</td><td>I am asking for … · I would appreciate it if you could …</td></tr><tr><td>Consequence</td><td>Otherwise, I will have to …</td></tr></table>`),
+tasks:[{k:"mc",t:"Choose the best version",i:"Choose the correct answer.",items:[
+{q:"Which sentence is polite and formal?",o:["I would appreciate it if you could replace the headphones.","Replace my stuff now!","Give me new headphones or else.","You must fix this, yeah?"],f:"Polite request with would appreciate it."},
+{q:"Which ending is correct after ‘Dear Sir or Madam’?",o:["Yours faithfully,","Yours sincerely,","Love,","See you!"],f:"Dear Sir or Madam → Yours faithfully."},
+{q:"Which sentence shows how you feel in a formal way?",o:["As you can imagine, I am extremely disappointed with the service.","I am so angry, it's rubbish.","The service was a joke, lol.","I hate your shop."],f:"Strong feeling, formal words."},
+{q:"Which sentence uses a complex structure for the request?",o:["I would appreciate it if you could get back to me within a week.","Call me.","I want money.","Answer please."],f:"would appreciate it if you could … is a polite complex request."}]},
+{k:"cloze",t:"Complete the paragraph",i:"Choose the best word or phrase for each gap.",
+x:`I am writing to complain {0} the delay of my order. I would {1} it if you could {2} this matter and {3} to me by Friday. {4}, I will have to ask for a full {5}.`,
+g:[{o:["about","for","to"]},{o:["appreciate","enjoy","become"]},{o:["look into","look after","look up to"]},{o:["get back","go up","take over"]},{o:["Otherwise","Moreover","For example"]},{o:["refund","delay","label"]}]}]});
+
+/* ===== content: workshop floor and exam hall (part 2) ===== */
+ST.push({id:"link",room:"work",t:"Linking Lab",s:"Basic and complex linking for every purpose",T:480,
+goal:"I can choose linking words that fit the purpose and show a range from basic to complex.",
+info:L("Linking words by purpose",`<table class="tbl"><tr><th>Purpose</th><th>Basic</th><th>Complex</th></tr>
+<tr><td>sequence</td><td>then, next, after</td><td>to begin with, first of all, afterwards, as soon as, finally</td></tr>
+<tr><td>addition</td><td>and, also</td><td>moreover, furthermore, in addition, besides, as well as, not only … but also</td></tr>
+<tr><td>cause / reason</td><td>because</td><td>as, since, due to, for this reason, this is why</td></tr>
+<tr><td>result</td><td>so</td><td>therefore, as a result, consequently</td></tr>
+<tr><td>contrast</td><td>but</td><td>although, even though, however, whereas, in contrast, on the one hand … on the other hand</td></tr>
+<tr><td>example</td><td>for example</td><td>for instance, such as, to illustrate</td></tr>
+<tr><td>conclusion</td><td>so</td><td>in conclusion, all in all, to sum up, on the whole</td></tr></table>`)
++L("Good linking is more than a word list",`<ul><li>A <b>topic sentence</b> or a linking phrase also links your text: <i>Before I come, I would like to ask …</i></li><li>Use <b>different</b> linkers and use them <b>correctly</b>. Wrong or repeated linking costs points.</li><li><b>Where does it go?</b> Linkers like <i>however</i> and <i>moreover</i> start a sentence and are followed by a comma.</li></ul>`),
+tasks:[{k:"sort",t:"Basic or complex?",i:"Tap a card, then tap the box.",b:[["b","Basic linking"],["c","Complex linking"]],
+c:[["and","b"],["but","b"],["because","b"],["so","b"],["then","b"],["also","b"],["for example","b"],["moreover","c"],["however","c"],["although","c"],["therefore","c"],["in addition","c"],["as a result","c"],["whereas","c"]]},
+{k:"cloze",t:"The right linker",i:"Choose the linker that fits the purpose.",
+x:`I am keen to take part in the exchange for two reasons. {0}, I would like to improve my English. {1}, I am interested in British culture. {2} I have never been abroad on my own, I am very independent. I am sure I will enjoy the programme. {3}, I have a few questions about my stay. {4}, could you tell me where I would live? {5}, I would like to know how much the programme costs. {6}, thank you for considering my application.`,
+g:[{o:["To begin with","As a result","In contrast"]},{o:["Furthermore","Although","Therefore"]},{o:["Although","Because of","Then"]},{o:["However","Therefore","For example"]},{o:["First of all","In conclusion","Whereas"]},{o:["Secondly","Nevertheless","For example"]},{o:["In conclusion","For instance","Even though"]}]}]});
+
+ST.push({id:"gram",room:"work",t:"Grammar Workshop",s:"Simple and complex structures",T:480,
+goal:"I can recognise simple and complex structures and use some of them in my own text.",
+info:L("Range = simple + complex",`<table class="tbl"><tr><th>Simple</th><th>Complex</th></tr><tr><td>simple present, simple past, imperative</td><td>present perfect (progressive), past perfect, past progressive</td></tr><tr><td>present progressive, going to, will</td><td>passive · relative clauses · if-clauses</td></tr><tr><td>can, could · affirmative, negative and question sentences</td><td>reported speech · indirect questions · comparatives and superlatives · gerunds</td></tr></table>`+TIP("A text with <b>only</b> simple structures – even a perfect one – reaches only a basic range. Add some complex structures and try a few more, even if one is not perfect.")),
+tasks:[{k:"sort",t:"Simple or complex?",i:"Tap a card, then tap the box.",b:[["s","Simple structure"],["c","Complex structure"]],
+c:[["I like working with children.","s"],["I am writing to apply for the job.","s"],["I will send you my CV tomorrow.","s"],["Can you tell me more?","s"],["I live in a small town.","s"],["I have been learning English for ten years.","c"],["The town, which lies on a river, is famous for its castle.","c"],["If I get the place, I will work very hard.","c"],["I would like to know where I will stay.","c"],["The rooms were cleaned only once.","c"]]},
+{k:"mc",t:"Find the structure",i:"Choose the correct answer.",items:[
+{q:"Which sentence contains a relative clause?",o:["The guide who showed us the castle was friendly.","The guide was friendly and funny.","We saw the castle.","The castle is old."],f:"who showed us the castle"},
+{q:"Which sentence is a type 1 conditional (if-clause)?",o:["If it rains tomorrow, we will stay inside.","When it rains, the garden smells wonderful.","We will stay inside tomorrow.","It will rain tomorrow, and we will stay inside."],f:"If + present simple, will + infinitive."},
+{q:"Which sentence uses the present perfect correctly?",o:["I have visited London three times.","I have visited London last year.","I visit London three times.","I was visiting London three times."],f:"No finished time (last year) with the present perfect."},
+{q:"Which sentence contains an indirect question?",o:["Could you tell me when the programme starts?","When does the programme start?","I know the programme.","The programme starts in July."],f:"Word order of a statement after when."},
+{q:"Which sentence is in the passive?",o:["The tickets were sent to us by e-mail.","We sent the tickets by e-mail.","The tickets are in my bag.","We always send tickets by e-mail."],f:"were sent = passive."}]}]});
+
+ST.push({id:"voc",room:"work",t:"Vocabulary Archive",s:"Range, paraphrasing and spelling",T:540,
+goal:"I can vary my words, paraphrase the task and avoid typical spelling mistakes.",
+info:L("Range and accuracy",`<ul><li><b>Range:</b> vary your words. Use synonyms, paraphrases and <b>chunks</b> instead of repeating <i>nice, good, thing, very, want</i>.</li><li><b>Paraphrase the task.</b> Words copied from the task do not count towards your range.</li><li><b>Accuracy:</b> the right word, correct spelling and capital letters.</li></ul>`)
++L("Paraphrasing the task",`<table class="tbl"><tr><th>Task says …</th><th>You could write …</th></tr><tr><td>reasons for applying</td><td>why I would like to join the programme</td></tr><tr><td>personal qualities</td><td>what makes me a suitable candidate</td></tr><tr><td>your advice to the reader</td><td>my recommendation for other customers</td></tr></table>`),
+tasks:[{k:"mc",t:"Paraphrase it",i:"Which phrase paraphrases the task wording?",items:[
+{q:"reasons for applying",o:["why I would like to join the programme","reasons for applying","applying reasons","because"],f:"Own words, same meaning."},
+{q:"problems you had with the device",o:["what went wrong with the gadget","problems I had with the device","device problems","the device"],f:"gadget + went wrong replace the task words."},
+{q:"your plans for the coming days",o:["what I am going to do during the next few days","my plans for the coming days","the coming days","plans"],f:"A fresh formulation with going to."},
+{q:"your advice to the reader",o:["my recommendation for other customers","your advice to the reader","advice reader","the reader"],f:"recommendation + other customers."}]},
+{k:"mc",t:"Word choice and spelling",i:"Choose the correct answer.",items:[
+{q:"Please send me further ___ about the programme.",o:["information","informations","infos","informationes"],f:"information is uncountable."},
+{q:"I would like to ___ my English.",o:["improve","improvement","improved","improves"],f:"would like to + infinitive."},
+{q:"Which word is spelt correctly?",o:["recommend","reccomend","recomend","recommand"],f:"re-com-mend: one c, two m."},
+{q:"Which word is spelt correctly?",o:["disappointed","dissapointed","disapointed","dissappointed"],f:"dis-appointed: one s, two p."},
+{q:"Which word is spelt correctly?",o:["definitely","definately","definitly","defanitely"],f:"defin-ite-ly."},
+{q:"Which word is spelt correctly?",o:["accommodation","accomodation","acommodation","accommadation"],f:"two c, two m."},
+{q:"Which word is spelt correctly?",o:["experience","experiance","expirience","experiense"],f:"experi-ence."},
+{q:"Which sentence uses capital letters correctly?",o:["Last summer I travelled to Scotland with my class.","Last Summer I travelled to scotland with my Class.","last summer i travelled to Scotland with my class.","Last summer I Travelled to Scotland with my class."],f:"Names of countries and the word I start with a capital."}]},
+{k:"sort",t:"Strong chunk or weak word?",i:"Tap a card, then tap the box.",b:[["s","Strong, precise chunk"],["w","Basic or vague"]],
+c:[["I am keen on travelling.","s"],["It is definitely worth the money.","s"],["I am looking forward to meeting you.","s"],["No matter how hard I tried, it did not work.","s"],["As far as I am concerned, it was a mistake.","s"],["It was very nice.","w"],["There were a lot of things.","w"],["It was good.","w"],["It was a bad thing.","w"],["I like it very much.","w"]]}]});
+
+/* ---------------- EXAM HALL ---------------- */
+const PAPERS={
+x1:{title:"Exam Paper 1",s:"Task A: letter of application · Task B: blog entry",
+A:{genre:"application",type:"letter of application",
+intro:"A British radio station is looking for young reporters from Germany for a four-week summer internship in London. You would like to apply.",
+cps:["reasons for applying","personal qualities and skills","details of the internship you would like to know more about","a story from your area that you could report on and why"],extra:"You need not write any addresses. "},
+B:{genre:"blog",type:"blog entry",
+intro:"Your class is on a four-day school trip to London, and you have been chosen to write the class blog. Now you are sharing your experiences.",
+cps:["why you were looking forward to the trip","preparations you made before leaving","impressions of your first day in London","your plans for the next days"],extra:""}},
+x2:{title:"Exam Paper 2",s:"Task A: online review · Task B: e-mail of complaint",
+A:{genre:"review",type:"online review",
+intro:"You have been using a language-learning app for two months, but it does not work the way the advert promised.",
+cps:["the app and your reasons for choosing it","problem(s) you had with the app","what you did to solve the problem(s)","your advice to the reader"],extra:""},
+B:{genre:"complaint",type:"e-mail of complaint",
+intro:"You booked a coach for your class's day trip to a theme park, but the trip did not go as planned (for example, the coach arrived late or was not suitable). You write to the coach company.",
+cps:["what you booked and when","what went wrong","what you did about it on the day","what you expect the company to do now"],extra:"You need not write any addresses. "}}};
+
+const GENRE_INFO={
+application:{label:"Letter of application",features:"Dear Sir or Madam · I am writing to apply for … · one paragraph per CP · I look forward to hearing from you · Yours faithfully + full name",
+help:["I am writing to apply for …","To begin with, I would like to explain why …","As for my personal qualities, I am …","I have experience of …","Before I come, I would like to find out …","Could you tell me …?","If I am accepted, I would love to …","I would be grateful if you could …","I look forward to hearing from you."]},
+blog:{label:"Blog entry",features:"Title · Hi everyone · past tense for what happened · going to for plans · feelings · Let me know in the comments / See you soon",
+help:["Hi everyone! …","I decided to … because …","Before I left, I …","My first day was … because …","I couldn't believe …","Tomorrow we are going to …","I'm really looking forward to …","I can't wait to …","Let me know in the comments … See you soon!"]},
+review:{label:"Online review",features:"Catchy title · I recently bought/booked … because … · problems · what you did · advice to the reader (you)",
+help:["I recently bought / booked … because …","Unfortunately, …","To begin with, … On top of that, …","I tried to solve the problem by …","In the end, …","If you are thinking about …, I would advise you to …","I can (not) recommend … because …"]},
+complaint:{label:"E-mail of complaint",features:"Dear Sir or Madam · I am writing to complain about … · facts · what you did · what you want · Yours faithfully + full name",
+help:["I am writing to complain about …","I booked … on … for …","However, when …, …","As you can imagine, I am extremely disappointed with …","I phoned / e-mailed …, but …","I am asking for … / I would like to receive …","I would appreciate it if you could get back to me …","Otherwise, I will have to …"]}};
+
+const BAND_TXT={
+cc:{7:"Ideas are organised logically throughout. I use varied, complex linking correctly.",5:"Ideas are generally well organised. I use basic linking correctly and try some complex linking.",3:"Ideas are loosely organised. I use basic linking; some is wrong or repeated.",1:"There is hardly any organisation or linking."},
+gr:{7:"Good range with some complex structures. Most sentences are error-free.",5:"Sufficient range: simple structures and attempts at complex ones. Occasional errors, but the meaning is clear.",3:"Basic range, only simple structures. Frequent errors that sometimes cause difficulties.",1:"No range. Errors often distort the meaning."},
+vo:{7:"Good range; I vary my words. Most words and spellings are correct.",5:"Sufficient range; I can express my ideas well and try wider vocabulary. Occasional errors.",3:"Basic range, some repetition and gaps. Frequent errors that cause difficulties.",1:"Vocabulary is too basic. Errors distort the meaning."},
+iq:{2:"Right genre, format and style. The text fulfils its purpose completely.",1:"A few minor genre, format or style problems.",0:"Several problems with genre, format or style. The text does not fulfil its purpose."}};
+
+/* every exam paper is a station */
+Object.keys(PAPERS).forEach((id,n)=>ST.push({id,room:"exam",exam:1,t:PAPERS[id].title,s:PAPERS[id].s,T:2400,
+goal:"I can plan, write and check a full Guided Writing text of about 200 words."}));
+
+/* ===== engine ===== */
+"use strict";
+const KEY="cs-english10-writing-library-v1";
+let S={done:{},v:{},stat:{},time:{},pts:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){}
+["done","v","stat","time","pts"].forEach(k=>{S[k]=S[k]||{}});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const V=(k,d)=>S.v[k]===undefined?d:S.v[k];
+const setV=(k,x)=>{S.v[k]=x;save()};
+
+/* ---------- seeded shuffles ---------- */
+function hsh(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)|0;let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296}}
+function perm(n,seed,notId){const r=rng(hsh(seed));let p,tries=0;do{p=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}tries++}while(notId&&n>1&&p.every((x,i)=>x===i)&&tries<30);return p}
+
+/* ---------- prepare tasks (shuffle options, keep answers) ---------- */
+ST.push({id:"cert",room:"cert",cert:1,t:"My library card",s:"Create your PDF certificate and class code",T:0,goal:"I can save my results as a PDF."});
+ROOMS.push({id:"cert",t:"Library Card Desk",s:"Your certificate",c:"#a8801f",ic:"key"});
+ST.forEach(st=>(st.tasks||[]).forEach((t,ti)=>{
+  t.key=st.id+"_"+ti;
+  if(t.k==="mc")t.items.forEach((it,i)=>{const n=it.o.length,p=t.fix?[...Array(n).keys()]:perm(n,t.key+i);it.opts=p.map(j=>it.o[j]);it.ans=new Set((it.a||[0]).map(j=>p.indexOf(j)))});
+  if(t.k==="cloze")t.g.forEach((g,i)=>{const n=g.o.length,p=perm(n,t.key+"g"+i);g.opts=p.map(j=>g.o[j]);g.ans=new Set((g.a||[0]).map(j=>p.indexOf(j)))});
+  if(t.k==="sort")t.ord=perm(t.c.length,t.key+"c");
+  if(t.k==="order")t.p0=perm(t.items.length,t.key+"o",true);
+}));
+const work=()=>ST.filter(s=>!s.cert);
+const roomOf=id=>ROOMS.find(r=>r.id===id);
+
+/* ---------- icons and hero ---------- */
+const ICONS={key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v4M15 12v3"/>',envelope:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 8l9 6 9-6"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',mega:'<path d="M4 10v4h3l7 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',exam:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',book:'<path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v13"/>'};
+const icon=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]}</svg>`;
+function heroSvg(){
+  const r=rng(11),cols=["#c0392b","#2f5d9e","#d9822b","#1f8a8a","#6a3fa0","#4f8a4a","#c9993f","#8e5a3c","#e8dcc0"];
+  let s=`<svg class="lib" viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A cosy library with tall bookshelves, an arched window and a reading lamp"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#f2b66b"/></linearGradient></defs><rect width="520" height="340" fill="#2a1d14" opacity=".55"/>`;
+  s+=`<path d="M200 250V110a60 60 0 0 1 120 0V250z" fill="url(#gw)" stroke="#c9993f" stroke-width="6"/><path d="M260 50V250M200 130H320" stroke="#c9993f" stroke-width="4"/>`;
+  [[18,164],[342,160]].forEach(([x0,w])=>{
+    for(let row=0;row<4;row++){const y=40+row*58;s+=`<rect x="${x0}" y="${y+46}" width="${w}" height="8" fill="#6b4a2f"/>`;let x=x0+4;while(x<x0+w-14){const bw=8+Math.floor(r()*10),bh=30+Math.floor(r()*14);s+=`<rect x="${x}" y="${y+46-bh}" width="${bw}" height="${bh}" rx="1.5" fill="${cols[Math.floor(r()*cols.length)]}"/>`;x+=bw+2}}
+    s+=`<rect x="${x0-6}" y="30" width="6" height="250" fill="#6b4a2f"/><rect x="${x0+w}" y="30" width="6" height="250" fill="#6b4a2f"/>`});
+  s+=`<rect y="282" width="520" height="58" fill="#4a3222"/><rect x="170" y="268" width="180" height="14" rx="4" fill="#8f6a1f"/><rect x="190" y="282" width="10" height="40" fill="#6b4a2f"/><rect x="320" y="282" width="10" height="40" fill="#6b4a2f"/>`;
+  s+=`<path d="M215 266l45-12 45 12-45 8z" fill="#fffdf6"/><path d="M260 254v20" stroke="#c9993f"/>`;
+  s+=`<path d="M326 268v-36" stroke="#c9993f" stroke-width="4"/><path d="M308 232l18-26 18 26z" fill="#e8b94d"/><ellipse cx="326" cy="240" rx="44" ry="16" fill="#ffd76a" opacity=".25"/>`;
+  return s+`</svg>`}
+
+/* ---------- points, ranks ---------- */
+const RANKS=[[0,"Visitor","🔑"],[900,"Library member","📇"],[1800,"Bookworm","📖"],[2800,"Researcher","🔍"],[3800,"Author","✒️"],[4800,"Bestselling author","🏆"]];
+const MAXP=work().filter(s=>!s.exam).length*250+work().filter(s=>s.exam).length*500;
+const ptsOf=p=>p?(p.base||0)+(p.speed||0)+(p.bonus||0):0;
+const totalPts=()=>work().reduce((a,s)=>a+(S.done[s.id]?ptsOf(S.pts[s.id]):0),0);
+const doneCount=()=>work().filter(s=>S.done[s.id]).length;
+const totalTime=()=>work().reduce((a,s)=>a+(S.time[s.id]||0),0);
+const starTotal=()=>work().reduce((a,s)=>a+((S.pts[s.id]||{}).stars||0),0);
+const rankIdx=p=>{let r=0;RANKS.forEach((x,i)=>{if(p>=x[0])r=i});return r};
+const fmtT=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+const starStr=n=>"★".repeat(n)+"☆".repeat(3-n);
+function award(st){
+  const z=S.stat[st.id]||{checks:1},c=z.checks,tm=S.time[st.id]||0,T=st.T;
+  const p={base:Math.max(50,200-50*(c-1)),speed:Math.round(50*Math.max(0,Math.min(1,(2*T-tm)/T))),stars:c<=1?3:c<=3?2:1};
+  S.pts[st.id]=p;S.done[st.id]=1;save();
+  return `<br><b>+${ptsOf(p)} points</b> <span class="stars">${starStr(p.stars)}</span><small>Accuracy ${p.base} (${c} check${c>1?"s":""}) · speed bonus ${p.speed} (${fmtT(tm)})</small>`}
+function board(){const p=totalPts(),ri=rankIdx(p),r=RANKS[ri],nx=RANKS[ri+1],pct=nx?Math.round((p-r[0])/(nx[0]-r[0])*100):100;
+  return `<div class="board"><div class="rk" aria-hidden="true">${r[2]}</div><div class="bd"><div class="rn">${r[1]} · ${p} points</div><div class="nb" role="img" aria-label="Progress to the next rank"><i style="width:${pct}%"></i></div><div class="pts">${nx?(nx[0]-p)+" points to the next rank: "+nx[1]:"Top rank reached – well done!"} · ${doneCount()} of ${work().length} stations finished</div></div></div>`}
+function updHead(){const n=doneCount(),N=work().length;$("#pt").textContent=n+" / "+N;$("#sp").textContent=totalPts()+" pts";$("#pb").style.width=Math.round(n/N*100)+"%"}
+
+/* ---------- time on task ---------- */
+let curSt=null;
+setInterval(()=>{if(curSt&&!document.hidden&&!S.done[curSt]){S.time[curSt]=(S.time[curSt]||0)+1;const e=$("#tm");if(e)e.textContent="⏱ "+fmtT(S.time[curSt]);if(S.time[curSt]%5===0)save()}},1000);
+
+/* ---------- task rendering ---------- */
+function taskHtml(t,ti){
+  const k=t.key;let h=`<section class="task" data-t="${ti}"><h3><i>${ti+1}</i>${esc(t.t)}</h3><p class="inst">${esc(t.i||"")}</p>`;
+  if(t.k==="mc")h+=t.items.map((it,i)=>`<div class="item" data-i="${i}"><p class="q"><b>${i+1}</b>${esc(it.q)}</p><div class="opts">${it.opts.map((o,j)=>`<button class="opt" type="button" aria-pressed="${V(k+"."+i)===j}" data-mc="${k}|${i}|${j}">${esc(o)}</button>`).join("")}</div><div class="fb" aria-live="polite"></div></div>`).join("");
+  if(t.k==="sort")h+=sortInner(t);
+  if(t.k==="order")h+=orderInner(t);
+  if(t.k==="cloze")h+=`<div class="cloze">`+t.x.replace(/\{(\d+)\}/g,(m,i)=>{const g=t.g[+i],cur=V(k+"."+i);return `<select data-cz="${k}|${i}" aria-label="Gap ${+i+1}"><option value="">…</option>${g.opts.map((o,j)=>`<option value="${j}"${cur===j?" selected":""}>${esc(o)}</option>`).join("")}</select>`})+`</div>`;
+  return h+`</section>`}
+function sortInner(t){
+  const k=t.key,p=V(k,{}),sel=V(k+".sel",null);
+  const chip=i=>`<button type="button" class="chip${sel===i?" sel":""}" data-chip="${k}|${i}">${esc(t.c[i][0])}</button>`;
+  return `<div class="pool" data-pool="${k}">${t.ord.filter(i=>p[i]===undefined).map(chip).join("")}</div><div class="buckets">${t.b.map(b=>`<div class="bucket" data-bucket="${k}|${b[0]}"><div class="bh">${esc(b[1])}</div><div class="inb">${t.ord.filter(i=>p[i]===b[0]).map(chip).join("")}</div></div>`).join("")}</div>`}
+function orderInner(t){
+  const k=t.key,o=V(k,t.p0);
+  return `<div class="olist">`+o.map((idx,pos)=>`<div class="ord" data-pos="${pos}"><span class="n">${pos+1}</span><div class="otx">${esc(t.items[idx])}</div><button class="mv" type="button" data-mv="${k}|${pos}|-1" aria-label="Move up">▲</button><button class="mv" type="button" data-mv="${k}|${pos}|1" aria-label="Move down">▼</button></div>`).join("")+`</div>`}
+function redrawTask(k){
+  const [sid,ti]=k.split("_"),st=ST.find(s=>s.id===sid),t=st.tasks[+ti],root=$(`#st .task[data-t="${ti}"]`);if(!root)return;
+  const h=t.k==="sort"?sortInner(t):orderInner(t);
+  root.querySelector(t.k==="sort"?".pool":".olist").insertAdjacentHTML("beforebegin","<i data-tmp></i>");
+  $$(t.k==="sort"?".pool,.buckets":".olist",root).forEach(e=>e.remove());
+  root.querySelector("i[data-tmp]").outerHTML=h}
+
+/* ---------- checking ---------- */
+const mark=(el,good,bad)=>{el.classList.toggle("ok",!!good);el.classList.toggle("bad",!!bad)};
+function checkTask(t,ti){
+  const k=t.key,root=$(`#st .task[data-t="${ti}"]`);let ok=0,total=0;
+  if(t.k==="mc")t.items.forEach((it,i)=>{total++;const a=V(k+"."+i),good=a!==undefined&&it.ans.has(a),el=$(`.item[data-i="${i}"]`,root),fb=$(".fb",el);mark(el,good,a!==undefined&&!good);fb.className="fb "+(good?"good":a===undefined?"":"bad");fb.textContent=good?"✓ "+it.f:(a===undefined?"Choose an answer.":"✗ Not quite – think again.");if(good)ok++});
+  if(t.k==="sort"){const p=V(k,{});t.c.forEach((c,i)=>{total++;const good=p[i]===c[1];if(good)ok++;const el=$(`.chip[data-chip="${k}|${i}"]`,root);if(el)mark(el,good,p[i]!==undefined&&!good)})}
+  if(t.k==="order"){const o=V(k,t.p0);o.forEach((idx,pos)=>{total++;const good=idx===pos;if(good)ok++;mark($(`.ord[data-pos="${pos}"]`,root),good,!good)})}
+  if(t.k==="cloze")t.g.forEach((g,i)=>{total++;const a=V(k+"."+i),good=a!==undefined&&g.ans.has(a);if(good)ok++;const el=$(`select[data-cz="${k}|${i}"]`,root);mark(el,good,a!==undefined&&!good)});
+  return{ok,total}}
+function checkStation(st){let ok=0,total=0;st.tasks.forEach((t,ti)=>{const r=checkTask(t,ti);ok+=r.ok;total+=r.total});return{ok,total}}
+
+/* ---------- views ---------- */
+function home(){
+  curSt=null;
+  $("#app").innerHTML=`<section class="hero"><div class="tx"><div class="eyebrow">Year 10 · Guided Writing</div><h1>The Writing Library</h1><p>Walk through the rooms, learn what examiners look for and train four exam text types. Collect points, move up the ranks and write two full exam papers in the Exam Hall.</p></div>${heroSvg()}</section>
+<div class="how"><div><b>1 · Read</b>Every station starts with an info card.</div><div><b>2 · Practise</b>Sort, order and choose.</div><div><b>3 · Check</b>Fewer checks mean more points.</div><div><b>4 · Write</b>Two exam papers with a self-check.</div><div><b>5 · Save</b>Make your certificate.</div></div>
+${board()}
+<p><b>Suggested route:</b> Entrance Hall first, then the four genre rooms (in any order), the Workshop Floor and the Exam Hall. Keep your Student's Book open.</p>`
+  +ROOMS.map(r=>{const sts=ST.filter(s=>s.room===r.id),dn=sts.filter(s=>S.done[s.id]).length;
+    return `<section class="room" style="--c:${r.c}"><div class="rhead">${icon(r.ic)}<div><h2>${esc(r.t)}</h2><small>${esc(r.s)}</small></div>${r.id==="cert"?"":`<span class="cnt">${dn} / ${sts.length}</span>`}</div><ul class="stops">${sts.map(s=>{const n=work().indexOf(s)+1,dn2=S.done[s.id],p=S.pts[s.id];
+      return `<li class="stop${dn2?" done":""}"><span class="num" aria-hidden="true">${s.cert?"★":dn2?"✓":n}</span><button class="card" type="button" data-go="${s.id}"><span class="tt"><span class="t">${esc(s.t)}</span><span class="s">${esc(s.s)}</span><span class="m">${s.cert?"Certificate and class code":dn2?"Finished":s.exam?"≈ 40 min · write a full text":"≈ "+Math.round(s.T/60)+" min"}</span></span><span class="sd">${dn2&&p?`<span class="stars">${starStr(p.stars||1)}</span><br>${ptsOf(p)} pts`:""}</span></button></li>`}).join("")}</ul></section>`}).join("")
+  +`<footer class="sm"><span>Your progress is saved on this device only. No data is sent anywhere.</span><button type="button" data-act="reset">Delete all progress</button></footer>`;
+  updHead();window.scrollTo(0,0)}
+function open(id){
+  const st=ST.find(s=>s.id===id),room=roomOf(st.room),n=work().indexOf(st)+1;curSt=id;
+  let body;
+  if(st.cert)body=R.cert();else if(st.exam)body=examHtml(st);
+  else body=st.info+st.tasks.map(taskHtml).join("")+`<div class="row"><button class="btn" type="button" data-act="check" data-st="${id}">Check my answers</button></div><div id="res" class="result" role="status"></div>`;
+  $("#app").innerHTML=`<button class="back" type="button" data-act="home">← Back to the library</button><div class="eyebrow" style="--c:${room.c}">${esc(room.t)}${st.cert?"":" · Station "+n+" of "+work().length}${st.cert?"":`<span class="tm" id="tm">⏱ ${fmtT(S.time[id]||0)}</span>`}</div><h2>${esc(st.t)}</h2><div class="goal">${esc(st.goal)}</div><div id="st" style="--c:${room.c}">${body}</div>`;
+  if(st.exam)examInit(id);
+  if(S.done[id]&&!st.cert&&!st.exam)showDone(st);
+  window.scrollTo(0,0)}
+function nextStation(id){const w=work();const i=w.findIndex(s=>s.id===id);for(let d=1;d<=w.length;d++){const s=w[(i+d)%w.length];if(!S.done[s.id])return s.id}return null}
+function nextButtons(id){const nx=nextStation(id);return `<div class="row">${nx?`<button class="btn go" type="button" data-go="${nx}">Next station →</button>`:`<button class="btn go" type="button" data-go="cert">All done – make my certificate →</button>`}<button class="btn light" type="button" data-act="home">Back to the library</button></div>`}
+function showDone(st){const r=$("#res");if(!r)return;const p=S.pts[st.id];r.className="result good";r.innerHTML=`✓ Station finished. ${p?`<span class="stars">${starStr(p.stars||1)}</span> ${ptsOf(p)} points`:""}`+nextButtons(st.id)}
+function finish(ok,msg,extra){const r=$("#res");r.className="result "+(ok?"good":"bad");r.innerHTML=msg+(extra||"");if(ok)r.scrollIntoView({block:"center",behavior:"smooth"})}
+
+/* ---------- exam hall ---------- */
+const wordsOf=t=>(t||"").match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu)||[];
+const paperTask=id=>{const c=V(id+"_task",null);return c?PAPERS[id][c]:null};
+const capFor=w=>w<=50?1:w<=100?3:w<=150?5:7;
+function taBand(d){const inc=d.filter(x=>x>=1).length,el=d.filter(x=>x>=2).length,fu=d.filter(x=>x>=3).length;
+  if(el===4&&fu>=3)return 7;
+  if(el===4||(inc===4&&el===3&&fu===3))return 6;
+  if(inc===4&&el===3)return 5;
+  if((inc===4&&el===2)||(inc===3&&el===3))return 4;
+  if(inc>=3&&el===2)return 3;
+  if(inc>=3||inc===2)return 2;
+  return inc===1?1:0}
+function sheetState(id){
+  const d=[0,1,2,3].map(i=>V(id+"_d"+i,"")),cc=V(id+"_cc",""),gr=V(id+"_gr",""),vo=V(id+"_vo",""),iq=V(id+"_iq","");
+  const complete=d.every(x=>x!=="")&&[cc,gr,vo,iq].every(x=>x!=="");
+  const w=wordsOf(V(id+"_text","")).length,cap=capFor(w);
+  const ta=d.every(x=>x!=="")?taBand(d.map(Number)):null;
+  const n=x=>x===""?null:Math.min(+x,cap);
+  const bands={ta,cc:n(cc),gr:n(gr),vo:n(vo),iq:iq===""?null:+iq};
+  const total=Object.values(bands).every(x=>x!==null)?Object.values(bands).reduce((a,b)=>a+b,0):null;
+  return{complete,w,cap,bands,total,d}}
+const LC=["to begin with","to start with","first of all","secondly","thirdly","last but not least","afterwards","as soon as","moreover","furthermore","in addition","besides","as well as","not only","since","due to","for this reason","this is why","therefore","as a result","consequently","although","even though","however","whereas","in contrast","on the one hand","on the other hand","nevertheless","for instance","such as","in other words","that is to say","of course","naturally","similarly","likewise","all in all","on the whole","to sum up","in conclusion","in brief","to conclude","in the end","meanwhile","until","at the same time","otherwise","unfortunately"];
+const LB=["because","so","then","next","after that","also","for example","at first","first","finally","before","after","while","when","as"];
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+function linkers(text){
+  let t=" "+text.toLowerCase().replace(/[’`]/g," ")+" ";const comp=[],basic=[];
+  LC.slice().sort((a,b)=>b.length-a.length).forEach(p=>{const re=new RegExp("\\b"+reEsc(p)+"\\b","g");if(re.test(t)){comp.push(p);t=t.replace(re," # ")}});
+  LB.slice().sort((a,b)=>b.length-a.length).forEach(p=>{const re=new RegExp("\\b"+reEsc(p)+"\\b","g");if(re.test(t)){basic.push(p);t=t.replace(re," # ")}});
+  return{comp,basic}}
+const PP="been|\\w+ed|done|made|seen|gone|got|taken|written|become|come|known|given|met|left|found|read|had|heard|told|spent|bought|lost|won|built|chosen|kept|paid|put|sent|shown|sold|thought|understood";
+const STRUCT=[
+["present perfect",new RegExp("\\b(have|has|haven't|hasn't|ve|s)\\s+(already\\s+|never\\s+|just\\s+|always\\s+)?("+PP+")\\b","i")],
+["past perfect",new RegExp("\\bhad\\s+(already\\s+|never\\s+|just\\s+)?("+PP+")\\b","i")],
+["past progressive",/\b(was|were)\s+\w+ing\b/i],
+["if-clause",/\bif\s+(you|i|we|they|he|she|it|there|the|my|your|our|a|an|this|that)\b/i],
+["relative clause",/\b(who|whom|whose|which)\b/i],
+["passive",new RegExp("\\b(is|are|was|were|be|been|being)\\s+(\\w+ed|sent|made|given|taken|done|built|written|known|seen|found|told|offered|held|chosen|kept|left|lost|paid|brought|shown|put|set)\\b","i")],
+["indirect question / reported speech",/\b(could|can|would) you tell me (where|when|how|what|why|if|whether|who)\b|\b(like|want) to (know|find out) (where|when|how|what|why|if|whether|who)\b|\bI (wonder|was wondering) (where|when|how|what|why|if|whether)\b|\b(said|told me|told us|explained|asked)( me| us)? (that|if|whether|where|when|how|what|why)\b/i],
+["modal perfect",/\b(could|should|would|might|must|may)\s+have\s+\w+/i],
+["gerund after a preposition",/\b(looking forward to|keen on|interested in|worth|instead of|without|by|before|after|good at|afraid of|thinking about)\s+(?!\w*(?:thing|morning|evening|during)\b)\w+ing\b/i],
+["comparative / superlative",/\b(\w{3,}er than|more \w+ than|less \w+ than|the (most|least|best|worst) \w+|the \w{3,}est\b)/i]];
+const WEAK=/\b(nice|good|great|thing|things|very|really|bad|big|lot of|lots of)\b/gi;
+function sentences(t){return t.split(/(?<=[.!?])\s+/).filter(s=>wordsOf(s).length>0)}
+function genreCheck(g,text){
+  const t=text.trim(),lines=t.split(/\n/).map(x=>x.trim()).filter(Boolean),first=lines[0]||"";
+  if(g==="application"||g==="complaint"){const a=/^(subject:.*\n)?\s*dear\b/i.test(t)||/^dear\b/i.test(first),b=/yours\s+(faithfully|sincerely)/i.test(t);return{ok:a&&b,d:(a?"✓":"✗")+" greeting (Dear …)   "+(b?"✓":"✗")+" Yours faithfully / sincerely"}}
+  if(g==="blog"){const a=/\b(hi|hello|hey|welcome|dear readers|good morning|good evening)\b/i.test(t.slice(0,160)),b=/(see you|stay tuned|comment|until next time|speak soon|bye|more soon|write soon|talk soon|take care|catch you|next post|next time)/i.test(t.slice(-260));return{ok:a&&b,d:(a?"✓":"✗")+" greeting to the readers (Hi everyone …)   "+(b?"✓":"✗")+" sign-off (See you soon! / comments)"}}
+  const title=first&&wordsOf(first).length<=12&&!/[.]$/.test(first)&&lines.length>1,adv=/(advise|recommend|suggest|my tip|if you (are|'re|want|plan|need))/i.test(t);
+  return{ok:title&&adv,d:(title?"✓":"✗")+" title line   "+(adv?"✓":"✗")+" advice / recommendation to the reader"}}
+function lifted(text,T){
+  const norm=s=>wordsOf(s.toLowerCase().replace(/[’`]/g,"'")).join(" "),nt=" "+norm(text)+" ",out=[];
+  T.cps.forEach(c=>{const w=wordsOf(c.toLowerCase());if(w.length<3)return;if(w.length===3){if(nt.includes(" "+w.join(" ")+" "))out.push(w.join(" "));return}
+    for(let i=0;i+4<=w.length;i++){const g=w.slice(i,i+4).join(" ");if(nt.includes(" "+g+" ")){out.push(g);break}}});
+  return out}
+function analyse(id){
+  const T=paperTask(id),text=V(id+"_text",""),w=wordsOf(text).length,sh=sheetState(id),L1=[];
+  if(!T)return{list:[],n:0};
+  const blocks=text.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),body=blocks.filter(b=>wordsOf(b).length>=8).length;
+  const lk=linkers(text),st=STRUCT.filter(s=>s[1].test(text)).map(s=>s[0]),weak=(text.match(WEAK)||[]).length,sents=sentences(text).filter(s=>wordsOf(s).length>=15).length,gc=genreCheck(T.genre,text),lf=lifted(text,T);
+  const add=(ok,t,d)=>L1.push({ok,t,d});
+  add(w>=180,"Length: about 200 words",w+" words"+(w<150?" – below 150 words caps Coherence, Grammar and Vocabulary":""));
+  add(body>=4,"Four paragraphs (one per content point)",body+" paragraph"+(body===1?"":"s")+" found – leave an empty line between paragraphs");
+  add(gc.ok,"Genre features ("+GENRE_INFO[T.genre].label+")",gc.d);
+  add(lk.comp.length+lk.basic.length>=4&&lk.comp.length>=2,"Linking: at least 4 different linkers, 2 of them complex","complex: "+(lk.comp.join(", ")||"none")+" · basic: "+(lk.basic.join(", ")||"none"));
+  add(st.length>=3,"Grammar range: at least 3 different complex structures",st.length?st.join(", "):"none found yet");
+  const tb=sh.bands.ta;add(tb!==null&&tb>=5,"Content points: your own count gives band 5 or more",tb===null?"fill in the Examiner's desk":"Task Achievement (your count): band "+tb);
+  add(lf.length===0,"No copying from the task",lf.length?"copied: “"+lf.join("”, “")+"”":"no long phrase copied");
+  add(weak<=7,"Vocabulary: not too many weak words (nice, good, very, thing …)",weak+" found (maximum 7)");
+  add(sents>=3,"Sentence variety: at least 3 longer sentences (15+ words)",sents+" long sentence"+(sents===1?"":"s"));
+  add(!!V(id+"_proof"),"You proofread your text","tick the box before you finish");
+  return{list:L1,n:L1.filter(x=>x.ok).length,w}}
+function scanHtml(id){const a=analyse(id);return `<ul class="scan">`+a.list.map(x=>`<li class="${x.ok?"y":""}"><i>${x.ok?"✓":"✗"}</i><div><b>${esc(x.t)}</b><small>${esc(x.d)}</small></div></li>`).join("")+`</ul><p class="inst">The scanner finds only the typical patterns – it is a help, not a mark. Your teacher reads your text.</p>`}
+function optSel(id,key,opts,ph){return `<select data-sel="${id}_${key}" aria-label="${esc(ph)}"><option value="">Choose …</option>${opts.map(o=>`<option value="${o[0]}"${String(V(id+"_"+key,""))===String(o[0])?" selected":""}>${esc(o[1])}</option>`).join("")}</select>`}
+function examHtml(st){
+  const id=st.id,P=PAPERS[id],sel=V(id+"_task",null);
+  let h=`<div class="lcard"><h3>How this works</h3><p>This is a real exam situation. Read <b>both</b> tasks, choose <b>one</b>, plan, write about 200 words and check your text like an examiner. You may finish with at least 150 words. Points for this paper: <b>300</b> for finishing + <b>20 for every goal</b> the scanner finds (max. 500).</p></div>
+<div class="choose">${["A","B"].map(l=>{const T=P[l];return `<button type="button" class="opt" aria-pressed="${sel===l}" data-task="${id}|${l}"><b>Task ${l} · ${esc(GENRE_INFO[T.genre].label)}</b>${esc(T.intro)}</button>`}).join("")}</div>`;
+  if(!sel)return h+`<p class="inst" style="margin-top:10px">Tap a task to choose it.</p>`;
+  const T=P[sel],G=GENRE_INFO[T.genre];
+  h+=PR(T.intro,"a <b>"+T.type+"</b>",T.cps,T.extra)
+  +`<details class="help"><summary>Need help? Phrase bank: ${esc(G.label.toLowerCase())}</summary><p><small>${esc(G.features)}</small></p><ul>${G.help.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>
+<details class="help"><summary>Challenge for strong writers</summary><ul><li>Use <b>one if-clause, one relative clause, one present perfect and one passive</b>.</li><li>Use at least <b>three complex linkers</b> (moreover, although, therefore …).</li><li>Paraphrase every content point in your own words.</li></ul></details>
+<section class="task"><h3><i>1</i>Plan</h3><p class="inst">Write one note for each content point: a topic sentence idea and three details.</p><div class="plan">${T.cps.map((c,i)=>`<div><label for="${id}p${i}">CP ${i+1} · ${esc(c)}</label><textarea id="${id}p${i}" class="sm" data-text="${id}_plan${i}" placeholder="Topic sentence + three details …">${esc(V(id+"_plan"+i,""))}</textarea></div>`).join("")}</div></section>
+<section class="task"><h3><i>2</i>Write</h3><p class="inst">Leave an empty line between paragraphs. Check the task and your plan while you write.</p><textarea id="${id}_text" class="big" data-text="${id}_text" placeholder="Start here …" spellcheck="true">${esc(V(id+"_text",""))}</textarea><div class="wc" id="wc"></div><div class="row"><button class="btn light sm" type="button" data-act="copy" data-st="${id}">Copy my text</button><button class="btn light sm" type="button" data-act="dltxt" data-st="${id}">Download as .txt</button></div></section>
+<section class="task"><h3><i>3</i>Scan</h3><p class="inst">The scanner looks for linkers, structures, paragraphs and genre features.</p><div class="row"><button class="btn" type="button" data-act="scan" data-st="${id}">Scan my text</button></div><div id="scan"></div></section>
+<section class="task"><h3><i>4</i>Examiner's desk</h3><p class="inst">Mark your own text with the real feedback sheet. Count honestly: a list is one detail, irrelevant sentences do not count.</p><div class="sheet">
+${T.cps.map((c,i)=>`<div class="r"><div><b>CP ${i+1}</b><small>${esc(c)}</small></div>${optSel(id,"d"+i,[[0,"0 – missing or only mentioned"],[1,"1 detail – included"],[2,"2 details – elaborated"],[3,"3 or more – fully elaborated"]],"details CP "+(i+1))}</div>`).join("")}
+<div class="r"><div><b>Coherence &amp; Cohesion</b><small>7: ${esc(BAND_TXT.cc[7])}<br>5: ${esc(BAND_TXT.cc[5])}<br>3: ${esc(BAND_TXT.cc[3])}<br>1: ${esc(BAND_TXT.cc[1])}</small></div>${optSel(id,"cc",[7,6,5,4,3,2,1,0].map(x=>[x,"Band "+x]),"Coherence band")}</div>
+<div class="r"><div><b>Grammar</b><small>7: ${esc(BAND_TXT.gr[7])}<br>5: ${esc(BAND_TXT.gr[5])}<br>3: ${esc(BAND_TXT.gr[3])}<br>1: ${esc(BAND_TXT.gr[1])}</small></div>${optSel(id,"gr",[7,6,5,4,3,2,1,0].map(x=>[x,"Band "+x]),"Grammar band")}</div>
+<div class="r"><div><b>Vocabulary</b><small>7: ${esc(BAND_TXT.vo[7])}<br>5: ${esc(BAND_TXT.vo[5])}<br>3: ${esc(BAND_TXT.vo[3])}<br>1: ${esc(BAND_TXT.vo[1])}</small></div>${optSel(id,"vo",[7,6,5,4,3,2,1,0].map(x=>[x,"Band "+x]),"Vocabulary band")}</div>
+<div class="r"><div><b>Impression of General Quality</b><small>2: ${esc(BAND_TXT.iq[2])}<br>1: ${esc(BAND_TXT.iq[1])}<br>0: ${esc(BAND_TXT.iq[0])}</small></div>${optSel(id,"iq",[[2,"2 points"],[1,"1 point"],[0,"0 points"]],"Impression")}</div></div>
+<div class="total"><b id="tot">–</b><div>points out of 30<small id="totn">Fill in the Examiner's desk to see your estimate.</small></div></div></section>
+<section class="task"><h3><i>5</i>Finish</h3><div class="checks paper"><label><input type="checkbox" data-chk="${id}_proof" ${V(id+"_proof")?"checked":""}> I read my text again and checked logic, grammar and spelling (the T in FIRST).</label></div><div class="row"><button class="btn go" type="button" data-act="finishexam" data-st="${id}">I have finished this paper</button></div><div id="res" class="result" role="status"></div></section>`;
+  return h}
+function examInit(id){updWc(id);updScore(id);if(S.done[id]){const r=$("#res");if(r){const p=S.pts[id]||{};r.className="result good";r.innerHTML=`✓ Paper finished. <span class="stars">${starStr(p.stars||1)}</span> ${ptsOf(p)} points`+nextButtons(id)}}}
+function updWc(id){const e=$("#wc");if(!e)return;const w=wordsOf(V(id+"_text","")).length;e.innerHTML=`<span><b>${w}</b> words</span>`+(w<150?`<span class="warn">Below 150 words: Coherence, Grammar and Vocabulary are capped at band ${capFor(w)}.</span>`:w<180?`<span>Almost there – the task asks for about 200 words.</span>`:`<span class="okc">✓ Good length</span>`)}
+function updScore(id){const e=$("#tot");if(!e)return;const s=sheetState(id);e.textContent=s.total===null?"–":s.total;const n=$("#totn");if(!n)return;if(s.total===null){n.textContent="Fill in the Examiner's desk to see your estimate."}else{const b=s.bands;n.textContent=`Task Achievement ${b.ta} · Coherence ${b.cc} · Grammar ${b.gr} · Vocabulary ${b.vo} · Impression ${b.iq}`+(s.cap<7?` (bands capped by length: max. ${s.cap})`:"")}}
+function finishExam(id){
+  const st=ST.find(s=>s.id===id),T=paperTask(id),txt=V(id+"_text","");
+  const bad=m=>finish(false,m);
+  if(!T)return bad("Choose Task A or Task B first.");
+  const w=wordsOf(txt).length;
+  if(w<150)return bad(`Your text has ${w} words. Write at least 150 words before you finish – about 200 is the goal.`);
+  const sh=sheetState(id);
+  if(!sh.complete)return bad("Fill in the whole Examiner's desk: the details of all four content points and all four other areas.");
+  if(!V(id+"_proof"))return bad("Tick the box: read your text again and check it.");
+  const a=analyse(id),z=(S.stat[id]=S.stat[id]||{checks:0});z.checks++;
+  let extra=`<small>Scanner goals met: ${a.n} of 10</small>`;
+  if(!S.done[id]){const p={base:300,speed:0,bonus:20*a.n,stars:a.n>=9?3:a.n>=6?2:1,words:w,est:sh.total};S.pts[id]=p;S.done[id]=1;save();extra=`<br><b>+${ptsOf(p)} points</b> <span class="stars">${starStr(p.stars)}</span><small>300 for finishing + ${20*a.n} for ${a.n} scanner goals</small>`}
+  finish(true,"✓ Paper finished. Your own estimate: "+sh.total+" / 30.",extra+nextButtons(id));updHead()}
+
+/* ---------- certificate ---------- */
+const R={};
+R.cert=()=>`${board()}<p>Fill in your name. The certificate shows your points, your stations and your exam texts with your self-check. <b>Download the PDF and upload it</b> where your teacher asks you to.</p>
+<div class="paper"><label for="cname">Your name</label><input id="cname" type="text" data-text="cname" autocomplete="name" value="${esc(V("cname",""))}"><label for="cclass" style="margin-top:12px">Class</label><input id="cclass" type="text" data-text="cclass" value="${esc(V("cclass",""))}" placeholder="e.g. 10a"></div>
+<div class="row"><button class="btn" type="button" data-act="mkcert">Create my certificate</button><button class="btn light" type="button" data-act="dlpdf" id="dlpdf" hidden>Download PDF</button></div>
+<div id="cres" class="result" role="status"></div><div id="ccode"></div><div id="cprev"></div>`;
+function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
+function bestEst(){return Math.max(0,...work().filter(s=>s.exam&&S.done[s.id]).map(s=>(S.pts[s.id]||{}).est||0))}
+function scoreCode(){
+  const j=JSON.stringify({n:V("cname","").trim().slice(0,30),c:V("cclass","").trim().slice(0,8),s:totalPts(),t:totalTime(),d:doneCount(),k:starTotal(),e:bestEst(),x:work().filter(s=>s.exam&&S.done[s.id]).length});
+  const b=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  return "WL1."+b+"."+fnv(b+"wl-english10-salt")}
+function wrap(ctx,text,max){const out=[];String(text).split(/\n/).forEach(par=>{let line="";par.split(/\s+/).filter(Boolean).forEach(w=>{const t=line?line+" "+w:w;if(ctx.measureText(t).width>max&&line){out.push(line);line=w}else line=t});out.push(line)});return out}
+function drawCert(){
+  const W=1654,H=2339,pages=[],F='"Helvetica Neue",Arial,sans-serif',D='Georgia,"Times New Roman",serif';
+  const mk=()=>{const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);return[c,x]};
+  let [c,x]=mk();pages.push(c);
+  x.fillStyle="#1f2b46";x.fillRect(0,0,W,330);x.fillStyle="#c9993f";x.fillRect(0,330,W,14);
+  x.fillStyle="#ffd76a";x.font="700 30px "+F;x.fillText("YEAR 10 · GUIDED WRITING",90,110);
+  x.fillStyle="#fff";x.font="bold 96px "+D;x.fillText("The Writing Library",90,215);
+  x.font="700 40px "+F;x.fillStyle="#d8c58f";x.fillText("Library card and certificate",90,282);
+  x.beginPath();x.arc(1450,170,100,0,7);x.fillStyle="#ffd76a";x.fill();x.lineWidth=8;x.strokeStyle="#fff";x.stroke();
+  x.beginPath();x.moveTo(1405,170);x.lineTo(1440,208);x.lineTo(1500,128);x.lineWidth=18;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#1f2b46";x.stroke();
+  const name=V("cname","").trim()||"(no name)",cl=V("cclass","").trim(),d=new Date();
+  const ds=String(d.getDate()).padStart(2,"0")+"."+String(d.getMonth()+1).padStart(2,"0")+"."+d.getFullYear();
+  x.fillStyle="#2a2118";x.font="700 30px "+F;x.fillText("NAME",90,430);x.fillText("CLASS",900,430);x.fillText("DATE",1310,430);
+  x.font="54px "+F;x.fillText(name.slice(0,26),90,495);x.fillText(cl.slice(0,8)||"–",900,495);x.font="44px "+F;x.fillText(ds,1310,492);
+  x.fillStyle="#e0d3b8";x.fillRect(90,515,1474,3);
+  const n=doneCount(),tot=work().length,pts=totalPts(),ri=rankIdx(pts);
+  x.fillStyle="#2a2118";x.font="700 40px "+F;x.fillText("Stations finished: "+n+" of "+tot,90,610);
+  x.fillStyle="#efe6cf";x.fillRect(90,635,1474,34);x.fillStyle="#c9993f";x.fillRect(90,635,1474*n/tot,34);
+  const box=(bx,bw,label,val)=>{x.fillStyle="#f4ecd9";x.fillRect(bx,710,bw,130);x.fillStyle="#6b5d4d";x.font="700 26px "+F;x.fillText(label,bx+24,752);x.fillStyle="#1f2b46";x.font="700 54px "+F;x.fillText(val,bx+24,818)};
+  box(90,470,"POINTS",pts+" / "+MAXP);box(580,520,"RANK",RANKS[ri][1]);box(1120,444,"TOTAL TIME",fmtT(totalTime()));
+  let y=930;
+  ROOMS.filter(r=>r.id!=="cert").forEach(r=>{
+    x.fillStyle=r.c;x.fillRect(90,y-34,1474,46);x.fillStyle="#fff";x.font="700 30px "+F;x.fillText(r.t,106,y);y+=34;
+    ST.filter(s=>s.room===r.id).forEach(s=>{const dn=S.done[s.id],p=S.pts[s.id];
+      x.fillStyle=dn?"#2b8a57":"#cfc5ae";x.beginPath();x.arc(118,y+5,15,0,7);x.fill();
+      x.fillStyle="#2a2118";x.font="32px "+F;x.fillText(s.t+(dn?"  ·  "+fmtT(S.time[s.id]||0):"  ·  not finished"),150,y+16);
+      if(dn&&p){x.textAlign="right";x.font="700 32px "+F;x.fillText(ptsOf(p)+" pts  "+starStr(p.stars||1),1564,y+16);x.textAlign="left"}
+      y+=50});y+=16});
+  let cx=x,cy=y+10;
+  const np=()=>{const m=mk();c=m[0];cx=m[1];pages.push(c);cy=130};
+  const need=h=>{if(cy+h>H-130)np()};
+  const line=(t,font,col,lh,ind)=>{ind=ind||90;cx.font=font;wrap(cx,t,W-90-ind).forEach(l=>{need(lh);cx.font=font;cx.fillStyle=col;cx.fillText(l,ind,cy);cy+=lh})};
+  const h1=t=>{need(160);cy+=30;cx.fillStyle="#1f2b46";cx.font="700 44px "+F;cx.fillText(t,90,cy);cy+=14;cx.fillStyle="#e0d3b8";cx.fillRect(90,cy,1474,3);cy+=48};
+  work().filter(s=>s.exam&&S.done[s.id]).forEach(s=>{
+    const T=paperTask(s.id),sh=sheetState(s.id),b=sh.bands;
+    h1(s.t+" · Task "+V(s.id+"_task","?")+" · "+GENRE_INFO[T.genre].label);
+    line(T.intro,"30px "+F,"#6b5d4d",44);T.cps.forEach((c2,i)=>line("• "+c2,"30px "+F,"#6b5d4d",42,110));cy+=8;
+    line("My own estimate: Task Achievement "+b.ta+" · Coherence & Cohesion "+b.cc+" · Grammar "+b.gr+" · Vocabulary "+b.vo+" · Impression "+b.iq+"  =  "+sh.total+" / 30","700 32px "+F,"#2a2118",46);
+    line("Details counted per content point: "+sh.d.join(" / ")+"  ·  "+sh.w+" words","30px "+F,"#6b5d4d",44);cy+=10;
+    line(V(s.id+"_text","").trim()||"(no text)","36px "+F,"#2a2118",54)});
+  h1("Class code");
+  line("Your teacher can use this code for the class ranking:","30px "+F,"#6b5d4d",44);
+  const code=scoreCode();for(let i=0;i<code.length;i+=72)line(code.slice(i,i+72),"26px monospace","#2a2118",36);
+  pages.forEach((p,i)=>{const t=p.getContext("2d");t.fillStyle="#9a8f7d";t.font="28px "+F;t.fillText("Capybarastudy · English 10 · The Writing Library · created on my device",90,H-70);t.textAlign="right";t.fillText("Page "+(i+1)+" / "+pages.length,W-90,H-70);t.textAlign="left"});
+  return pages}
+function b64bytes(u){const b=atob(u.split(",")[1]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function buildPdf(pages){
+  const enc=new TextEncoder(),parts=[],off=[];let len=0;
+  const add=d=>{const u=typeof d==="string"?enc.encode(d):d;parts.push(u);len+=u.length};
+  const obj=(n,body)=>{off[n]=len;add(n+" 0 obj\n");add(body);add("\nendobj\n")};
+  add("%PDF-1.4\n");const N=pages.length;obj(1,"<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2,"<< /Type /Pages /Count "+N+" /Kids ["+pages.map((_,i)=>(3+i*3)+" 0 R").join(" ")+"] >>");
+  pages.forEach((c,i)=>{const b=3+i*3,jpg=b64bytes(c.toDataURL("image/jpeg",.9));
+    obj(b,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 "+(b+2)+" 0 R >> >> /Contents "+(b+1)+" 0 R >>");
+    const cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";obj(b+1,"<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+    off[b+2]=len;add((b+2)+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+c.width+" /Height "+c.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n");add(jpg);add("\nendstream\nendobj\n")});
+  const total=3+N*3,xr=len;let t="xref\n0 "+total+"\n0000000000 65535 f \n";for(let i=1;i<total;i++)t+=String(off[i]).padStart(10,"0")+" 00000 n \n";
+  add(t+"trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xr+"\n%%EOF");
+  return new Blob(parts,{type:"application/pdf"})}
+let lastPdf=null;
+function mkcert(){
+  const pages=drawCert();lastPdf=buildPdf(pages);
+  $("#cprev").innerHTML=pages.map(p=>`<img alt="Certificate preview" style="width:100%;max-width:560px;border-radius:8px;margin:10px 10px 0 0;background:#fff;border:1px solid #e0d3b8" src="${p.toDataURL("image/jpeg",.8)}">`).join("");
+  $("#dlpdf").hidden=false;
+  $("#ccode").innerHTML=`<div class="paper"><label for="codebox">Your class code</label><input id="codebox" type="text" readonly style="font-family:monospace;font-size:14px" value="${scoreCode()}"><div class="row"><button class="btn light sm" type="button" data-act="copycode">Copy code</button></div></div>`;
+  const r=$("#cres");r.className="result good";r.textContent="Your certificate is ready. Download the PDF and upload it."}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const chip=e.target.closest(".chip");
+  if(chip&&chip.dataset.chip){const[k,i]=chip.dataset.chip.split("|"),p=V(k,{}),sel=V(k+".sel",null);
+    if(p[i]!==undefined){delete p[i];S.v[k]=p;S.v[k+".sel"]=+i}else S.v[k+".sel"]=sel===+i?null:+i;save();redrawTask(k);return}
+  const bk=e.target.closest("[data-bucket]");
+  if(bk){const[k,b]=bk.dataset.bucket.split("|"),sel=V(k+".sel",null);if(sel===null)return;const p=V(k,{});p[sel]=b;S.v[k]=p;S.v[k+".sel"]=null;save();redrawTask(k);return}
+  const t=e.target.closest("button");if(!t)return;
+  const D=t.dataset;
+  if(D.go){open(D.go);return}
+  if(D.mc){const[k,i,j]=D.mc.split("|");setV(k+"."+i,+j);$$(`[data-mc^="${k}|${i}|"]`).forEach(b=>b.setAttribute("aria-pressed",b===t));return}
+  if(D.mv){const[k,pos,dl]=D.mv.split("|"),sid=k.split("_")[0],ti=+k.split("_")[1],tk=ST.find(s=>s.id===sid).tasks[ti],o=(V(k,tk.p0)).slice(),a=+pos,b=a+ +dl;if(b<0||b>=o.length)return;[o[a],o[b]]=[o[b],o[a]];setV(k,o);redrawTask(k);return}
+  if(D.task){const[id,l]=D.task.split("|");if(V(id+"_task")&&V(id+"_task")!==l&&V(id+"_text","").trim()&&!confirm("Switch the task? Your text stays, but the task and the checks will change."))return;setV(id+"_task",l);$("#st").innerHTML=examHtml(ST.find(s=>s.id===id));examInit(id);return}
+  const a=D.act;if(!a)return;
+  if(a==="home")return home();
+  if(a==="reset"){if(confirm("Delete all progress and all texts on this device?")){S={done:{},v:{},stat:{},time:{},pts:{}};save();home()}return}
+  if(a==="check"){const st=ST.find(s=>s.id===D.st);if(S.done[st.id]){const r=checkStation(st);showDone(st);return}
+    const r=checkStation(st),z=(S.stat[st.id]=S.stat[st.id]||{checks:0});z.checks++;
+    if(r.ok===r.total){finish(true,"Perfect – all "+r.total+" answers are correct!",award(st)+nextButtons(st.id));updHead()}
+    else{save();finish(false,`${r.ok} of ${r.total} correct. Look at the red items and try again.`,`<small>Points if you solve it at your next check: ${Math.max(50,200-50*z.checks)} for accuracy.</small>`)}return}
+  if(a==="scan"){$("#scan").innerHTML=scanHtml(D.st);return}
+  if(a==="finishexam"){finishExam(D.st);return}
+  if(a==="copy"){const x=V(D.st+"_text","");(navigator.clipboard?navigator.clipboard.writeText(x):Promise.reject()).then(()=>{t.textContent="Copied!"},()=>{$("#"+D.st+"_text").select();t.textContent="Select and copy"});return}
+  if(a==="dltxt"){const b=new Blob([V(D.st+"_text","")],{type:"text/plain"});const l=document.createElement("a");l.href=URL.createObjectURL(b);l.download="my-text-"+D.st+".txt";document.body.appendChild(l);l.click();l.remove();return}
+  if(a==="mkcert"){mkcert();return}
+  if(a==="copycode"){const b=$("#codebox");b.select();(navigator.clipboard?navigator.clipboard.writeText(b.value):Promise.reject()).then(()=>{$("#cres").textContent="Code copied."},()=>{$("#cres").textContent="Select the code and copy it."});return}
+  if(a==="dlpdf"){if(!lastPdf)mkcert();const l=document.createElement("a");l.href=URL.createObjectURL(lastPdf);const n=(V("cname","").trim()||"certificate").replace(/[^\w\-äöüÄÖÜß]+/g,"_");l.download="WritingLibrary_"+n+".pdf";document.body.appendChild(l);l.click();l.remove();return}
+});
+document.addEventListener("change",e=>{
+  const s=e.target;
+  if(s.dataset.cz){const[k,i]=s.dataset.cz.split("|");if(s.value==="")delete S.v[k+"."+i];else S.v[k+"."+i]=+s.value;save();s.classList.remove("ok","bad");return}
+  if(s.dataset.sel){const key=s.dataset.sel;if(s.value==="")delete S.v[key];else S.v[key]=s.value;save();updScore(key.split("_")[0]);return}
+  if(s.dataset.chk){setV(s.dataset.chk,s.checked?1:0);return}
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.text){setV(t.dataset.text,t.value);const m=t.dataset.text.match(/^(x\d)_text$/);if(m){updWc(m[1]);updScore(m[1])}}
+});
+
+/* ---------- start ---------- */
+document.getElementById("brandicon").innerHTML=icon("book");
+home();
+</script></body></html>
