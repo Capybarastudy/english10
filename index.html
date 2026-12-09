@@ -6,53 +6,141 @@
 <title>English 10 – Games &amp; Learning Paths</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
-:root{--bg:#0E3B4F;--bg2:#08283A;--fg:#F2F7F7;--muted:#A8C6CC;--card:#FBFAF6;--ink:#14262E;--coral:#F0745A;--sun:#FFC845;color-scheme:dark}
+:root{--bg:#0E3B4F;--bg2:#08283A;--fg:#F2F7F7;--muted:#A8C6CC;--card:#FBFAF6;--ink:#14262E;--coral:#F0745A;--sun:#FFC845;--teal:#1C6B80;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1C6B80 0%,var(--bg) 45%,var(--bg2) 100%) fixed var(--bg);color:var(--fg);font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.5}
-main{max-width:860px;margin:0 auto;padding-block:48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sun);font-weight:700}
-h1{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:clamp(40px,8vw,68px);line-height:1;margin:8px 0 12px}
-p{color:var(--muted);max-width:60ch;margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
-a.game{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:14px;padding:20px;border:3px solid transparent;transition:transform .15s,border-color .15s}
-a.game:hover,a.game:focus-visible{transform:translateY(-3px);border-color:var(--coral);outline:none}
-a.game .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#B84C36;font-weight:700}
-a.game h2{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:30px;margin:0;line-height:1.05}
-a.game span.meta{font-size:15px;color:#4E6268}
-a.game .go{margin-top:6px;align-self:flex-start;background:var(--coral);color:#fff;font-weight:700;border-radius:8px;padding:8px 14px}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,#0E3B4F 0,#0B3245 50%,var(--bg2) 100%) var(--bg);color:var(--fg);font-family:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.5}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero svg.scene{display:block;width:100%;height:clamp(250px,34vw,340px)}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(8,40,58,.85) 0,rgba(8,40,58,.5) 40%,rgba(8,40,58,0) 68%)}
+.hero .txt{position:absolute;z-index:2;left:max(20px,calc((100% - 900px)/2 + 16px));top:clamp(22px,4vw,46px);right:36%}
+.eyebrow{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);font-weight:700}
+h1{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:clamp(40px,7.5vw,70px);line-height:.98;margin:8px 0 10px}
+.lead{color:#d8e9ec;max-width:32ch;margin:0}
+main{max-width:900px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+.unit{display:flex;align-items:center;gap:12px;margin:34px 0 14px}
+.unit .n{background:var(--coral);color:#fff;font-weight:700;border-radius:8px;padding:3px 11px;font-size:14px;letter-spacing:.08em}
+.unit h2{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:27px;margin:0}
+.unit .line{flex:1;height:2px;background:linear-gradient(90deg,#ffffff50,transparent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+a.game{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border-radius:16px;overflow:hidden;border:3px solid transparent;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .18s,border-color .18s}
+a.game:hover,a.game:focus-visible{transform:translateY(-4px);border-color:var(--coral);outline:none}
+a.game svg{display:block;width:100%;height:auto}
+.body{display:flex;flex-direction:column;gap:7px;padding:14px 18px 18px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:2px 10px;background:#E3EEF0;color:#1C5566}
+.chip.kind{background:var(--ink);color:var(--sun)}
+a.game h3{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;font-size:30px;margin:0;line-height:1.02}
+.meta{font-size:15.5px;color:#4E6268}
+.go{margin-top:auto;align-self:flex-start;background:var(--coral);color:#fff;font-weight:700;border-radius:8px;padding:8px 15px}
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:640px){.hero .txt{right:16px}}
+@media (prefers-reduced-motion:no-preference){
+  .wv1{animation:wv 10s ease-in-out infinite alternate}.wv2{animation:wv 13s ease-in-out infinite alternate-reverse}
+  @keyframes wv{to{transform:translateX(-60px)}}
+  .ferry{animation:ferry 34s linear infinite}@keyframes ferry{from{transform:translateX(-140px)}to{transform:translateX(560px)}}
+  .rock{animation:rock 2.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes rock{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+  .gull{animation:gull 22s linear infinite}@keyframes gull{from{transform:translate(-60px,0)}50%{transform:translate(500px,-14px)}to{transform:translate(1060px,0)}}
+  .flap{animation:flap .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes flap{to{transform:scaleY(-.5)}}
+  .win{animation:win 3s steps(1) infinite}@keyframes win{50%{opacity:.25}}
+  .leaf{animation:leaf 3.5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes leaf{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+  .glow{animation:glow 4s ease-in-out infinite alternate}@keyframes glow{to{opacity:.45}}
+  .code{animation:code 2.4s steps(4) infinite}@keyframes code{50%{opacity:.2}}
+  .star{animation:star 2.6s ease-in-out infinite}@keyframes star{50%{opacity:.15}}
+  a.game:hover .bob{animation:rock 1s ease-in-out infinite alternate}
+  a.game:hover .grow{animation:leaf 1s ease-in-out infinite alternate}
+  a.game:hover .blink{animation:code .5s steps(2) infinite}
+  a.game:hover .page{animation:page 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:0 50%}@keyframes page{to{transform:scaleX(.2)}}
+}
 </style>
 </head>
 <body>
+<header class="hero">
+<svg class="scene" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3E63"/><stop offset=".55" stop-color="#C9637A"/><stop offset="1" stop-color="#FFB46B"/></linearGradient>
+  <linearGradient id="se" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A6F8A"/><stop offset="1" stop-color="#0E3B4F"/></linearGradient>
+  <radialGradient id="sg"><stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="1000" height="300" fill="url(#sk)"/>
+ <g fill="#fff"><circle class="star" cx="520" cy="30" r="1.6"/><circle class="star" cx="610" cy="58" r="1.2" style="animation-delay:-1s"/><circle class="star" cx="700" cy="22" r="1.5" style="animation-delay:-.5s"/><circle class="star" cx="900" cy="40" r="1.3" style="animation-delay:-1.8s"/><circle class="star" cx="420" cy="62" r="1.1" style="animation-delay:-2.2s"/></g>
+ <g transform="translate(250 0)"><circle class="glow" cx="320" cy="132" r="130" fill="url(#sg)"/>
+ <circle cx="320" cy="132" r="40" fill="#FFC845"/>
+ <!-- Table Mountain style plateau -->
+ <path d="M80 200 L150 150 L380 146 L430 200Z" fill="#5B3B5E"/>
+ <path d="M150 150 L380 146 L372 156 L158 160Z" fill="#7A4E73"/></g>
+ <g transform="translate(40 0)">
+ <!-- city skyline -->
+ <g fill="#14262E">
+  <rect x="560" y="120" width="44" height="90"/><rect x="610" y="96" width="36" height="114"/><rect x="652" y="138" width="50" height="72"/>
+  <rect x="780" y="110" width="40" height="100"/><rect x="826" y="132" width="56" height="78"/><rect x="888" y="88" width="30" height="122"/><rect x="924" y="124" width="60" height="86"/>
+  <path d="M708 210 V70 H770 V210Z"/>
+ </g>
+ <g fill="#FFC845">
+  <rect class="win" x="568" y="132" width="7" height="9"/><rect class="win" x="586" y="152" width="7" height="9" style="animation-delay:-1s"/><rect class="win" x="620" y="110" width="7" height="9" style="animation-delay:-2s"/>
+  <rect class="win" x="632" y="140" width="7" height="9" style="animation-delay:-.4s"/><rect class="win" x="664" y="150" width="7" height="9" style="animation-delay:-1.6s"/><rect class="win" x="790" y="124" width="7" height="9" style="animation-delay:-2.4s"/>
+  <rect class="win" x="840" y="146" width="7" height="9" style="animation-delay:-.8s"/><rect class="win" x="896" y="104" width="7" height="9" style="animation-delay:-1.2s"/><rect class="win" x="940" y="140" width="7" height="9" style="animation-delay:-2s"/>
+ </g>
+ <g id="tower">
+  <g transform="translate(716 84)"><g class="leaf"><path d="M0 12 Q-8 0 0 -8 Q8 0 0 12Z" fill="#3FAE6A"/></g></g>
+  <g transform="translate(740 104)"><g class="leaf" style="animation-delay:-1s"><path d="M0 12 Q-8 0 0 -8 Q8 0 0 12Z" fill="#5CC57F"/></g></g>
+  <g transform="translate(760 84)"><g class="leaf" style="animation-delay:-2s"><path d="M0 12 Q-8 0 0 -8 Q8 0 0 12Z" fill="#3FAE6A"/></g></g>
+  <g transform="translate(722 128)"><g class="leaf" style="animation-delay:-.5s"><path d="M0 12 Q-8 0 0 -8 Q8 0 0 12Z" fill="#5CC57F"/></g></g>
+  <g transform="translate(752 150)"><g class="leaf" style="animation-delay:-1.4s"><path d="M0 12 Q-8 0 0 -8 Q8 0 0 12Z" fill="#3FAE6A"/></g></g>
+  <g transform="translate(726 176)"><g class="leaf" style="animation-delay:-2.3s"><path d="M0 12 Q-8 0 0 -8 Q8 0 0 12Z" fill="#5CC57F"/></g></g>
+ </g>
+ <!-- laptop glow window -->
+ <g transform="translate(838 164)"><rect x="0" y="0" width="30" height="20" rx="2" fill="#0B1A22"/><path class="code" d="M5 6 H18 M5 11 H24 M5 16 H14" stroke="#3DE0C0" stroke-width="2"/></g>
+ </g>
+ <!-- sea -->
+ <rect y="208" width="1000" height="92" fill="url(#se)"/>
+ <g transform="translate(250 0)"><path d="M240 212 H360" stroke="#FFC845" stroke-width="5" opacity=".55"/><path d="M262 224 H340" stroke="#FFC845" stroke-width="4" opacity=".4"/><path d="M284 236 H318" stroke="#FFC845" stroke-width="3" opacity=".3"/></g>
+ <g class="wv1"><path d="M0 214 Q40 206 80 214 T160 214 T240 214 T320 214 T400 214 T480 214 T560 214 T640 214 T720 214 T800 214 T880 214 T960 214 T1040 214 T1120 214 V226 H0Z" fill="#3B8CA6" opacity=".55"/></g>
+ <g class="wv2"><path d="M0 250 Q50 242 100 250 T200 250 T300 250 T400 250 T500 250 T600 250 T700 250 T800 250 T900 250 T1000 250 T1100 250 V262 H0Z" fill="#1C6B80" opacity=".6"/></g>
+ <!-- island -->
+ <path d="M60 236 Q110 222 170 230 Q200 236 190 242 H50Z" fill="#14262E"/><rect x="120" y="214" width="4" height="18" fill="#14262E"/><circle cx="122" cy="213" r="3.5" fill="#FFC845"/>
+ <!-- ferry -->
+ <g class="ferry"><g transform="translate(0 238)"><g class="rock"><path d="M0 0 H70 L62 14 H8Z" fill="#F2F7F7"/><rect x="16" y="-12" width="36" height="12" rx="2" fill="#F2F7F7"/><rect x="30" y="-24" width="8" height="12" fill="#F0745A"/><g fill="#1C6B80"><rect x="20" y="-9" width="6" height="5"/><rect x="30" y="-9" width="6" height="5"/><rect x="40" y="-9" width="6" height="5"/></g></g></g></g>
+ <!-- gulls -->
+ <g class="gull"><g transform="translate(0 96)"><path class="flap" d="M0 0 q6 -7 12 0 q6 -7 12 0" stroke="#14262E" stroke-width="2.2" fill="none" stroke-linecap="round"/><g transform="translate(26 10)"><path class="flap" style="animation-delay:.2s" d="M0 0 q5 -6 10 0 q5 -6 10 0" stroke="#14262E" stroke-width="2" fill="none" stroke-linecap="round"/></g></g></g>
+</svg>
+<div class="txt"><div class="eyebrow">English · Year 10 · Red Line 6</div><h1>Games &amp; Learning Paths</h1><p class="lead">Your final year starts here. Choose your task – and keep your book open.</p></div>
+</header>
+
 <main>
-<div class="eyebrow">English · Year 10</div>
-<h1>Games &amp; Learning Paths</h1>
-<p>Choose your task. Keep your book open.</p>
+<div class="unit"><span class="n">UNIT 1</span><h2>Nelson Mandela</h2><span class="line"></span></div>
 <div class="grid">
 <a class="game" href="mandela-last-ferry/">
-<span class="tag">Unit 1 · Text 2 · pp. 23–25</span>
-<h2>The Last Ferry</h2>
-<span class="meta">Nelson Mandela – the troublemaker. Six locks, one door code, 40 minutes on Robben Island.</span>
-<span class="go">Start →</span>
-</a>
-<a class="game" href="unit2-green-way/">
-<span class="tag">Unit 2 · Topic 1 · pp. 36–38</span>
-<h2>The Green Way</h2>
-<span class="meta">Learning path: pros and cons of vertical gardens, future tenses and your own text. Six stations and a final task.</span>
-<span class="go">Start →</span>
-</a>
-<a class="game" href="writing-library/">
-<span class="tag">Guided Writing · exam preparation</span>
-<h2>The Writing Library</h2>
-<span class="meta">Learning path with seven rooms: application, online review, blog entry and complaint e-mail, plus two full exam papers with self-check and an archive of real exam tasks 2020–2024. About 4–6 lessons.</span>
-<span class="go">Start →</span>
-</a>
-<a class="game" href="unit2-hacked/">
-<span class="tag">Unit 2 · Topic 2 · pp. 44–47</span>
-<h2>Hacked!</h2>
-<span class="meta">Escape room: search Benjamin's dark bedroom with a torch, move the cat, flip the whiteboard – six hidden firewalls with reading, mediation, vocabulary, modals and serious maths. 45 minutes.</span>
-<span class="go">Start →</span>
+ <svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#1C6B80"/><circle cx="250" cy="40" r="18" fill="#FFC845"/><path d="M0 92 Q80 84 160 92 T320 90 V130 H0Z" fill="#0E3B4F"/><path d="M196 86 Q230 70 280 80 L300 92 H190Z" fill="#14262E"/><g class="bob"><path d="M40 86 H130 L120 104 H50Z" fill="#F2F7F7"/><rect x="62" y="70" width="44" height="16" rx="2" fill="#F2F7F7"/><rect x="80" y="56" width="10" height="14" fill="#F0745A"/><g fill="#1C6B80"><rect x="68" y="74" width="8" height="6"/><rect x="80" y="74" width="8" height="6"/><rect x="92" y="74" width="8" height="6"/></g></g><g transform="translate(250 100)"><rect x="-14" y="-4" width="28" height="22" rx="3" fill="#FFC845"/><path d="M-8 -4 V-12 a8 8 0 0 1 16 0 V-4" stroke="#FFC845" stroke-width="4" fill="none"/></g></svg>
+ <div class="body"><div class="chips"><span class="chip kind">Escape game</span><span class="chip">Text 2 · pp. 23–25</span><span class="chip">40 min</span></div>
+ <h3>The Last Ferry</h3><span class="meta">Nelson Mandela – the troublemaker. Six locks, one door code, 40 minutes on Robben Island.</span><span class="go">Start →</span></div>
 </a>
 </div>
+
+<div class="unit"><span class="n">UNIT 2</span><h2>Topics 1 &amp; 2</h2><span class="line"></span></div>
+<div class="grid">
+<a class="game" href="unit2-green-way/">
+ <svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#DFF0E4"/><path d="M0 112 H320 V130 H0Z" fill="#8BBF8F"/><rect x="120" y="20" width="80" height="92" fill="#F2F7F7" stroke="#14262E" stroke-width="3"/><g fill="#3FAE6A"><g class="grow"><circle cx="136" cy="36" r="9"/></g><g class="grow" style="animation-delay:.3s"><circle cx="166" cy="52" r="10"/></g><g class="grow" style="animation-delay:.6s"><circle cx="188" cy="34" r="8"/></g><g class="grow" style="animation-delay:.2s"><circle cx="140" cy="74" r="10"/></g><g class="grow" style="animation-delay:.5s"><circle cx="184" cy="84" r="9"/></g></g><g fill="#2F7D5A"><rect x="40" y="86" width="40" height="18" rx="6"/><circle cx="50" cy="106" r="6" fill="#14262E"/><circle cx="72" cy="106" r="6" fill="#14262E"/></g><circle cx="270" cy="36" r="14" fill="#FFC845"/><path d="M240 100 l20 -30 l20 30z" fill="#3FAE6A"/></svg>
+ <div class="body"><div class="chips"><span class="chip kind">Learning path</span><span class="chip">Topic 1 · pp. 36–38</span><span class="chip">6 stations</span></div>
+ <h3>The Green Way</h3><span class="meta">Pros and cons of vertical gardens, future tenses and your own text. Six stations and a final task.</span><span class="go">Start →</span></div>
+</a>
+<a class="game" href="unit2-hacked/">
+ <svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#0B1A22"/><g opacity=".35" fill="#3DE0C0" font-family="monospace" font-size="11"><text x="14" y="20">01101 ERROR</text><text x="210" y="112">firewall 3/6</text><text x="16" y="118">&gt; access?</text></g><rect x="96" y="22" width="128" height="78" rx="6" fill="#14262E" stroke="#3DE0C0" stroke-width="3"/><path d="M80 104 H240 L228 112 H92Z" fill="#3A4F59"/><g class="blink"><path d="M140 48 L132 60 L140 72 M180 48 L188 60 L180 72 M166 44 L154 76" stroke="#F0745A" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(262 40)"><path d="M0 -16 L14 -8 V6 Q14 16 0 22 Q-14 16 -14 6 V-8Z" fill="#FFC845"/></g></svg>
+ <div class="body"><div class="chips"><span class="chip kind">Escape room</span><span class="chip">Topic 2 · pp. 44–47</span><span class="chip">45 min</span></div>
+ <h3>Hacked!</h3><span class="meta">Search Benjamin's dark bedroom with a torch – six hidden firewalls with reading, mediation, vocabulary, modals and maths.</span><span class="go">Start →</span></div>
+</a>
+</div>
+
+<div class="unit"><span class="n">EXAM</span><h2>Final exam practice</h2><span class="line"></span></div>
+<div class="grid">
+<a class="game" href="writing-library/">
+ <svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#3B2A4A"/><g><rect x="20" y="30" width="16" height="80" fill="#F0745A"/><rect x="38" y="40" width="14" height="70" fill="#FFC845"/><rect x="54" y="24" width="18" height="86" fill="#3DA6B8"/><rect x="74" y="44" width="12" height="66" fill="#F2F7F7"/><rect x="236" y="36" width="16" height="74" fill="#3FAE6A"/><rect x="254" y="28" width="14" height="82" fill="#F0745A"/><rect x="270" y="44" width="18" height="66" fill="#FFC845"/></g><path d="M0 110 H320 V130 H0Z" fill="#241A2E"/><g transform="translate(160 70)"><path d="M-50 -26 Q-24 -34 0 -24 V30 Q-24 20 -50 28Z" fill="#FBFAF6"/><path d="M50 -26 Q24 -34 0 -24 V30 Q24 20 50 28Z" fill="#EDE6D6"/><g class="page"><path d="M0 -24 Q22 -32 46 -24 V26 Q22 18 0 30Z" fill="#FFFFFF" opacity=".9"/></g><path d="M-40 -12 H-10 M-40 -2 H-12 M-40 8 H-16" stroke="#8C7E9A" stroke-width="2"/></g></svg>
+ <div class="body"><div class="chips"><span class="chip kind">Learning path</span><span class="chip">Guided Writing</span><span class="chip">4–6 lessons</span></div>
+ <h3>The Writing Library</h3><span class="meta">Seven rooms: application, online review, blog entry and complaint e-mail, plus two full exam papers with self-check and real exam tasks 2020–2024.</span><span class="go">Start →</span></div>
+</a>
+</div>
+
+<footer>Red Line 6 (Bayern) · Englisch Klasse 10 · Realschule</footer>
 </main>
 </body>
 </html>
