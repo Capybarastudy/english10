@@ -403,8 +403,22 @@ aside .auth{background:#fff;border:1px solid #e5dfcf;border-radius:10px;padding:
 .fr-exam{background:#fff;border:2px solid #6a3fa0}.fr-exam .eh{padding:10px 16px;border-bottom:3px solid #6a3fa0;display:flex;flex-direction:column}.fr-exam .eh b{letter-spacing:.06em;color:#6a3fa0}.fr-exam .eh span{font-size:14px;color:var(--muted)}.fr-exam .fbody{background:#fff}
 .fr-arch{border:3px solid #5b6672}.fr-arch .ah{background:#5b6672;padding:6px 14px}.fr-arch .ah span{display:inline-block;background:#fffdf6;border-radius:6px 6px 0 0;padding:6px 16px;font-weight:700}.fr-arch .fbody{background:#f4f1e8}
 @media(max-width:560px){.hall{padding:60px 56px 24px}.mcols{grid-template-columns:1fr}.folders{display:none}.cols i{width:34px}.hall .cols i:first-child{left:6px}.hall .cols i:last-child{right:6px}}
+
+/* ---- save progress ---- */
+.savebtn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid #d8c58f;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:14px;cursor:pointer;flex:none}
+.savebtn:hover,.savebtn:focus-visible{background:#d8c58f;color:#1f2b46}
+@media(max-width:700px){.savebtn span{display:none}.savebtn{padding:6px 11px}}
+.svov{position:fixed;inset:0;z-index:50;background:rgba(20,26,44,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.svbox{background:#fff;color:#1f2b46;border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.4);border-top:8px solid #c9993f}
+.svbox h2{font-family:var(--f-display);font-size:26px;margin-bottom:4px}
+.svbox h3{font-size:17px;margin:18px 0 6px}
+.svbox p{font-size:15px;line-height:1.45;color:#3a4358}
+.svbox .row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.svbox textarea{width:100%;min-height:84px;border:2px solid #b9c0ce;border-radius:10px;padding:8px 10px;font:13px/1.35 ui-monospace,Menlo,monospace;color:#1f2b46;resize:vertical}
+.svbox .msg{min-height:22px;font-weight:700;font-size:15px;margin-top:6px}.svbox .msg.ok{color:#1e7a47}.svbox .msg.bad{color:#b8483a}
+.svbox .x{float:right;min-width:44px;min-height:44px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:#5a6378}
 </style></head><body>
-<header class="top"><div class="top-in"><button class="brand" type="button" data-act="home" aria-label="Back to the library"><span id="brandicon" class="bi"></span><span>The Writing Library</span></button><div class="prog"><span id="pt">0 / 0</span><div class="bar"><i id="pb"></i></div><span id="sp">0 pts</span></div></div></header>
+<header class="top"><div class="top-in"><button class="brand" type="button" data-act="home" aria-label="Back to the library"><span id="brandicon" class="bi"></span><span>The Writing Library</span></button><div class="prog"><span id="pt">0 / 0</span><div class="bar"><i id="pb"></i></div><span id="sp">0 pts</span></div><button class="savebtn" type="button" id="savebtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 3h13l3 3v15H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 3v6h8V3M8 21v-7h8v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Save progress</span></button></div></header>
 <main id="app"></main>
 <script>/* ===== scenes, guide, tips ===== */
 const SV=(vb,inner,cls,lab)=>`<svg class="${cls||""}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${lab?`role="img" aria-label="${lab}"`:'aria-hidden="true"'}>${inner}</svg>`;
@@ -1402,6 +1416,34 @@ document.addEventListener("input",e=>{
   const t=e.target;
   if(t.dataset&&t.dataset.text){setV(t.dataset.text,t.value);const m=t.dataset.text.match(/^(\w+)_text$/);if(m&&PAPERS[m[1]]){updWc(m[1]);updScore(m[1])}}
 });
+
+
+/* ---------- save / load progress ---------- */
+const svCode=()=>{const j=JSON.stringify({a:"writing-library",t:Date.now(),S:S}),b=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");return "WLP1."+b+"."+fnv(b+"wl-progress")};
+const svParse=str=>{str=String(str||"").trim();if(str[0]==="{"){const o=JSON.parse(str);if(o.a!=="writing-library"||!o.S)throw 0;return o}
+  const m=str.replace(/\s+/g,"").match(/^WLP1\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/);if(!m||fnv(m[1]+"wl-progress")!==m[2])throw 0;
+  const b=m[1].replace(/-/g,"+").replace(/_/g,"/"),o=JSON.parse(decodeURIComponent(escape(atob(b+"===".slice((b.length+3)%4)))));if(o.a!=="writing-library"||!o.S)throw 0;return o};
+function svApply(o){const n={done:{},v:{},stat:{},time:{},pts:{}};S=Object.assign(n,o.S);["done","v","stat","time","pts"].forEach(k=>{S[k]=S[k]||{}});save();}
+function svOpen(){
+  if($("#svov"))return;const code=svCode(),pts=$("#sp")?$("#sp").textContent:"";
+  const d=document.createElement("div");d.className="svov";d.id="svov";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Save progress");
+  d.innerHTML=`<div class="svbox"><button class="x" type="button" data-sv="close" aria-label="Close">×</button><h2>Save progress</h2><p>Your work is saved on this device automatically. Use this page to make a <b>backup</b> or to <b>continue on another device</b> (${esc(pts)} so far).</p>
+<h3>1 · Save</h3><div class="row"><button class="btn sm go" type="button" data-sv="file">Download file</button><button class="btn sm light" type="button" data-sv="copy">Copy code</button></div>
+<textarea id="svcode" readonly aria-label="Progress code">${esc(code)}</textarea><div class="msg" id="svm1"></div>
+<h3>2 · Load</h3><p>Choose your file or paste your code. This replaces the progress on this device.</p><div class="row"><label class="btn sm light" style="cursor:pointer">Choose file<input id="svfile" type="file" accept=".json,.txt,application/json,text/plain" style="display:none"></label></div>
+<textarea id="svin" placeholder="Paste your code here …" aria-label="Paste code"></textarea><div class="row"><button class="btn sm" type="button" data-sv="load">Load progress</button></div><div class="msg" id="svm2"></div></div>`;
+  document.body.appendChild(d);const f=d.querySelector(".x");f&&f.focus()}
+const svClose=()=>{const d=$("#svov");if(d)d.remove()};
+function svLoad(str){const m=$("#svm2");try{const o=svParse(str);if(!confirm("Replace the progress on this device with the saved one?"))return;svApply(o);svClose();home()}catch(x){m.textContent="This does not look like a valid Writing Library save. Please check the file or code.";m.className="msg bad"}}
+document.addEventListener("click",e=>{
+  if(e.target.closest("#savebtn")){svOpen();return}
+  const b=e.target.closest("[data-sv]");const ov=e.target.id==="svov";if(ov){svClose();return}if(!b)return;const a=b.dataset.sv;
+  if(a==="close")return svClose();
+  if(a==="copy"){const x=$("#svcode"),m=$("#svm1");const ok=()=>{m.textContent="Code copied. Paste it into a message or note to yourself.";m.className="msg ok"};x.select();(navigator.clipboard?navigator.clipboard.writeText(x.value).then(ok,()=>{document.execCommand&&document.execCommand("copy");ok()}):Promise.reject()).catch(()=>{try{document.execCommand("copy");ok()}catch(_){m.textContent="Select the code and copy it.";m.className="msg bad"}});return}
+  if(a==="file"){const m=$("#svm1");try{const blob=new Blob([$("#svcode").value],{type:"text/plain"}),u=URL.createObjectURL(blob),l=document.createElement("a");l.href=u;l.download="writing-library-progress.txt";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m.textContent="File saved (check your Downloads or Files app).";m.className="msg ok"}catch(_){m.textContent="Download not possible here. Use “Copy code” instead.";m.className="msg bad"}return}
+  if(a==="load")return svLoad($("#svin").value)});
+document.addEventListener("change",e=>{if(e.target.id!=="svfile")return;const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>svLoad(String(r.result));r.readAsText(f)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")svClose()});
 
 /* ---------- start ---------- */
 document.getElementById("brandicon").innerHTML=icon("book");
